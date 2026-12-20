@@ -24,3 +24,14 @@ jobs:
         run: npm run check
       - name: Build
         run: npm run build
+      # Every link in the built site, internal and external. Settings and the
+      # allow-list (with reasons) are in lychee.toml. A broken link fails this job.
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config lychee.toml
+            --root-dir ${{ github.workspace }}/dist
+            --no-progress
+            'dist/**/*.html'
+          fail: true

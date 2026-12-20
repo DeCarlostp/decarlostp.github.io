@@ -1,0 +1,21 @@
+# Link check for the built site (dist/). CI runs it after `astro build`;
+# a broken link fails the "build" job.
+
+# Absolute links like /work/reconciliation are resolved inside dist/.
+# (root_dir is passed on the command line because it must be an absolute path.)
+index_files = ["index.html"]
+include_fragments = "anchor-only"
+
+# Cloud Run scales to zero, so the live app can take a while to wake up.
+timeout = 30
+max_retries = 3
+retry_wait_time = 5
+max_concurrency = 8
+accept = ["200..=299", "429"]
+
+exclude = [
+  # The site's own absolute URLs (canonical, og:url, og:image, sitemap) point at the
+  # deployed site, which doesn't have a PR's changes until it merges. The same pages
+  # and files are checked locally in dist/ through the relative links instead.
+  '^https://decarlostp\.github\.io',
+]
