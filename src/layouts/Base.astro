@@ -1,0 +1,36 @@
+---
+import "../styles/global.css";
+import { profile, isPlaceholder } from "../data/profile";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteName = isPlaceholder(profile.name) ? "Portfolio" : profile.name;
+const { title, description = profile.intro } = Astro.props;
+const pageTitle = title ? `${title} · ${siteName}` : `${siteName} · ${profile.headline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0A0A0B" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body class="bg-bg text-text font-sans">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <slot />
+  </body>
+</html>

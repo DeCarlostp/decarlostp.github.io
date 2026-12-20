@@ -1,0 +1,26 @@
+# Runs on every pull request so a site that doesn't type-check or build can't be merged.
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type-check (astro check)
+        run: npm run check
+      - name: Build
+        run: npm run build
