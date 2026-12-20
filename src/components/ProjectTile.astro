@@ -1,0 +1,126 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { visual } = project;
+
+// Where the tile goes: its case study, else its code (Westpac team repo), else nowhere.
+const href = project.links.caseStudy ?? project.links.code;
+const external = !project.links.caseStudy && !!project.links.code;
+
+// Static class names so Tailwind can see them.
+const spanClass = {
+  3: "min-[860px]:col-span-3",
+  4: "min-[860px]:col-span-4",
+  5: "min-[860px]:col-span-5",
+  7: "min-[860px]:col-span-7",
+}[project.span];
+
+const barColor = { bronze: "bg-bronze", silver: "bg-silver", gold: "bg-gold" };
+const big = project.span >= 5 && visual.kind !== "flow";
+---
+
+<article
+  class:list={[
+    "tile relative gap-5",
+    spanClass,
+    href && "hover:border-white/20 focus-within:border-white/20",
+  ]}
+>
+  <div class="flex justify-between gap-3 text-[13px] text-muted">
+    <span>{project.eyebrow}</span>
+    {project.live && <span class="text-pass">{project.status}</span>}
+  </div>
+
+  <h2
+    class:list={[
+      "m-0 font-semibold tracking-[-0.02em] text-text",
+      big ? "text-[24px] leading-[1.15] min-[860px]:text-[28px]" : "text-[22px] leading-[1.2] min-[860px]:text-[24px]",
+    ]}
+  >
+    {
+      href ? (
+        <a
+          href={href}
+          class="text-text after:absolute after:inset-0 after:rounded-tile after:content-[''] hover:text-text focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+          {...(external ? { rel: "noopener noreferrer" } : {})}
+        >
+          {project.title}
+          {external && <span class="sr-only"> (team repository on GitHub)</span>}
+        </a>
+      ) : (
+        project.title
+      )
+    }
+  </h2>
+
+  {
+    visual.kind === "recon" && (
+      <dl class="m-0 rounded-inner bg-inset px-5 py-[18px] font-mono text-[12px] leading-[2] text-muted sm:text-[13px]">
+        {visual.lines.map((line) => (
+          <div class="flex justify-between gap-4">
+            <dt>{line.label}</dt>
+            <dd class="m-0 text-text">{line.value}</dd>
+          </div>
+        ))}
+        <div class="mt-1 flex justify-between gap-4 border-t border-white/10 pt-1">
+          <dt>{visual.result.label}</dt>
+          <dd class="m-0 text-pass">{visual.result.value}</dd>
+        </div>
+      </dl>
+    )
+  }
+
+  {
+    visual.kind === "medallion" && (
+      <ul class="m-0 flex list-none flex-col gap-2.5 p-0 text-[13px] text-muted">
+        {visual.layers.map((layer) => (
+          <li>
+            <div class="flex justify-between gap-3">
+              <span>{layer.label}</span>
+              <span class="text-text">{layer.value}</span>
+            </div>
+            <div
+              aria-hidden="true"
+              class:list={["mt-1.5 h-2 rounded", barColor[layer.color]]}
+              style={`width:${layer.width}%`}
+            />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    visual.kind === "flow" && (
+      <div aria-hidden="true" class="flex items-center gap-1.5">
+        {Array.from({ length: visual.stages }, (_, i) => (
+          <>
+            <span
+              class:list={[
+                "size-7 shrink-0 rounded-full sm:size-[34px]",
+                i === visual.stages - 1 ? "bg-accent" : "bg-step",
+              ]}
+            />
+            {i < visual.stages - 1 && <span class="h-0.5 flex-1 bg-step-line" />}
+          </>
+        ))}
+      </div>
+    )
+  }
+
+  {project.tileText && <p class="m-0 text-[14px] leading-normal text-muted">{project.tileText}</p>}
+
+  {
+    project.tileNote && (
+      <p class="m-0 mt-auto text-[13px] text-muted">
+        {project.tileNote}
+        {external && <span aria-hidden="true"> ↗</span>}
+      </p>
+    )
+  }
+</article>

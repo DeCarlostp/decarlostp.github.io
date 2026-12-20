@@ -1,0 +1,125 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteNav from "../components/SiteNav.astro";
+import ProjectTile from "../components/ProjectTile.astro";
+import { profile, isPlaceholder } from "../data/profile";
+import { projects, highlights } from "../data/projects";
+
+const { degree } = profile;
+const progress = Math.round((degree.creditPoints.earned / degree.creditPoints.total) * 100);
+const emailIsSet = !isPlaceholder(profile.email);
+---
+
+<Base>
+  <div class="mx-auto flex max-w-[1240px] flex-col gap-12 px-5 pt-7 pb-16 sm:px-8 min-[860px]:gap-14">
+    <SiteNav />
+
+    <main id="main" class="flex flex-col gap-12 min-[860px]:gap-14">
+      <header class="flex max-w-[920px] flex-col gap-5">
+        <h1 class="m-0 text-[44px] leading-[1.02] font-semibold tracking-[-0.035em] min-[860px]:text-[64px]">
+          {profile.headline}
+        </h1>
+        <p class="m-0 max-w-[680px] text-[17px] leading-normal text-muted min-[860px]:text-[19px]">
+          {profile.intro}
+        </p>
+        <div class="mt-1 flex flex-wrap gap-2.5">
+          <a
+            href="#work"
+            class="rounded-full bg-text px-5 py-3 text-[15px] font-semibold text-bg hover:bg-white"
+          >
+            See the work
+          </a>
+          <a
+            href="#contact"
+            class="rounded-full border border-white/20 px-5 py-3 text-[15px] font-medium text-text hover:border-white/40"
+          >
+            Get in touch
+          </a>
+        </div>
+      </header>
+
+      <section id="work" aria-labelledby="work-heading" class="grid grid-cols-1 gap-4 min-[860px]:grid-cols-12">
+        <h2 id="work-heading" class="sr-only">Work</h2>
+
+        {projects.map((project) => <ProjectTile project={project} />)}
+
+        <div class="col-span-full grid grid-cols-2 gap-4 min-[860px]:grid-cols-4">
+          <h2 class="sr-only">In numbers</h2>
+          {
+            highlights.map((figure) => (
+              <div class="border-t border-white/10 px-1 py-6">
+                <p class="m-0 text-[34px] font-semibold tracking-[-0.03em] min-[860px]:text-[40px]">{figure.value}</p>
+                <p class="m-0 mt-1 text-[14px] text-muted">{figure.label}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <section id="about" aria-labelledby="about-heading" class="tile gap-[18px] min-[860px]:col-span-7">
+          <p class="m-0 text-[13px] text-muted">About</p>
+          <h2 id="about-heading" class="m-0 text-[22px] leading-[1.25] font-semibold tracking-[-0.02em] min-[860px]:text-[24px]">
+            {degree.title} · {degree.university}
+          </h2>
+          <div>
+            <div class="flex flex-wrap justify-between gap-x-4 text-[14px] text-muted">
+              <span>{degree.creditPoints.earned} of {degree.creditPoints.total} credit points</span>
+              <span>Graduating {degree.graduation}</span>
+            </div>
+            <div
+              role="progressbar"
+              aria-label="Degree progress, credit points"
+              aria-valuemin="0"
+              aria-valuemax={degree.creditPoints.total}
+              aria-valuenow={degree.creditPoints.earned}
+              class="mt-2 h-2.5 rounded-[5px] bg-track"
+            >
+              <div class="h-2.5 rounded-[5px] bg-accent" style={`width:${progress}%`}></div>
+            </div>
+          </div>
+          <p class="m-0 text-[15px] leading-[1.6] text-muted">
+            {[degree.advancedStanding, profile.scholarship, profile.about].join(" ")}
+          </p>
+        </section>
+
+        <section
+          id="contact"
+          aria-labelledby="contact-heading"
+          class="flex flex-col justify-between gap-6 rounded-tile bg-text p-7 text-bg min-[860px]:col-span-5"
+        >
+          <h2 id="contact-heading" class="m-0 text-[24px] leading-[1.15] font-semibold tracking-[-0.02em] min-[860px]:text-[28px]">
+            {profile.lookingFor}
+          </h2>
+          <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[15px]">
+            <li class="font-semibold">
+              {
+                emailIsSet ? (
+                  <a href={`mailto:${profile.email}`} class="text-bg underline-offset-4 hover:underline">
+                    {profile.email}
+                  </a>
+                ) : (
+                  profile.email
+                )
+              }
+            </li>
+            <li>
+              {
+                profile.linkedin.url ? (
+                  <a href={profile.linkedin.url} class="text-bg underline-offset-4 hover:underline">
+                    LinkedIn · {profile.linkedin.label}
+                  </a>
+                ) : (
+                  <>LinkedIn · {profile.linkedin.label}</>
+                )
+              }
+            </li>
+            <li>
+              <a href={profile.github.url} class="text-bg underline-offset-4 hover:underline">
+                GitHub · {profile.github.handle}
+              </a>
+            </li>
+          </ul>
+        </section>
+      </section>
+    </main>
+  </div>
+</Base>

@@ -1,0 +1,142 @@
+---
+import Base from "./Base.astro";
+import VideoSlot from "../components/VideoSlot.astro";
+import { nextProject, type Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const study = project.caseStudy!;
+const next = nextProject(project.slug);
+const sectionLabel = "m-0 text-[15px] font-medium text-muted";
+const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] min-[860px]:gap-10";
+---
+
+<Base title={project.title} description={project.summary}>
+  <div class="mx-auto flex max-w-[1080px] flex-col gap-14 px-5 pt-7 pb-24 sm:px-8 min-[860px]:gap-[72px]">
+    <a href="/#work" class="self-start text-[15px] text-muted hover:text-text">
+      <span aria-hidden="true">← </span>All work
+    </a>
+
+    <main id="main" class="flex flex-col gap-14 min-[860px]:gap-[72px]">
+      <article class="contents">
+        <header class="-mt-6 flex flex-col gap-6 min-[860px]:-mt-8">
+          <p class="m-0 text-[15px] text-muted">{study.kicker}</p>
+          <h1 class="m-0 text-[40px] leading-[1.03] font-semibold tracking-[-0.035em] min-[860px]:text-[64px]">
+            {project.title}
+          </h1>
+          <p class="m-0 max-w-[760px] text-[18px] leading-[1.55] text-muted min-[860px]:text-[20px]">{study.intro}</p>
+          <dl class="mt-2 mb-0 grid grid-cols-2 gap-4 text-[14px] min-[860px]:grid-cols-4">
+            <div>
+              <dt class="text-muted">Role</dt>
+              <dd class="m-0 mt-1">{study.role}</dd>
+            </div>
+            <div>
+              <dt class="text-muted">Stack</dt>
+              <dd class="m-0 mt-1">{project.stack.join(", ")}</dd>
+            </div>
+            <div>
+              <dt class="text-muted">Runs on</dt>
+              <dd class="m-0 mt-1">{study.runsOn}</dd>
+            </div>
+            <div>
+              <dt class="text-muted">Links</dt>
+              <dd class="m-0 mt-1 flex flex-wrap gap-x-3.5">
+                {project.links.live && <a href={project.links.live} class="text-accent hover:text-accent-hover">Live app</a>}
+                {project.links.code && <a href={project.links.code} class="text-accent hover:text-accent-hover">Code</a>}
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <VideoSlot title={project.title} {...study.video} />
+
+        <section class={row} aria-labelledby="problem">
+          <h2 id="problem" class={sectionLabel}>The problem</h2>
+          <p class="m-0 text-[19px] leading-[1.55] min-[860px]:text-[22px]">{study.problem}</p>
+        </section>
+
+        <section class={row} aria-labelledby="how">
+          <h2 id="how" class={sectionLabel}>How it works</h2>
+          <div class="flex flex-col gap-4">
+            <ol class="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+              {
+                study.steps.map((step) => (
+                  <li class="rounded-inner bg-surface p-5">
+                    <p class:list={["m-0 text-[13px]", step.tone === "pass" ? "text-pass" : "text-muted"]}>{step.label}</p>
+                    <p class="m-0 mt-1.5 text-[17px] font-semibold">{step.text}</p>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="m-0 text-[15px] leading-[1.6] text-muted">{study.howItWorksNote}</p>
+          </div>
+        </section>
+
+        <section class={row} aria-labelledby="decisions">
+          <h2 id="decisions" class={sectionLabel}>Decisions</h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {
+              study.decisions.map((d) => (
+                <div class="rounded-[20px] bg-surface p-6">
+                  <h3 class="m-0 mb-2 text-[18px] font-semibold">{d.title}</h3>
+                  <p class="m-0 text-[15px] leading-[1.55] text-muted">{d.text}</p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class={row} aria-labelledby="results">
+          <h2 id="results" class={sectionLabel}>Results</h2>
+          <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3">
+            {
+              study.results.map((f) => (
+                <li class="border-t border-white/12 pt-4">
+                  <p class:list={["m-0 text-[40px] font-semibold tracking-[-0.03em] min-[860px]:text-[44px]", f.tone === "pass" && "text-pass"]}>
+                    {f.value}
+                  </p>
+                  <p class="m-0 mt-1 text-[14px] text-muted">{f.label}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class={row} aria-labelledby="learned">
+          <h2 id="learned" class={sectionLabel}>What I learned</h2>
+          <ul class="m-0 flex list-disc flex-col gap-3 pl-5 text-[17px] leading-[1.55]">
+            {study.learned.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      </article>
+
+      <nav aria-label="Next project">
+        {
+          next.links.caseStudy ? (
+            <a
+              href={next.links.caseStudy}
+              class="inline-block rounded-full bg-text px-[22px] py-3.5 text-[15px] font-semibold text-bg hover:bg-white"
+            >
+              Next: {next.title} <span aria-hidden="true">→</span>
+            </a>
+          ) : (
+            <div class="flex flex-col items-start gap-3">
+              <p class="m-0 text-[15px] text-muted">
+                Next: {next.title}. Case study coming soon.
+              </p>
+              <a
+                href="/#work"
+                class="inline-block rounded-full bg-text px-[22px] py-3.5 text-[15px] font-semibold text-bg hover:bg-white"
+              >
+                See all work <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          )
+        }
+      </nav>
+    </main>
+  </div>
+</Base>

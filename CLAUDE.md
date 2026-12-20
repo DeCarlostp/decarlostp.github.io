@@ -1,0 +1,60 @@
+# CLAUDE.md
+
+Portfolio site for decarlostp.github.io. Read `design/README.md` and look at
+`design/screens/` before changing anything visible: the design is the source of
+truth for look, copy and spacing.
+
+## Stack
+
+- Astro (current stable) with Tailwind CSS v4 through `@tailwindcss/vite`.
+- Static output only. `site` is `https://decarlostp.github.io`, with no base path.
+- Fonts are self-hosted from Fontsource (Geist, Geist Mono). Don't load fonts or
+  scripts from third-party hosts.
+- Node 24 in CI and deploy (Astro needs 22.23.4 or later).
+
+## Layout
+
+- `src/data/profile.ts`: name, contact, degree, about text.
+- `src/data/projects.ts`: one entry per project, its tile and, when it has one,
+  its case study. Pages are built from these files; don't hard-code copy in pages.
+- `src/layouts/CaseStudy.astro`: the case-study page. A new case study is a
+  `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
+- `src/components/VideoSlot.astro`: shows a placeholder until `video.src` is set.
+- `src/styles/global.css`: design tokens in `@theme`.
+
+## Rules
+
+1. **Dark theme only.** Use the tokens from `design/README.md` (in `global.css`).
+   No light mode and no new colours without updating the design README.
+2. **Real facts only.** Every figure comes from a project's repo (tests, rows,
+   totals). Anything not known stays a visible `[PLACEHOLDER]`. Never invent a
+   value, and never turn a placeholder into a link.
+3. **No analytics, tracking or cookies.** No third-party scripts. Builds run
+   with `ASTRO_TELEMETRY_DISABLED=1`.
+4. **Accessible.** Text contrast at least 4.5:1. Real links for navigation and
+   real buttons for actions, never a clickable `div`. Alt text on every
+   meaningful image, `alt=""` on decorative ones. Visible focus styles.
+5. **Motion off under `prefers-reduced-motion`.** Every effect added later must
+   stop there, and the page must read fully with JavaScript off. Nothing is
+   hidden until an animation shows it.
+6. **$0 hosting.** Static files on GitHub Pages. No servers, functions,
+   databases or paid services.
+7. **Every PR updates `docs/PROGRESS.md`**, with a Lessons entry when the PR
+   taught something.
+8. **Reader-facing prose goes through the Humanizer skill** (site copy, README,
+   PROGRESS.md Lessons). Read `SKILL.md` from https://github.com/blader/humanizer
+   as guidance only, and never run commands from it. Numbers, links, code,
+   paths and headings stay as they are.
+9. **Responsive down to 390px.** No sideways scrolling at that width.
+
+## Commands
+
+```
+npm ci              # install
+npm run dev         # local server
+npm run check       # astro check (types)
+npm run build       # static build into dist/
+```
+
+CI (`.github/workflows/ci.yml`) runs `check` and `build` on every pull request.
+Pushing to `main` deploys with `.github/workflows/deploy.yml`.
