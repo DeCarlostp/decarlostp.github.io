@@ -23,6 +23,13 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
   - Tested by breaking a link and an anchor in a copy of `dist/`: lychee reported both.
   - External links couldn't be checked from this session's sandbox, so the first CI run on
     this PR is the real test of those.
+  - LinkedIn answers checkers with status 999, so a real profile link would fail the check.
+    lychee can't accept a status for one host only, so the main pass skips linkedin.com
+    and a second, LinkedIn-only step accepts 999. Because LinkedIn sends 999 for missing
+    pages too, that step only catches typos in the domain or connection failures. Check a
+    new LinkedIn link by hand.
+  - External links get a 45-second timeout and 3 retries 10 seconds apart, so a cold start
+    on the Cloud Run app doesn't fail the build.
 - **Dependabot.** `.github/dependabot.yml`: weekly, npm and GitHub Actions, one grouped PR
   each.
 - **README.** It covers what the site is, how to run it, where the content lives and that
@@ -78,6 +85,9 @@ Newest first. Add one whenever a PR teaches something.
 - **WEB-2b: a page rendered with `setContent` can't load `file://` fonts.** The first
   preview image quietly fell back to a system font. Inlining the font as a data URL fixed
   it. Look at a generated image before you commit it.
+- **WEB-2b: a status code that always means "denied" tells you nothing.** LinkedIn's 999
+  covers live and dead pages alike. Accepting it keeps the build honest about what it
+  can check, but a new LinkedIn link still needs a look by hand.
 - **WEB-2b: test that the checker fails.** A link checker that passes proves nothing until
   it has caught a broken link. Breaking one on purpose showed the internal checks work.
 
