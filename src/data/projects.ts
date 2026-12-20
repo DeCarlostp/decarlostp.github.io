@@ -318,7 +318,13 @@ export const projects: Project[] = [
         // One entry per photo in src/assets/credit-dragon/: alt text that says
         // what's in it, and an optional caption. Strip metadata first:
         // npm run strip-photo-metadata.
-        items: [],
+        items: [
+          {
+            file: "finals-presenting.jpg",
+            alt: "Carlos Torres presenting Credit Dragon at the finals of the Westpac Innovation & Coding Competition 2026",
+            caption: "Presenting Credit Dragon at the finals, 20 Nov 2026",
+          },
+        ],
       },
       learned: ["[WHAT YOU LEARNED FROM CREDIT DRAGON, IN YOUR WORDS]"],
     },

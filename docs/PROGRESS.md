@@ -2,6 +2,20 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 20/12/2026 · Credit Dragon: photo from the finals
+
+- "From the finals" on `/work/credit-dragon` now shows one photo of me presenting, with alt
+  text and the caption "Presenting Credit Dragon at the finals, 20 Nov 2026".
+- The photo was uploaded from a phone. `npm run strip-photo-metadata` removed its EXIF, XMP
+  and IPTC data, and `--check` passes. The upload commit was replaced with the cleaned one,
+  so the original file isn't in the branch history. Renamed to `finals-presenting.jpg`.
+- With a single photo the section is full width; two or more go back to two columns.
+  Astro builds 480, 800 and 1200 px WebP versions (16 to 57 kB) from the 1.1 MB original.
+- Dependabot PR #5 (TypeScript 6 to 7) fails `npm ci`: `@astrojs/check` 0.9.12 only accepts
+  TypeScript 5 or 6 as a peer. `dependabot.yml` now skips TypeScript major versions until
+  `@astrojs/check` supports 7.
+- Checked: `astro check` (0 errors), build, no sideways scroll at 390px.
+
 ## 20/12/2026 · Brief WEB-3: real profile details and the Credit Dragon case study
 
 - **Profile.** `profile.ts` now has the real name, email (a `mailto:` link), LinkedIn URL and
@@ -131,6 +145,10 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 ## Lessons
 
 Newest first. Add one whenever a PR teaches something.
+
+- **Photo: a dependency bot doesn't read peer ranges.** Dependabot proposed TypeScript 7
+  while `@astrojs/check` still pins 5 or 6, so `npm ci` failed before any check ran. An
+  `ignore` rule for that major version keeps the weekly PR useful.
 
 - **WEB-3: Astro's `<Image>` makes one format; `<Picture>` makes several.** `formats` is a
   `<Picture>` prop, so `<Image>` gets a single `format`, here WebP.

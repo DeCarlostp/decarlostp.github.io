@@ -176,7 +176,7 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
           photos.length > 0 && (
             <section class={row} aria-labelledby="photos">
               <h2 id="photos" class={sectionLabel}>{study.photos!.heading}</h2>
-              <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+              <ul class:list={["m-0 grid list-none grid-cols-1 gap-4 p-0", photos.length > 1 && "sm:grid-cols-2"]}>
                 {photos.map((photo) => (
                   <li>
                     <figure class="m-0 flex flex-col gap-2">
@@ -184,7 +184,11 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
                         src={photo.src}
                         alt={photo.alt}
                         widths={[480, 800, 1200]}
-                        sizes="(min-width: 860px) 380px, (min-width: 640px) 45vw, 90vw"
+                        sizes={
+                          photos.length > 1
+                            ? "(min-width: 860px) 380px, (min-width: 640px) 45vw, 90vw"
+                            : "(min-width: 1080px) 780px, (min-width: 860px) 72vw, 90vw"
+                        }
                         format="webp"
                         loading="lazy"
                         decoding="async"
