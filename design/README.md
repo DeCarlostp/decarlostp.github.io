@@ -46,8 +46,8 @@ PNGs to see them.
 - Every figure is real and comes from a project's repo (tests, rows,
   reconciliation totals). Anything not yet known stays a visible
   `[PLACEHOLDER]`, never an invented value.
-- `[YOUR NAME]`, `[YOUR EMAIL]`, LinkedIn, scholarship, Westpac features and
-  the About text are placeholders until the owner fills them in.
+- The About text, the walkthrough and demo videos, and the Credit Dragon
+  "What I learned" points are still placeholders until the owner fills them in.
 
 ## Motion (for later, not the first build)
 

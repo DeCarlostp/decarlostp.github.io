@@ -1,5 +1,7 @@
 ---
 import Base from "./Base.astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import VideoSlot from "../components/VideoSlot.astro";
 import { nextProject, type Project } from "../data/projects";
 
@@ -10,6 +12,27 @@ interface Props {
 const { project } = Astro.props;
 const study = project.caseStudy!;
 const next = nextProject(project.slug);
+// Photos live in src/assets/<slug>/. Each one needs an entry (with alt text) in
+// projects.ts, and each entry needs a file; the build fails otherwise. With no
+// files the section isn't shown at all.
+const photoFiles = import.meta.glob<{ default: ImageMetadata }>("/src/assets/*/*.{jpg,jpeg,png,webp,avif}", {
+  eager: true,
+});
+const folder = `/src/assets/${project.slug}/`;
+const filesHere = Object.keys(photoFiles).filter((path) => path.startsWith(folder));
+const photoEntries = study.photos?.items ?? [];
+for (const path of filesHere) {
+  const name = path.slice(folder.length);
+  if (!photoEntries.some((p) => p.file === name && p.alt.trim())) {
+    throw new Error(`${path} has no alt text. Add it to caseStudy.photos in src/data/projects.ts.`);
+  }
+}
+const photos = photoEntries.map((p) => {
+  const mod = photoFiles[folder + p.file];
+  if (!mod) throw new Error(`caseStudy.photos lists ${p.file}, but ${folder}${p.file} doesn't exist.`);
+  return { src: mod.default, alt: p.alt };
+});
+
 const sectionLabel = "m-0 text-[15px] font-medium text-muted";
 const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] min-[860px]:gap-10";
 ---
@@ -38,7 +61,7 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
               <dd class="m-0 mt-1">{project.stack.join(", ")}</dd>
             </div>
             <div>
-              <dt class="text-muted">Runs on</dt>
+              <dt class="text-muted">{study.runsOnLabel ?? "Runs on"}</dt>
               <dd class="m-0 mt-1">{study.runsOn}</dd>
             </div>
             <div>
@@ -54,9 +77,23 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
         <VideoSlot title={project.title} {...study.video} />
 
         <section class={row} aria-labelledby="problem">
-          <h2 id="problem" class={sectionLabel}>The problem</h2>
+          <h2 id="problem" class={sectionLabel}>{study.problemLabel ?? "The problem"}</h2>
           <p class="m-0 text-[19px] leading-[1.55] min-[860px]:text-[22px]">{study.problem}</p>
         </section>
+
+        {
+          study.myPart && (
+            <section class={row} aria-labelledby="my-part">
+              <h2 id="my-part" class={sectionLabel}>My part</h2>
+              <div class="flex flex-col gap-4">
+                <ul class="m-0 flex list-disc flex-col gap-3 pl-5 text-[17px] leading-[1.55]">
+                  {study.myPart.items.map((item) => <li>{item}</li>)}
+                </ul>
+                <p class="m-0 text-[15px] leading-[1.6] text-muted">{study.myPart.note}</p>
+              </div>
+            </section>
+          )
+        }
 
         <section class={row} aria-labelledby="how">
           <h2 id="how" class={sectionLabel}>How it works</h2>
@@ -89,6 +126,36 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
           </div>
         </section>
 
+        {
+          study.spotlights && study.spotlights.length > 0 && (
+            <section class={row} aria-labelledby="up-close">
+              <h2 id="up-close" class={sectionLabel}>Up close</h2>
+              <div class="grid grid-cols-1 gap-4">
+                {study.spotlights.map((spot) => (
+                  <div class="flex flex-col gap-4 rounded-[20px] bg-surface p-6">
+                    <h3 class="m-0 text-[18px] font-semibold">{spot.title}</h3>
+                    <p class="m-0 text-[15px] leading-[1.55] text-muted">{spot.text}</p>
+                    {spot.example && (
+                      <dl class="m-0 rounded-inner bg-inset px-5 py-[18px] font-mono text-[12px] leading-[2] text-muted sm:text-[13px]">
+                        {spot.example.lines.map((line) => (
+                          <div class="flex flex-wrap justify-between gap-x-4">
+                            <dt>{line.label}</dt>
+                            <dd class="m-0 text-text">{line.value}</dd>
+                          </div>
+                        ))}
+                        <div class="mt-1 flex flex-wrap justify-between gap-x-4 border-t border-white/10 pt-1">
+                          <dt>{spot.example.result.label}</dt>
+                          <dd class="m-0 text-pass">{spot.example.result.value}</dd>
+                        </div>
+                      </dl>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
         <section class={row} aria-labelledby="results">
           <h2 id="results" class={sectionLabel}>Results</h2>
           <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3">
@@ -104,6 +171,30 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
             }
           </ul>
         </section>
+
+        {
+          photos.length > 0 && (
+            <section class={row} aria-labelledby="photos">
+              <h2 id="photos" class={sectionLabel}>{study.photos!.heading}</h2>
+              <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+                {photos.map((photo) => (
+                  <li>
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      widths={[480, 800, 1200]}
+                      sizes="(min-width: 860px) 380px, (min-width: 640px) 45vw, 90vw"
+                      format="webp"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-auto w-full rounded-inner bg-surface"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
 
         <section class={row} aria-labelledby="learned">
           <h2 id="learned" class={sectionLabel}>What I learned</h2>

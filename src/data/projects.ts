@@ -20,11 +20,26 @@ export type TileVisual =
   | { kind: "flow"; stages: number }
   | { kind: "none" };
 
+export interface Spotlight {
+  title: string;
+  text: string;
+  /** A worked example shown in mono, like the reconciliation box. */
+  example?: { lines: { label: string; value: string }[]; result: { label: string; value: string } };
+}
+
+export interface Photo {
+  /** File name inside src/assets/<project slug>/. Strip its metadata first (npm run strip-photo-metadata). */
+  file: string;
+  alt: string;
+}
+
 export interface CaseStudy {
   kicker: string;
   intro: string;
   role: string;
   runsOn: string;
+  /** Label for the runsOn fact. Defaults to "Runs on". */
+  runsOnLabel?: string;
   video: {
     /** Path under public/, e.g. "/video/reconciliation.mp4". Leave undefined to show the placeholder. */
     src?: string;
@@ -33,6 +48,14 @@ export interface CaseStudy {
     placeholder: string;
   };
   problem: string;
+  /** Heading for the problem section. Defaults to "The problem". */
+  problemLabel?: string;
+  /** For team projects: exactly what I did, and a note on who did the rest. */
+  myPart?: { items: string[]; note: string };
+  /** Features shown up close, with a worked example where there is one. */
+  spotlights?: Spotlight[];
+  /** "From the finals" and similar. The section is hidden until a listed file exists. */
+  photos?: { heading: string; items: Photo[] };
   steps: { label: string; text: string; tone?: "pass" }[];
   howItWorksNote: string;
   decisions: { title: string; text: string }[];
@@ -51,6 +74,8 @@ export interface Project {
   status: string;
   /** Shown in green on the tile when true. */
   live?: boolean;
+  /** Short label in the tile's top corner, e.g. "Finalist". */
+  badge?: string;
   team?: boolean;
   links: ProjectLinks;
   /** Note at the bottom of a tile, e.g. "Case study coming soon". */
@@ -186,20 +211,114 @@ export const projects: Project[] = [
     figures: [],
   },
   {
-    slug: "credit-score",
-    title: "AI-assisted credit score improvement",
-    summary: "My role: infrastructure and architecture design, plus [FEATURES YOU BUILT].",
-    eyebrow: "Team project · Westpac hackathon",
+    slug: "credit-dragon",
+    title: "Credit Dragon",
+    summary:
+      "A credit coach inside the Westpac app. It reads the customer's own transactions, explains what moves their credit score, and grows a dragon as their habits improve.",
+    eyebrow: "Team project · Westpac competition",
     category: "Team project",
-    stack: [],
-    status: "Team project",
+    stack: ["HTML", "Westpac GEL design system", "Native iOS (AR)"],
+    status: "Finalist",
+    badge: "Finalist",
     team: true,
-    links: { code: "https://github.com/Saushhy/westpack-hackathon" },
-    tileNote: "Team repo on GitHub",
+    links: {
+      caseStudy: "/work/credit-dragon",
+      code: "https://github.com/Saushhy/westpack-hackathon",
+    },
     span: 4,
-    tileText: "My role: infrastructure and architecture design, plus [FEATURES YOU BUILT].",
+    tileText:
+      "A credit coach inside the Westpac app, with a dragon that grows as habits improve. Team project: I designed the architecture and came up with the dragon.",
     visual: { kind: "none" },
     figures: [],
+    // Facts from the team's judges' guide for the Westpac Innovation & Coding
+    // Competition 2026. The team was a finalist; there was no prize.
+    caseStudy: {
+      kicker: "Case study · Team project",
+      intro:
+        "A credit coach inside the Westpac app. It reads the customer's own Westpac transactions, explains what moves their credit score, and turns better habits into a dragon that grows with them. Our team, NCKS Solutions from Griffith University, was a finalist in the Westpac Innovation & Coding Competition 2026 and presented it at the finals on 20 November 2026.",
+      role: "Team project: NCKS Solutions, Griffith University",
+      runsOnLabel: "Data",
+      runsOn: "Sample data only, four fictional personas",
+      video: {
+        placeholder: "Demo · [CREDIT DRAGON DEMO VIDEO]",
+      },
+      problemLabel: "The idea",
+      problem:
+        "Credit Dragon works from the transactions Westpac already holds for each customer. It reads them, shows which habits move the score, and gives the customer a dragon that grows as those habits get better. There are 10 features plus Open Doors, all on one engine, shown with four fictional customers: a student, someone with a thin credit file, a home buyer and a sole trader.",
+      myPart: {
+        items: [
+          "I designed the app's infrastructure and architecture.",
+          "I came up with the gamification concept: the dragon.",
+          "I designed the Equifax credit score integration, the Fair Price Check and Open Doors.",
+          "I made the demo videos and presentation materials.",
+        ],
+        note: "Credit Dragon is a team project. The AR dragon and the rest of the build were my teammates' work.",
+      },
+      steps: [
+        { label: "Read", text: "The customer's own Westpac transactions" },
+        { label: "Explain", text: "What moves their credit score" },
+        { label: "Suggest", text: "Actions the customer approves, one at a time" },
+        { label: "Grow", text: "Better habits grow the dragon", tone: "pass" },
+      ],
+      howItWorksNote:
+        "It only uses data Westpac already holds. The prototype is plain HTML on Westpac's GEL design system, checked by an automated audit of 252 checks, with the AR dragon in a native iOS app.",
+      decisions: [
+        {
+          title: "No score promised",
+          text: "Forecasts are ranges, each with the condition it depends on.",
+        },
+        {
+          title: "No brand promoted",
+          text: "The coach's advice doesn't promote any brand.",
+        },
+        {
+          title: "Savings are counted when they happen",
+          text: "A saving doesn't count until a transaction shows it.",
+        },
+        {
+          title: "Westpac only acts on Westpac",
+          text: "The app takes action on the customer's Westpac banking and nothing held elsewhere.",
+        },
+        {
+          title: "The customer approves every action",
+          text: "Nothing happens to an account until the customer says yes.",
+        },
+        {
+          title: "Customer data stays inside Westpac",
+          text: "The coaching model runs inside Westpac's network. A separate internal Benchmark Refresh API brings in Australian bill averages each quarter, so the AI never browses the web.",
+        },
+      ],
+      spotlights: [
+        {
+          title: "Fair Price Check",
+          text: "Compares a regular bill with the Australian average and puts the difference to work. The demo example:",
+          example: {
+            lines: [
+              { label: "Phone bill", value: "$89 a month" },
+              { label: "Australian average", value: "$47 a month" },
+              { label: "Freed for the card", value: "$42 a month" },
+            ],
+            result: { label: "Card paid off", value: "about 3 months sooner" },
+          },
+        },
+        {
+          title: "Open Doors",
+          text: "Added after feedback from our mentors. It links the customer's habits to real Westpac products.",
+        },
+      ],
+      results: [
+        { value: "10", label: "features, plus Open Doors" },
+        { value: "4", label: "fictional personas on one engine, sample data only" },
+        { value: "252", label: "checks in the prototype's automated audit" },
+      ],
+      photos: {
+        heading: "From the finals",
+        // Add an entry per photo in src/assets/credit-dragon/, with alt text that
+        // says what's in it. Strip metadata first: npm run strip-photo-metadata.
+        items: [],
+      },
+      learned: ["[WHAT YOU LEARNED FROM CREDIT DRAGON, IN YOUR WORDS]"],
+    },
   },
   {
     slug: "decarlos-kitchen",
