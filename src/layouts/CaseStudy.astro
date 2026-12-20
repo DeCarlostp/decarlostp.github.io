@@ -30,7 +30,7 @@ for (const path of filesHere) {
 const photos = photoEntries.map((p) => {
   const mod = photoFiles[folder + p.file];
   if (!mod) throw new Error(`caseStudy.photos lists ${p.file}, but ${folder}${p.file} doesn't exist.`);
-  return { src: mod.default, alt: p.alt };
+  return { src: mod.default, alt: p.alt, caption: p.caption };
 });
 
 const sectionLabel = "m-0 text-[15px] font-medium text-muted";
@@ -179,16 +179,19 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
               <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
                 {photos.map((photo) => (
                   <li>
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      widths={[480, 800, 1200]}
-                      sizes="(min-width: 860px) 380px, (min-width: 640px) 45vw, 90vw"
-                      format="webp"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-auto w-full rounded-inner bg-surface"
-                    />
+                    <figure class="m-0 flex flex-col gap-2">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        widths={[480, 800, 1200]}
+                        sizes="(min-width: 860px) 380px, (min-width: 640px) 45vw, 90vw"
+                        format="webp"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-auto w-full rounded-inner bg-surface"
+                      />
+                      {photo.caption && <figcaption class="text-[14px] text-muted">{photo.caption}</figcaption>}
+                    </figure>
                   </li>
                 ))}
               </ul>

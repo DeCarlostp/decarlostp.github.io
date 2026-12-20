@@ -28,11 +28,15 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
   - The home page's Westpac tile is now "Credit Dragon", links to the case study and shows a
     "Finalist" badge. Its slug changed from `credit-score` to `credit-dragon`.
   - "What I learned" is a placeholder for now.
+  - Two decision cards now use the judges' guide's wording. "No brand promoted": the Fair
+    Price Check compares bills with an Australian average and never names a provider.
+    "Westpac only acts on Westpac": we never change another company's contract or billing
+    date, and the fix is always a Westpac account or setting.
 - **Photos from the finals.** The section reads photos from `src/assets/credit-dragon/` and
   stays hidden while the folder is empty, as it is now. Astro's `<Image>` resizes each one
   (480, 800, 1200 px), serves WebP and lazy-loads it. The build fails if a photo has no alt
-  text in `projects.ts`. `npm run strip-photo-metadata` removes EXIF (GPS included), XMP and
-  IPTC, turning the photo upright first so the orientation tag isn't needed. CI runs it with
+  text in `projects.ts`. A photo can also have a caption, shown under it.
+  `npm run strip-photo-metadata` removes EXIF (GPS included), XMP and IPTC, turning the photo upright first so the orientation tag isn't needed. CI runs it with
   `--check`. Tested with a JPEG carrying a camera tag and GPS: the check failed, the strip
   removed both, the check then passed, and the build made four WebP sizes. The test photo
   isn't committed. `sharp` is now a direct dev dependency, at the version Astro already used.

@@ -31,6 +31,8 @@ export interface Photo {
   /** File name inside src/assets/<project slug>/. Strip its metadata first (npm run strip-photo-metadata). */
   file: string;
   alt: string;
+  /** Optional line shown under the photo. */
+  caption?: string;
 }
 
 export interface CaseStudy {
@@ -269,7 +271,7 @@ export const projects: Project[] = [
         },
         {
           title: "No brand promoted",
-          text: "The coach's advice doesn't promote any brand.",
+          text: "The Fair Price Check compares bills with an Australian average and never names a provider.",
         },
         {
           title: "Savings are counted when they happen",
@@ -277,7 +279,7 @@ export const projects: Project[] = [
         },
         {
           title: "Westpac only acts on Westpac",
-          text: "The app takes action on the customer's Westpac banking and nothing held elsewhere.",
+          text: "We never change another company's contract or billing date. The fix is always a Westpac account or setting.",
         },
         {
           title: "The customer approves every action",
@@ -313,8 +315,9 @@ export const projects: Project[] = [
       ],
       photos: {
         heading: "From the finals",
-        // Add an entry per photo in src/assets/credit-dragon/, with alt text that
-        // says what's in it. Strip metadata first: npm run strip-photo-metadata.
+        // One entry per photo in src/assets/credit-dragon/: alt text that says
+        // what's in it, and an optional caption. Strip metadata first:
+        // npm run strip-photo-metadata.
         items: [],
       },
       learned: ["[WHAT YOU LEARNED FROM CREDIT DRAGON, IN YOUR WORDS]"],
