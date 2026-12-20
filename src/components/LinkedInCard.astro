@@ -1,0 +1,48 @@
+---
+// The site's own LinkedIn card: plain HTML in the site's style. No LinkedIn
+// script, iframe, badge or image, so nothing is loaded from linkedin.com.
+import { profile, isPlaceholder } from "../data/profile";
+
+const { name, linkedin } = profile;
+const initials = isPlaceholder(name)
+  ? ""
+  : name
+      .split(/\s+/)
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2);
+---
+
+<section aria-labelledby="linkedin-heading" class="tile gap-5">
+  <p class="m-0 text-[13px] text-muted">LinkedIn</p>
+  <div class="flex items-center gap-4">
+    {
+      initials && (
+        <span
+          aria-hidden="true"
+          class="flex size-14 shrink-0 items-center justify-center rounded-full bg-track text-[19px] font-semibold tracking-[-0.01em]"
+        >
+          {initials}
+        </span>
+      )
+    }
+    <div class="min-w-0">
+      <h2 id="linkedin-heading" class="m-0 text-[20px] leading-[1.2] font-semibold tracking-[-0.02em]">{name}</h2>
+      <p class="m-0 mt-1 text-[15px] text-muted">{linkedin.headline}</p>
+      <p class="m-0 mt-0.5 text-[14px] text-muted">{linkedin.organisation}</p>
+    </div>
+  </div>
+  {
+    linkedin.url ? (
+      <a
+        href={linkedin.url}
+        rel="noopener noreferrer"
+        class="self-start rounded-full bg-text px-5 py-3 text-[15px] font-semibold text-bg hover:bg-white"
+      >
+        View on LinkedIn<span class="sr-only"> (opens linkedin.com)</span> <span aria-hidden="true">↗</span>
+      </a>
+    ) : (
+      <p class="m-0 text-[15px] text-muted">LinkedIn · {linkedin.label}</p>
+    )
+  }
+</section>

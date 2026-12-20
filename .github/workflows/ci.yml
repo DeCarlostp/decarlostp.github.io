@@ -20,6 +20,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Fails if any photo in src/assets still has EXIF (GPS location included)
+      # or other metadata. Fix with: npm run strip-photo-metadata
+      - name: Check photos have no metadata
+        run: npm run strip-photo-metadata -- --check
       - name: Type-check (astro check)
         run: npm run check
       - name: Build
@@ -39,7 +43,6 @@ jobs:
       # not the page exists, so 999 counts as OK here and nowhere else. This still
       # catches a mistyped domain or a connection failure, but it can't tell a live
       # profile from a dead one: check the LinkedIn link by hand when it changes.
-      # failIfEmpty is off because the profile link is still a placeholder.
       - name: Check LinkedIn links
         uses: lycheeverse/lychee-action@v2
         with:
@@ -52,5 +55,4 @@ jobs:
             --accept '200..=299,429,999'
             'dist/**/*.html'
           fail: true
-          failIfEmpty: false
           output: lychee/linkedin.md

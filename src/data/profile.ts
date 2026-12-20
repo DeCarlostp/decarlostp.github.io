@@ -4,7 +4,13 @@
 export interface Profile {
   name: string;
   email: string;
-  linkedin: { label: string; url: string | null };
+  linkedin: {
+    label: string;
+    url: string | null;
+    /** Shown on the site's own LinkedIn card. Nothing is loaded from linkedin.com. */
+    headline: string;
+    organisation: string;
+  };
   github: { handle: string; url: string };
   headline: string;
   intro: string;
@@ -14,30 +20,37 @@ export interface Profile {
     university: string;
     creditPoints: { earned: number; total: number };
     graduation: string;
-    advancedStanding: string;
   };
-  scholarship: string;
+  /** Awards and qualifications, newest first. Shown as a list in the About tile. */
+  achievements: string[];
   about: string;
 }
 
 export const profile: Profile = {
-  name: "[YOUR NAME]",
-  email: "[YOUR EMAIL]",
-  linkedin: { label: "[YOUR PROFILE]", url: null },
+  name: "Carlos Torres",
+  email: "decarlostp@gmail.com",
+  linkedin: {
+    label: "carlos-tp",
+    url: "https://www.linkedin.com/in/carlos-tp",
+    headline: "IT student · Networks and Cybersecurity",
+    organisation: "Griffith University",
+  },
   github: { handle: "DeCarlostp", url: "https://github.com/DeCarlostp" },
   headline: "I build cloud data systems that finance teams can trust.",
   intro:
     "IT student at Griffith University, majoring in Networks and Cybersecurity. Pipelines, reconciliation and security architecture, with the tests and decision records to back them.",
   lookingFor: "Looking for internships in cloud, data and security.",
   degree: {
-    title: "Bachelor of IT, Networks and Cybersecurity",
-    university: "Griffith University",
+    title: "Bachelor of Information Technology (Networks and Cybersecurity)",
+    university: "Griffith University, Gold Coast",
     creditPoints: { earned: 120, total: 240 },
     graduation: "June 2028",
-    advancedStanding:
-      "80 credit points of advanced standing from my Diploma of IT (Business Analysis).",
   },
-  scholarship: "[SCHOLARSHIP NAME, YEAR].",
+  achievements: [
+    "International Academic Merit Scholarship, Griffith University (2026)",
+    "Finalist, Westpac Innovation & Coding Competition 2026 (presented at the finals, 20 Nov 2026)",
+    "Diploma of Information Technology (Business Analysis), Mindroom Innovation, 2026, which gave 80 credit points of advanced standing",
+  ],
   about: "[A FEW LINES ABOUT YOU, IN YOUR WORDS].",
 };
 

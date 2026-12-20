@@ -2,6 +2,49 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 20/12/2026 · Brief WEB-3: real profile details and the Credit Dragon case study
+
+- **Profile.** `profile.ts` now has the real name, email (a `mailto:` link), LinkedIn URL and
+  the full degree: Bachelor of Information Technology (Networks and Cybersecurity), Griffith
+  University, Gold Coast, 120 of 240 credit points, graduating June 2028. The About tile
+  lists three achievements: the International Academic Merit Scholarship (2026), finalist
+  in the Westpac Innovation & Coding Competition 2026, and the Diploma of IT (Business
+  Analysis) from Mindroom Innovation, which gave 80 credit points of advanced standing. The
+  About text is still a placeholder. No phone number, address, student ID, date of birth or
+  scholarship value is on the site.
+- **LinkedIn card.** `LinkedInCard.astro` is our own card under the contact card: initials,
+  name, "IT student · Networks and Cybersecurity", Griffith University and a "View on
+  LinkedIn" link styled as a button. Nothing loads from linkedin.com (checked in a headless
+  browser: every request went to the site itself). With a real LinkedIn link on the site,
+  CI's LinkedIn-only link step no longer needs `failIfEmpty: false`, so it's gone.
+- **`/work/credit-dragon`.** Same case-study layout as `/work/reconciliation`, with a demo
+  video placeholder. Facts come from the team's judges' guide. The page says finalist and
+  nothing about a prize, says it's a team project, and the "My part" list is exactly what I
+  did. Westpac is named in text only, with no logo or brand assets.
+  - The layout gained optional sections that the reconciliation page doesn't use: "My part",
+    "Up close" (Fair Price Check with its worked example, and Open Doors) and a photo
+    section. The "Runs on" and "The problem" labels can be renamed per project; this page
+    uses "Data" and "The idea".
+  - The home page's Westpac tile is now "Credit Dragon", links to the case study and shows a
+    "Finalist" badge. Its slug changed from `credit-score` to `credit-dragon`.
+  - "What I learned" is a placeholder for now.
+  - Two decision cards now use the judges' guide's wording. "No brand promoted": the Fair
+    Price Check compares bills with an Australian average and never names a provider.
+    "Westpac only acts on Westpac": we never change another company's contract or billing
+    date, and the fix is always a Westpac account or setting.
+- **Photos from the finals.** The section reads photos from `src/assets/credit-dragon/` and
+  stays hidden while the folder is empty, as it is now. Astro's `<Image>` resizes each one
+  (480, 800, 1200 px), serves WebP and lazy-loads it. The build fails if a photo has no alt
+  text in `projects.ts`. A photo can also have a caption, shown under it.
+  `npm run strip-photo-metadata` removes EXIF (GPS included), XMP and IPTC, turning the photo upright first so the orientation tag isn't needed. CI runs it with
+  `--check`. Tested with a JPEG carrying a camera tag and GPS: the check failed, the strip
+  removed both, the check then passed, and the build made four WebP sizes. The test photo
+  isn't committed. `sharp` is now a direct dev dependency, at the version Astro already used.
+- Checked: `astro check` (0 errors), build, no sideways scroll at 390px on the home page or
+  the new page.
+- Next: the About text, the demo video, photos from the finals, then the Databricks case
+  study.
+
 ## 20/12/2026 · Brief WEB-2b: protect main and useful extras (redone onto main)
 
 - This PR replaces #3. #3 was stacked on the WEB-2 branch, and after #2 was merged it went
@@ -88,6 +131,12 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 ## Lessons
 
 Newest first. Add one whenever a PR teaches something.
+
+- **WEB-3: Astro's `<Image>` makes one format; `<Picture>` makes several.** `formats` is a
+  `<Picture>` prop, so `<Image>` gets a single `format`, here WebP.
+- **WEB-3: a worked example needs the full width.** The Fair Price Check figures wrapped
+  onto extra lines in a half-width card. Putting the "Up close" cards in one column fixed it.
+  A screenshot showed it; the build didn't.
 
 - **WEB-2b: a page rendered with `setContent` can't load `file://` fonts.** The first
   preview image quietly fell back to a system font. Inlining the font as a data URL fixed

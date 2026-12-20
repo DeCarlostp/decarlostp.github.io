@@ -34,6 +34,13 @@ const big = project.span >= 5 && visual.kind !== "flow";
   <div class="flex justify-between gap-3 text-[13px] text-muted">
     <span>{project.eyebrow}</span>
     {project.live && <span class="text-pass">{project.status}</span>}
+    {
+      project.badge && (
+        <span class="shrink-0 self-start rounded-full border border-white/20 px-2.5 py-0.5 text-[12px] font-medium text-text">
+          {project.badge}
+        </span>
+      )
+    }
   </div>
 
   <h2

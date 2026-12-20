@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import SiteNav from "../components/SiteNav.astro";
 import ProjectTile from "../components/ProjectTile.astro";
+import LinkedInCard from "../components/LinkedInCard.astro";
 import { profile, isPlaceholder } from "../data/profile";
 import { projects, highlights } from "../data/projects";
 
@@ -76,15 +77,21 @@ const emailIsSet = !isPlaceholder(profile.email);
               <div class="h-2.5 rounded-[5px] bg-accent" style={`width:${progress}%`}></div>
             </div>
           </div>
-          <p class="m-0 text-[15px] leading-[1.6] text-muted">
-            {[degree.advancedStanding, profile.scholarship, profile.about].join(" ")}
-          </p>
+          <ul class="m-0 flex list-none flex-col gap-3 p-0 text-[15px] leading-[1.5]">
+            {
+              profile.achievements.map((item) => (
+                <li class="border-t border-divider pt-3">{item}</li>
+              ))
+            }
+          </ul>
+          <p class="m-0 text-[15px] leading-[1.6] text-muted">{profile.about}</p>
         </section>
 
+        <div class="flex flex-col gap-4 min-[860px]:col-span-5">
         <section
           id="contact"
           aria-labelledby="contact-heading"
-          class="flex flex-col justify-between gap-6 rounded-tile bg-text p-7 text-bg min-[860px]:col-span-5"
+          class="flex flex-1 flex-col justify-between gap-6 rounded-tile bg-text p-7 text-bg"
         >
           <h2 id="contact-heading" class="m-0 text-[24px] leading-[1.15] font-semibold tracking-[-0.02em] min-[860px]:text-[28px]">
             {profile.lookingFor}
@@ -104,7 +111,7 @@ const emailIsSet = !isPlaceholder(profile.email);
             <li>
               {
                 profile.linkedin.url ? (
-                  <a href={profile.linkedin.url} class="text-bg underline-offset-4 hover:underline">
+                  <a href={profile.linkedin.url} rel="noopener noreferrer" class="text-bg underline-offset-4 hover:underline">
                     LinkedIn · {profile.linkedin.label}
                   </a>
                 ) : (
@@ -119,6 +126,9 @@ const emailIsSet = !isPlaceholder(profile.email);
             </li>
           </ul>
         </section>
+
+        <LinkedInCard />
+        </div>
       </section>
     </main>
   </div>
