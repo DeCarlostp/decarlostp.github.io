@@ -21,6 +21,13 @@ truth for look, copy and spacing.
   `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
 - `src/components/VideoSlot.astro`: shows a placeholder until `video.src` is set.
 - `src/styles/global.css`: design tokens in `@theme`.
+- `src/layouts/Base.astro`: head tags, including Open Graph and Twitter card tags.
+  Every page uses it, so every page gets them.
+- `scripts/make-social-images.mjs`: makes `public/og.png` (1200x630),
+  `apple-touch-icon.png` and `favicon.ico` from the headline. Rerun it
+  (`npm run social-images`) whenever the headline changes.
+- `lychee.toml`: link-check settings. Add to its `exclude` list only for links
+  CI can't check, with a comment saying why.
 
 ## Rules
 
@@ -56,5 +63,6 @@ npm run check       # astro check (types)
 npm run build       # static build into dist/
 ```
 
-CI (`.github/workflows/ci.yml`) runs `check` and `build` on every pull request.
+CI (`.github/workflows/ci.yml`) runs `check`, `build` and a link check (lychee)
+on every pull request, all in the job "build".
 Pushing to `main` deploys with `.github/workflows/deploy.yml`.

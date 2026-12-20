@@ -1,0 +1,29 @@
+# Link check for the built site (dist/). CI runs it after `astro build`;
+# a broken link fails the "build" job.
+
+# Absolute links like /work/reconciliation are resolved inside dist/.
+# (root_dir is passed on the command line because it must be an absolute path.)
+index_files = ["index.html"]
+include_fragments = "anchor-only"
+
+# The reconciliation app on Cloud Run scales to zero, so its first response can
+# take several seconds while it starts. A generous timeout plus retries means a
+# cold start doesn't fail the build; the first try also wakes it for the retry.
+timeout = 45
+max_retries = 3
+retry_wait_time = 10
+max_concurrency = 8
+accept = ["200..=299", "429"]
+
+exclude = [
+  # The site's own absolute URLs (canonical, og:url, og:image, sitemap) point at the
+  # deployed site, which doesn't have a PR's changes until it merges. The same pages
+  # and files are checked locally in dist/ through the relative links instead.
+  '^https://decarlostp\.github\.io',
+
+  # LinkedIn answers automated checkers with status 999, even for pages that
+  # exist. lychee can't accept a status code for one host only, so LinkedIn
+  # links are skipped here and checked in a second CI step that accepts 999
+  # (see .github/workflows/ci.yml). Every other site still fails on 999.
+  '^https://([a-z]+\.)?linkedin\.com/',
+]
