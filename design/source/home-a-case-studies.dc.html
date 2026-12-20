@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio home, case studies</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
+<style>
+body{margin:0;background:#0A0A0B}
+a{color:#F5F5F7;text-decoration:none}a:hover{color:#0A84FF}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:860px){.row{grid-template-columns:minmax(0,1fr)}.big{font-size:40px !important}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#0A0A0B;color:#F5F5F7;font-family:'Geist',-apple-system,system-ui,sans-serif;">
+<div style="max-width:1160px;margin:0 auto;padding:28px 32px 80px;display:flex;flex-direction:column;gap:96px;">
+
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+<a href="#" style="font-weight:600;font-size:17px;">[YOUR NAME]</a>
+<div style="display:flex;gap:28px;font-size:15px;"><a href="#work" style="color:#A1A1A6;">Work</a><a href="#about" style="color:#A1A1A6;">About</a><a href="#contact" style="color:#A1A1A6;">Contact</a></div>
+</nav>
+
+<header style="display:flex;flex-direction:column;gap:28px;">
+<p style="margin:0;font-size:15px;color:#A1A1A6;">Networks and Cybersecurity · Griffith University · Gold Coast</p>
+<h1 class="big" style="margin:0;font-size:72px;line-height:1.02;font-weight:600;letter-spacing:-0.04em;max-width:1000px;">Secure data systems for finance, documented like production work.</h1>
+<p style="margin:0;font-size:20px;line-height:1.55;color:#A1A1A6;max-width:720px;">Each project below is written up as a case study: the problem, the architecture, the decisions I made and what I'd change. Every claim links to code, tests or a decision record.</p>
+</header>
+
+<section id="work" aria-label="Case studies" style="display:flex;flex-direction:column;">
+
+<a href="CaseStudy.dc.html" class="row" style="padding:36px 0;border-top:1px solid rgba(255,255,255,.12);">
+<div style="font-size:14px;color:#A1A1A6;line-height:1.6;">Data quality<br>Python · DuckDB · Cloud Run</div>
+<div><h2 style="margin:0 0 10px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#F5F5F7;">Bank reconciliation that closes to the cent</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#A1A1A6;">Seven validation rules and a SQL reconciliation that matches by payment reference, then by amount within three business days. Keyless deploys to Sydney.</p></div>
+<div style="text-align:right;"><div style="font-family:'Geist Mono',ui-monospace,monospace;font-size:34px;color:#30D158;">$0.00</div><div style="font-size:13px;color:#A1A1A6;margin-top:6px;">unexplained difference</div></div>
+</a>
+
+<a href="#" class="row" style="padding:36px 0;border-top:1px solid rgba(255,255,255,.12);">
+<div style="font-size:14px;color:#A1A1A6;line-height:1.6;">Data engineering<br>Databricks · PySpark · Unity Catalog</div>
+<div><h2 style="margin:0 0 10px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#F5F5F7;">Four departments, one clean table</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#A1A1A6;">A medallion pipeline over Queensland Government contract disclosures, each published in its own layout. Credits kept, amendments told apart from duplicates.</p></div>
+<div style="text-align:right;"><div style="font-family:'Geist Mono',ui-monospace,monospace;font-size:34px;">8,579</div><div style="font-size:13px;color:#A1A1A6;margin-top:6px;">rows, verified twice</div></div>
+</a>
+
+<a href="#" class="row" style="padding:36px 0;border-top:1px solid rgba(255,255,255,.12);">
+<div style="font-size:14px;color:#A1A1A6;line-height:1.6;">Security architecture<br>ANZ hackathon</div>
+<div><h2 style="margin:0 0 10px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#F5F5F7;">Stopping payment redirection in property settlements</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#A1A1A6;">A zero-trust flow that takes email out of the attack path. Concept prototype, not affiliated with ANZ.</p></div>
+<div style="text-align:right;"><div style="font-family:'Geist Mono',ui-monospace,monospace;font-size:34px;">5</div><div style="font-size:13px;color:#A1A1A6;margin-top:6px;">verification stages</div></div>
+</a>
+
+<a href="#" class="row" style="padding:36px 0;border-top:1px solid rgba(255,255,255,.12);">
+<div style="font-size:14px;color:#A1A1A6;line-height:1.6;">Team project<br>Westpac hackathon</div>
+<div><h2 style="margin:0 0 10px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#F5F5F7;">AI-assisted credit score improvement</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#A1A1A6;">My role: infrastructure and architecture design, plus [FEATURES YOU BUILT].</p></div>
+<div style="text-align:right;font-size:13px;color:#A1A1A6;padding-top:12px;">Team repo</div>
+</a>
+
+<a href="#" class="row" style="padding:36px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);">
+<div style="font-size:14px;color:#A1A1A6;line-height:1.6;">Personal app<br>Cloudflare Workers · D1</div>
+<div><h2 style="margin:0 0 10px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#F5F5F7;">deCarlos Kitchen</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#A1A1A6;">Meal planning, pantry stock and receipt scanning, built and deployed one pull request at a time.</p></div>
+<div style="text-align:right;font-size:13px;color:#A1A1A6;padding-top:12px;">In progress</div>
+</a>
+</section>
+
+<section id="about" aria-label="About" class="row">
+<div style="font-size:14px;color:#A1A1A6;">About</div>
+<div style="display:flex;flex-direction:column;gap:20px;">
+<p style="margin:0;font-size:22px;line-height:1.5;">Bachelor of IT, Networks and Cybersecurity, at Griffith University. 120 of 240 credit points done; graduating June 2028.</p>
+<div style="height:6px;border-radius:3px;background:#2C2C2E;"><div style="height:6px;border-radius:3px;background:#0A84FF;width:50%;"></div></div>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#A1A1A6;">80 credit points of advanced standing from my Diploma of IT (Business Analysis). [SCHOLARSHIP NAME, YEAR]. [A FEW LINES ABOUT YOU, IN YOUR WORDS].</p>
+</div>
+<div></div>
+</section>
+
+<section id="contact" aria-label="Contact" class="row">
+<div style="font-size:14px;color:#A1A1A6;">Contact</div>
+<div style="display:flex;flex-direction:column;gap:12px;">
+<p style="margin:0;font-size:22px;line-height:1.5;">Looking for internships in cloud, data and security.</p>
+<div style="display:flex;flex-wrap:wrap;gap:24px;font-size:16px;"><a href="#">[YOUR EMAIL]</a><a href="#" style="color:#A1A1A6;">LinkedIn</a><a href="#" style="color:#A1A1A6;">GitHub</a></div>
+</div>
+<div></div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2220}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

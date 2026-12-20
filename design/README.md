@@ -1,0 +1,62 @@
+# Design reference
+
+Mockups for the portfolio site, made on a design canvas. They are the
+reference for the build, not production code.
+
+## What to build
+
+- **Home page: direction B, bento** (`screens/home-b-bento.png`,
+  `source/home-b-bento.dc.html`). A headline, then project tiles that each
+  show something real (the reconciliation lines, the bronze/silver/gold
+  bars, the five-stage flow), a row of real figures, an About tile with the
+  degree progress bar, and a light contact card.
+- **Project pages: the case-study layout** (`screens/project-page-part-1.png`,
+  `screens/project-page-part-2.png`, `source/project-page.dc.html`).
+  Header and facts, a video slot near the top, then The problem, How it
+  works, Decisions, Results, What I learned, and a link to the next project.
+- Direction A (`home-a-case-studies.*`) was the alternative home page. Keep
+  it for reference only; its calmer project rows may be reused later.
+
+The `.dc.html` files are canvas sources: read them for exact copy, sizes,
+spacing and colours. They need the canvas runtime to render, so use the
+PNGs to see them.
+
+## Tokens
+
+| Token | Value | Use |
+|---|---|---|
+| Background | `#0A0A0B` | page |
+| Surface | `#161618` | tiles, cards |
+| Inset | `#0E0E10` | the reconciliation box inside a tile |
+| Hairline | `rgba(255,255,255,.08)` card border, `.12` dividers | |
+| Text | `#F5F5F7` | |
+| Muted text | `#A1A1A6` | labels, body copy |
+| Accent | `#0A84FF` | links, progress bar, highlights |
+| Pass | `#30D158` | results that passed (e.g. `$0.00`, "Live") |
+| Medallion | bronze `#A8621C`, silver `#8E8E93`, gold `#C09000` | Project 1 bars only |
+
+- Type: **Geist** for everything, **Geist Mono** for financial figures.
+  Headline 64px / 1.02 / -0.035em; h2 24-32px / 600; body 15-20px / 1.5-1.6.
+- Radii: tiles 24px, inner boxes 16px, buttons fully rounded.
+- Content width 1240px (home), 1080px (project pages); 32px gutters.
+- Dark theme only (an Apple Dark Mode feel). Text contrast at least 4.5:1.
+
+## Content rules
+
+- Every figure is real and comes from a project's repo (tests, rows,
+  reconciliation totals). Anything not yet known stays a visible
+  `[PLACEHOLDER]`, never an invented value.
+- `[YOUR NAME]`, `[YOUR EMAIL]`, LinkedIn, scholarship, Westpac features and
+  the About text are placeholders until the owner fills them in.
+
+## Motion (for later, not the first build)
+
+The site will get Apple-style scroll effects once the content is in place:
+
+- Smooth scrolling (Lenis) and scroll-driven reveals and pinned sections
+  (GSAP ScrollTrigger; GSAP is free, under its own no-charge licence).
+- Native CSS where it's enough: `scroll-behavior`, scroll-driven animations,
+  and Astro View Transitions between pages.
+- Every effect turns off under `prefers-reduced-motion`, and nothing is
+  hidden until an animation shows it: the page must read fully with
+  JavaScript off.
