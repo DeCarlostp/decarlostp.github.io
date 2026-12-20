@@ -24,3 +24,33 @@ jobs:
         run: npm run check
       - name: Build
         run: npm run build
+      # Every link in the built site, internal and external. Settings and the
+      # allow-list (with reasons) are in lychee.toml. A broken link fails this job.
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config lychee.toml
+            --root-dir ${{ github.workspace }}/dist
+            --no-progress
+            'dist/**/*.html'
+          fail: true
+      # LinkedIn only. It answers checkers with 999 ("request denied") whether or
+      # not the page exists, so 999 counts as OK here and nowhere else. This still
+      # catches a mistyped domain or a connection failure, but it can't tell a live
+      # profile from a dead one: check the LinkedIn link by hand when it changes.
+      # failIfEmpty is off because the profile link is still a placeholder.
+      - name: Check LinkedIn links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config lychee.toml
+            --root-dir ${{ github.workspace }}/dist
+            --no-progress
+            --include '^https://([a-z]+\.)?linkedin\.com/'
+            --exclude '.*'
+            --accept '200..=299,429,999'
+            'dist/**/*.html'
+          fail: true
+          failIfEmpty: false
+          output: lychee/linkedin.md
