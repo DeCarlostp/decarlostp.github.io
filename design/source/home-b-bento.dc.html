@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio home, bento</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
+<style>
+body{margin:0;background:#0A0A0B}
+a{color:#F5F5F7;text-decoration:none}a:hover{color:#0A84FF}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.bento{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:auto !important}.hero h1{font-size:44px !important}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#0A0A0B;color:#F5F5F7;font-family:'Geist',-apple-system,system-ui,sans-serif;">
+<div style="max-width:1240px;margin:0 auto;padding:28px 32px 64px;display:flex;flex-direction:column;gap:56px;">
+
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+<a href="#" style="font-weight:600;font-size:17px;letter-spacing:-0.01em;">[YOUR NAME]</a>
+<div style="display:flex;gap:28px;font-size:15px;color:#A1A1A6;">
+<a href="#work" style="color:#A1A1A6;">Work</a>
+<a href="#about" style="color:#A1A1A6;">About</a>
+<a href="#contact" style="color:#A1A1A6;">Contact</a>
+</div>
+</nav>
+
+<header class="hero" style="display:flex;flex-direction:column;gap:20px;max-width:920px;">
+<h1 style="margin:0;font-size:64px;line-height:1.02;font-weight:600;letter-spacing:-0.035em;">I build cloud data systems that finance teams can trust.</h1>
+<p style="margin:0;font-size:19px;line-height:1.5;color:#A1A1A6;max-width:680px;">IT student at Griffith University, majoring in Networks and Cybersecurity. Pipelines, reconciliation and security architecture, with the tests and decision records to back them.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+<a href="#work" style="padding:12px 20px;border-radius:999px;background:#F5F5F7;color:#0A0A0B;font-weight:600;font-size:15px;">See the work</a>
+<a href="#contact" style="padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-weight:500;font-size:15px;">Get in touch</a>
+</div>
+</header>
+
+<section id="work" aria-label="Work" class="bento">
+
+<a href="CaseStudy.dc.html" style="grid-column:span 7;background:#161618;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px;">
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#A1A1A6;"><span>Data quality · Python · DuckDB · Cloud Run</span><span style="color:#30D158;">Live</span></div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#F5F5F7;">Bank reconciliation that closes to the cent</h2>
+<div style="background:#0E0E10;border-radius:16px;padding:18px 20px;font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;line-height:2;color:#A1A1A6;">
+<div style="display:flex;justify-content:space-between;"><span>Opening balance</span><span style="color:#F5F5F7;">$2,500,000.00</span></div>
+<div style="display:flex;justify-content:space-between;"><span>Ledger movements</span><span style="color:#F5F5F7;">−$71,515.70</span></div>
+<div style="display:flex;justify-content:space-between;"><span>Items explained</span><span style="color:#F5F5F7;">+$25,427.15</span></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:4px;"><span>Unexplained difference</span><span style="color:#30D158;">$0.00</span></div>
+</div>
+</a>
+
+<a href="#" style="grid-column:span 5;background:#161618;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px;">
+<div style="font-size:13px;color:#A1A1A6;">Data engineering · Databricks · PySpark</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#F5F5F7;">Four departments, one clean table</h2>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#A1A1A6;">
+<div><div style="display:flex;justify-content:space-between;"><span>Bronze · as published</span><span style="color:#F5F5F7;">8,579 rows</span></div><div style="height:8px;border-radius:4px;background:#A8621C;margin-top:6px;width:100%;"></div></div>
+<div><div style="display:flex;justify-content:space-between;"><span>Silver · one schema, checked</span><span style="color:#F5F5F7;">9 rules</span></div><div style="height:8px;border-radius:4px;background:#8E8E93;margin-top:6px;width:86%;"></div></div>
+<div><div style="display:flex;justify-content:space-between;"><span>Gold · ready to report</span><span style="color:#F5F5F7;">in progress</span></div><div style="height:8px;border-radius:4px;background:#C09000;margin-top:6px;width:40%;"></div></div>
+</div>
+</a>
+
+<a href="#" style="grid-column:span 5;background:#161618;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px;">
+<div style="font-size:13px;color:#A1A1A6;">Security architecture · ANZ hackathon</div>
+<h2 style="margin:0;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;color:#F5F5F7;">Stopping payment redirection in property settlements</h2>
+<div aria-hidden="true" style="display:flex;align-items:center;gap:6px;">
+<span style="width:34px;height:34px;border-radius:50%;background:#2C2C2E;"></span><span style="flex:1;height:2px;background:#3A3A3C;"></span>
+<span style="width:34px;height:34px;border-radius:50%;background:#2C2C2E;"></span><span style="flex:1;height:2px;background:#3A3A3C;"></span>
+<span style="width:34px;height:34px;border-radius:50%;background:#2C2C2E;"></span><span style="flex:1;height:2px;background:#3A3A3C;"></span>
+<span style="width:34px;height:34px;border-radius:50%;background:#2C2C2E;"></span><span style="flex:1;height:2px;background:#3A3A3C;"></span>
+<span style="width:34px;height:34px;border-radius:50%;background:#0A84FF;"></span>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#A1A1A6;">Five-stage zero-trust flow: signed tokens, payee confirmation, biometric checks, audit log. Concept prototype, not affiliated with ANZ.</p>
+</a>
+
+<a href="#" style="grid-column:span 4;background:#161618;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;">
+<div style="font-size:13px;color:#A1A1A6;">Team project · Westpac hackathon</div>
+<h2 style="margin:0;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;color:#F5F5F7;">AI-assisted credit score improvement</h2>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#A1A1A6;">My role: infrastructure and architecture design, plus [FEATURES YOU BUILT].</p>
+</a>
+
+<a href="#" style="grid-column:span 3;background:#161618;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;">
+<div style="font-size:13px;color:#A1A1A6;">Personal app</div>
+<h2 style="margin:0;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;color:#F5F5F7;">deCarlos Kitchen</h2>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#A1A1A6;">Meal planning, stock and receipts. Cloudflare Workers, D1, auto-deploy.</p>
+</a>
+
+<div style="grid-column:span 12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;" class="bento">
+<div style="grid-column:span 1;padding:24px 4px;border-top:1px solid rgba(255,255,255,.1);"><div style="font-size:40px;font-weight:600;letter-spacing:-0.03em;">118</div><div style="font-size:14px;color:#A1A1A6;margin-top:4px;">automated tests on the reconciliation tool</div></div>
+<div style="grid-column:span 1;padding:24px 4px;border-top:1px solid rgba(255,255,255,.1);"><div style="font-size:40px;font-weight:600;letter-spacing:-0.03em;">8,579</div><div style="font-size:14px;color:#A1A1A6;margin-top:4px;">Queensland Government contract rows loaded</div></div>
+<div style="grid-column:span 1;padding:24px 4px;border-top:1px solid rgba(255,255,255,.1);"><div style="font-size:40px;font-weight:600;letter-spacing:-0.03em;">0</div><div style="font-size:14px;color:#A1A1A6;margin-top:4px;">stored cloud keys: deploys use federated identity</div></div>
+<div style="grid-column:span 1;padding:24px 4px;border-top:1px solid rgba(255,255,255,.1);"><div style="font-size:40px;font-weight:600;letter-spacing:-0.03em;">$0</div><div style="font-size:14px;color:#A1A1A6;margin-top:4px;">idle hosting cost, by design</div></div>
+</div>
+
+<div id="about" style="grid-column:span 7;background:#161618;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px;">
+<div style="font-size:13px;color:#A1A1A6;">About</div>
+<h2 style="margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;">Bachelor of IT, Networks and Cybersecurity · Griffith University</h2>
+<div>
+<div style="display:flex;justify-content:space-between;font-size:14px;color:#A1A1A6;"><span>120 of 240 credit points</span><span>Graduating June 2028</span></div>
+<div style="height:10px;border-radius:5px;background:#2C2C2E;margin-top:8px;"><div style="height:10px;border-radius:5px;background:#0A84FF;width:50%;"></div></div>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#A1A1A6;">80 credit points of advanced standing from my Diploma of IT (Business Analysis). [SCHOLARSHIP NAME, YEAR]. [A FEW LINES ABOUT YOU, IN YOUR WORDS].</p>
+</div>
+
+<div id="contact" style="grid-column:span 5;background:#F5F5F7;color:#0A0A0B;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;">
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;">Looking for internships in cloud, data and security.</h2>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:15px;">
+<a href="#" style="color:#0A0A0B;font-weight:600;">[YOUR EMAIL]</a>
+<a href="#" style="color:#0A0A0B;">LinkedIn · [YOUR PROFILE]</a>
+<a href="#" style="color:#0A0A0B;">GitHub · DeCarlostp</a>
+</div>
+</div>
+
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1580}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

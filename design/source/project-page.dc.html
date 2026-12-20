@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study, reconciliation tool</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
+<style>
+body{margin:0;background:#0A0A0B}
+a{color:#0A84FF;text-decoration:none}a:hover{color:#409CFF}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:40px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.two,.cards,.flow{grid-template-columns:minmax(0,1fr)}.big{font-size:40px !important}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#0A0A0B;color:#F5F5F7;font-family:'Geist',-apple-system,system-ui,sans-serif;">
+<article style="max-width:1080px;margin:0 auto;padding:28px 32px 96px;display:flex;flex-direction:column;gap:72px;">
+
+<a href="EditorialHome.dc.html" style="font-size:15px;color:#A1A1A6;">← All work</a>
+
+<header style="display:flex;flex-direction:column;gap:24px;margin-top:-32px;">
+<p style="margin:0;font-size:15px;color:#A1A1A6;">Case study · Data quality</p>
+<h1 class="big" style="margin:0;font-size:64px;line-height:1.03;font-weight:600;letter-spacing:-0.035em;">Bank reconciliation that closes to the cent</h1>
+<p style="margin:0;font-size:20px;line-height:1.55;color:#A1A1A6;max-width:760px;">A tool that checks a general ledger against the bank before anyone reports from it, and explains every dollar of difference in plain English.</p>
+<dl style="margin:8px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;font-size:14px;">
+<div><dt style="color:#A1A1A6;">Role</dt><dd style="margin:4px 0 0;">Solo: design, review, decisions</dd></div>
+<div><dt style="color:#A1A1A6;">Stack</dt><dd style="margin:4px 0 0;">Python, pandas, DuckDB, Streamlit</dd></div>
+<div><dt style="color:#A1A1A6;">Runs on</dt><dd style="margin:4px 0 0;">Google Cloud Run, Sydney</dd></div>
+<div><dt style="color:#A1A1A6;">Links</dt><dd style="margin:4px 0 0;display:flex;gap:14px;"><a href="#">Live app</a><a href="#">Code</a></dd></div>
+</dl>
+</header>
+
+<section aria-label="Walkthrough video" style="position:relative;width:100%;aspect-ratio:16 / 9;border-radius:24px;background:#161618;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
+<button aria-label="Play walkthrough video" style="width:76px;height:76px;border-radius:50%;border:0;background:#F5F5F7;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0A0A0B"/></svg></button>
+<div style="font-size:15px;color:#A1A1A6;">Walkthrough · 2 min · [VIDEO OF YOU EXPLAINING THE SOLUTION]</div>
+</section>
+
+<section class="two" aria-label="The problem">
+<h2 style="margin:0;font-size:15px;font-weight:500;color:#A1A1A6;">The problem</h2>
+<p style="margin:0;font-size:22px;line-height:1.55;">Finance teams report from ledgers that don't always match the bank. Descriptions never line up, payments clear days later, and one mistyped date or duplicate can hide inside thousands of rows. The question isn't whether there are differences, it's whether every one is explained.</p>
+</section>
+
+<section class="two" aria-label="How it works">
+<h2 style="margin:0;font-size:15px;font-weight:500;color:#A1A1A6;">How it works</h2>
+<div style="display:flex;flex-direction:column;gap:16px;">
+<div class="flow">
+<div style="background:#161618;border-radius:16px;padding:20px;"><div style="font-size:13px;color:#A1A1A6;">Load</div><div style="font-size:17px;font-weight:600;margin-top:6px;">Ledger, bank, chart of accounts</div></div>
+<div style="background:#161618;border-radius:16px;padding:20px;"><div style="font-size:13px;color:#A1A1A6;">Validate</div><div style="font-size:17px;font-weight:600;margin-top:6px;">Seven rules, each tested</div></div>
+<div style="background:#161618;border-radius:16px;padding:20px;"><div style="font-size:13px;color:#A1A1A6;">Reconcile</div><div style="font-size:17px;font-weight:600;margin-top:6px;">Reference first, then amount ±3 business days</div></div>
+<div style="background:#161618;border-radius:16px;padding:20px;"><div style="font-size:13px;color:#30D158;">Report</div><div style="font-size:17px;font-weight:600;margin-top:6px;">Excel exceptions, $0.00 unexplained</div></div>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#A1A1A6;">Every change ships through a pull request, tests on Linux, and a keyless deploy to Cloud Run. [FULL ARCHITECTURE DIAGRAM FROM THE PROJECT PAGE GOES HERE]</p>
+</div>
+</section>
+
+<section class="two" aria-label="Decisions">
+<h2 style="margin:0;font-size:15px;font-weight:500;color:#A1A1A6;">Decisions</h2>
+<div class="cards">
+<div style="background:#161618;border-radius:20px;padding:24px;"><h3 style="margin:0 0 8px;font-size:18px;font-weight:600;">Money is exact decimal</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#A1A1A6;">DECIMAL(18, 2), never floating point, so cents add up and the statement closes to $0.00.</p></div>
+<div style="background:#161618;border-radius:20px;padding:24px;"><h3 style="margin:0 0 8px;font-size:18px;font-weight:600;">Matched like real bank data</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#A1A1A6;">Payment reference first, amount and business days second. Descriptions never decide a match.</p></div>
+<div style="background:#161618;border-radius:20px;padding:24px;"><h3 style="margin:0 0 8px;font-size:18px;font-weight:600;">Uploads are untrusted</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#A1A1A6;">Text that could run as an Excel formula is written as plain text, so the report can't attack whoever opens it.</p></div>
+<div style="background:#161618;border-radius:20px;padding:24px;"><h3 style="margin:0 0 8px;font-size:18px;font-weight:600;">No stored keys</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#A1A1A6;">GitHub signs in to Google Cloud with short-lived federated identity; the app runs with no permissions.</p></div>
+</div>
+</section>
+
+<section class="two" aria-label="Results">
+<h2 style="margin:0;font-size:15px;font-weight:500;color:#A1A1A6;">Results</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;">
+<div style="border-top:1px solid rgba(255,255,255,.12);padding-top:16px;"><div style="font-size:44px;font-weight:600;letter-spacing:-0.03em;">118</div><div style="font-size:14px;color:#A1A1A6;margin-top:4px;">automated tests</div></div>
+<div style="border-top:1px solid rgba(255,255,255,.12);padding-top:16px;"><div style="font-size:44px;font-weight:600;letter-spacing:-0.03em;">154</div><div style="font-size:14px;color:#A1A1A6;margin-top:4px;">lines matched in the sample, 10 explained</div></div>
+<div style="border-top:1px solid rgba(255,255,255,.12);padding-top:16px;"><div style="font-size:44px;font-weight:600;letter-spacing:-0.03em;color:#30D158;">$0.00</div><div style="font-size:14px;color:#A1A1A6;margin-top:4px;">unexplained difference</div></div>
+</div>
+</section>
+
+<section class="two" aria-label="What I learned">
+<h2 style="margin:0;font-size:15px;font-weight:500;color:#A1A1A6;">What I learned</h2>
+<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:1.55;">
+<li>Fix the rule, not the test data: the first matching window was bent to fit the samples.</li>
+<li>Test where you deploy: Linux CI caught a date bug my Mac didn't show.</li>
+<li>Write the trade-offs down: every choice above has a decision record.</li>
+</ul>
+</section>
+
+<a href="#" style="align-self:flex-start;padding:14px 22px;border-radius:999px;background:#F5F5F7;color:#0A0A0B;font-weight:600;font-size:15px;">Next: Four departments, one clean table →</a>
+
+</article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2540}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
