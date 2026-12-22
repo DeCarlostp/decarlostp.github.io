@@ -267,6 +267,8 @@ export const projects: Project[] = [
       screenshot: {
         heading: "The dashboard",
         placeholder: "[SCREENSHOT OF THE DATABRICKS DASHBOARD]",
+        file: "full_dashboard.png",
+        alt: "The Databricks dashboard for Queensland Government contract disclosures. A title line reads 8,579 rows from 4 departments, 8,191 reported, 388 quarantined with a reason. Counters show net contract value $2.44B, 8,191 contracts reported and 4 departments. Below are four bar charts: net contract value by department, with Housing at $1.94B; each department's value by contract size, with $10M+ contracts making up 56.81% of Housing's; limited tender share where a method is published, from 43.9% for Housing to 10.5% for Energy; and the share of value going to each department's top 10 suppliers, from 68.6% for Energy to 27.8% for Environment.",
         caption: "The Databricks SQL dashboard. It's private to my workspace, so the charts above redraw its four charts from an export of the gold tables.",
       },
       learned: [

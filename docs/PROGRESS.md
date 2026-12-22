@@ -2,6 +2,15 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 23/12/2026 · Brief WEB-7: Databricks dashboard screenshot
+
+- **`/work/databricks-pipeline`.** The dashboard screenshot replaces its placeholder. The
+  image is `full_dashboard.png` from the `databricks-finance-pipeline` repo (PR #4,
+  `docs/images/`), and its alt text gives the dashboard's headline figures.
+- The design README no longer lists the dashboard screenshot as a placeholder.
+- The screenshot's metadata is stripped with `npm run strip-photo-metadata`. CI caught it:
+  screenshots go through the same check as photos.
+
 ## 22/12/2026 · Brief WEB-6: About text, one sentence
 
 - **About.** "especially in banking" is now "especially where people's money and personal

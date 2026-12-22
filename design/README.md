@@ -58,8 +58,8 @@ PNGs to see them.
 - Every figure is real and comes from a project's repo (tests, rows,
   reconciliation totals). Anything not yet known stays a visible
   `[PLACEHOLDER]`, never an invented value.
-- The walkthrough and demo videos, the architecture diagrams and the Databricks
-  dashboard screenshot are still placeholders until the owner fills them in.
+- The walkthrough and demo videos and the architecture diagrams are still
+  placeholders until the owner fills them in.
 
 ## Motion (for later, not the first build)
 
