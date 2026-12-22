@@ -31,6 +31,12 @@
     color-scheme: dark;
     --hairline: rgb(255 255 255 / 0.08);
     --divider: rgb(255 255 255 / 0.12);
+    /* Contract size bands, smallest to largest: one blue scale, light to dark. */
+    --band-1: #d6e9ff;
+    --band-2: #94c6ff;
+    --band-3: #4da3ff;
+    --band-4: #0a84ff;
+    --band-5: #0a5db5;
   }
 
   html {
@@ -73,6 +79,36 @@
 
   .border-divider {
     border-color: var(--divider);
+  }
+
+  .chart-tip {
+    position: absolute;
+    z-index: 1;
+    width: max-content;
+    max-width: min(280px, 100%);
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--color-track);
+    font-size: 13px;
+    line-height: 1.45;
+    pointer-events: none;
+  }
+
+  .chart-tip strong,
+  .chart-tip span {
+    display: block;
+  }
+
+  .chart-tip strong {
+    font-weight: 600;
+  }
+
+  .chart-tip span {
+    color: var(--color-muted);
+  }
+
+  .chart-dim {
+    opacity: 0.45;
   }
 
   .skip-link {

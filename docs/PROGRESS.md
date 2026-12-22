@@ -2,6 +2,44 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 22/12/2026 · Brief WEB-4: Databricks case study and interactive charts
+
+- **`/work/databricks-pipeline`.** Same layout as the other case studies, with placeholders
+  for the video, the architecture diagram and the dashboard screenshot. Facts come from the
+  `databricks-finance-pipeline` repo, including its open PR #4 (`p1-d-governance`, read at
+  `10458d0`). The page doesn't mention the scheduled job. It also leaves out the ABN mask
+  and the governance notebook, because they haven't run in Databricks yet.
+- **Four charts**, the same four as the Databricks dashboard: net value, value by contract
+  size, limited tender share and top 10 supplier share. Observable Plot draws them in the
+  browser. The library is about 125 kB gzipped and loads only when a chart comes near the
+  screen, from our own site. There's a tooltip on hover or tap, and no animation.
+  - The contract size chart shows shares of each department's value. In dollars, Energy's
+    bar would be too short to see next to Housing's.
+  - Each chart has a caption and a data table. With JavaScript off, or if a script fails to
+    load, the table is open and the empty chart is hidden.
+  - The limited tender chart says 453 of 8,191 contracts publish a method. DASHBOARD.md
+    says 456 of 8,579. Both are right: 456 counts raw rows, and 453 counts contracts in
+    silver, after quarantine.
+- **`databricks-gold.json`** holds the values from the 21/12/2026 run, to be confirmed by
+  regenerating them on the Mac. `npm run check-data` runs at the start of every build, in
+  CI and in the deploy. It checks the shape, rejects any extra field, and checks the totals
+  to the cent. `npm test` breaks a copy in 12 ways and expects each one to be caught.
+  - Size bands leave out credits and $0 rows, and the JSON has no field for those. The
+    check holds what's left over per department: Environment 85 contracts and
+    -$120,954.00, Energy 2 contracts and -$83,989.90, Housing and Police nothing. These
+    come from subtracting the brief's own numbers, so confirm them against gold's `Credit`
+    and `Value not stated` bands.
+- **Home.** The Databricks tile links to the page. It shows 8,191 silver rows and 4 gold
+  tables, and says "Pipeline and dashboard done, scheduled job in progress".
+- `ScreenshotSlot.astro` shows a placeholder until `screenshot.file` is set in
+  `projects.ts`. The build fails if the file is missing or has no alt text.
+- The design README has the size band colours and the chart rules.
+- Checked in a headless browser: no sideways scroll at 390px, no overlapping chart labels,
+  tooltips by mouse and tap, JavaScript off, chart scripts blocked, and no request to
+  another site. `astro check` has 0 errors.
+- Next: regenerate the JSON on the Mac, then add the dashboard screenshot, the diagram and
+  the video.
+
 ## 20/12/2026 · Credit Dragon: photo from the finals
 
 - "From the finals" on `/work/credit-dragon` now shows one photo of me presenting, with alt
@@ -145,6 +183,17 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 ## Lessons
 
 Newest first. Add one whenever a PR teaches something.
+
+- **WEB-4: a total can only be checked if the data says what was left out.** The size bands
+  don't add up to the department totals, because credits and $0 rows aren't in them. A
+  check for "roughly equal" would also accept a typo. Writing down the exact leftover for
+  each department means a one-cent change is caught.
+- **WEB-4: the nearest bar isn't always the one under the pointer.** Picking the nearest
+  middle, as chart tooltips often do, can choose a thin segment while the pointer is on
+  the wide one beside it. The tooltip now looks up which segment covers the pointer.
+- **WEB-4: start from the version that works without JavaScript.** The page ships with the
+  tables open, and a script swaps in the charts. If that script never loads, the reader
+  still has the numbers.
 
 - **Photo: a dependency bot doesn't read peer ranges.** Dependabot proposed TypeScript 7
   while `@astrojs/check` still pins 5 or 6, so `npm ci` failed before any check ran. An

@@ -34,12 +34,24 @@ PNGs to see them.
 | Accent | `#0A84FF` | links, progress bar, highlights |
 | Pass | `#30D158` | results that passed (e.g. `$0.00`, "Live") |
 | Medallion | bronze `#A8621C`, silver `#8E8E93`, gold `#C09000` | Project 1 bars only |
+| Size bands | `#D6E9FF` `#94C6FF` `#4DA3FF` `#0A84FF` `#0A5DB5` | contract size in charts, smallest to largest |
 
 - Type: **Geist** for everything, **Geist Mono** for financial figures.
   Headline 64px / 1.02 / -0.035em; h2 24-32px / 600; body 15-20px / 1.5-1.6.
 - Radii: tiles 24px, inner boxes 16px, buttons fully rounded.
 - Content width 1240px (home), 1080px (project pages); 32px gutters.
 - Dark theme only (an Apple Dark Mode feel). Text contrast at least 4.5:1.
+
+## Charts
+
+- One measure per chart. Single-series bars use the accent; size bands use the
+  blue scale above, light for small contracts to dark for $10M and over.
+- Bars are horizontal and 20px thick, with the name and a note above each bar
+  and the number at its end. Text is never in a series colour. Text on a band is
+  the page background colour, except on the darkest, where it is Text.
+- Every chart has a visible caption, a hover or tap tooltip and a data table.
+  With JavaScript off, only the caption and the table show.
+- No animation.
 
 ## Content rules
 

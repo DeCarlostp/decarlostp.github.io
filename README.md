@@ -18,7 +18,8 @@ Needs Node 22.23.4 or later.
 npm ci
 npm run dev        # http://localhost:4321
 npm run check      # type-check
-npm run build      # static site in dist/
+npm test           # tests for the chart data check
+npm run build      # checks the chart data, then builds dist/
 ```
 
 ## Where the content lives
@@ -26,6 +27,8 @@ npm run build      # static site in dist/
 - `src/data/profile.ts`: name, email, links, degree, credit points and the About text.
 - `src/data/projects.ts`: one entry per project. The home tiles and the case-study
   pages are built from it.
+- `src/data/databricks-gold.json`: the numbers behind the charts on the Databricks
+  page, exported from the pipeline's gold tables. The build stops if they don't add up.
 
 Anything still unknown is a visible `[PLACEHOLDER]`. Change it in those two files,
 not in the pages.
@@ -41,6 +44,6 @@ colours, type and layout rules, and `design/screens/` has the mockups.
 
 ## How changes ship
 
-Every change goes through a pull request. CI builds the site, type-checks it
-and checks every link, internal and external. Merging to `main` deploys to
+Every change goes through a pull request. CI builds the site, type-checks it,
+checks the chart data and checks every link, internal and external. Merging to `main` deploys to
 GitHub Pages. Progress and lessons are in `docs/PROGRESS.md`.
