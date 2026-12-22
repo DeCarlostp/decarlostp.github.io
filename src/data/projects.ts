@@ -1,6 +1,8 @@
 // One entry per project. Every figure comes from the project's own repo
 // (test runs, row counts, reconciliation totals). Unknowns stay [PLACEHOLDERS].
 
+import { gold, number, shortMoney } from "./databricks-gold";
+
 export interface Figure {
   value: string;
   label: string;
@@ -35,6 +37,16 @@ export interface Photo {
   caption?: string;
 }
 
+export interface Screenshot {
+  heading: string;
+  /** File name inside src/assets/<project slug>/. Leave undefined to show the placeholder. */
+  file?: string;
+  /** Required once there's a file. */
+  alt?: string;
+  caption: string;
+  placeholder: string;
+}
+
 export interface CaseStudy {
   kicker: string;
   intro: string;
@@ -58,6 +70,8 @@ export interface CaseStudy {
   spotlights?: Spotlight[];
   /** "From the finals" and similar. The section is hidden until a listed file exists. */
   photos?: { heading: string; items: Photo[] };
+  /** One screenshot of the finished thing, or its placeholder. */
+  screenshot?: Screenshot;
   steps: { label: string; text: string; tone?: "pass" }[];
   howItWorksNote: string;
   decisions: { title: string; text: string }[];
@@ -95,6 +109,15 @@ const reconFigures: Figure[] = [
   { value: "112", label: "automated tests" },
   { value: "154", label: "lines matched in the sample, 10 explained" },
   { value: "$0.00", label: "unexplained difference", tone: "pass" },
+];
+
+const goldFigures: Figure[] = [
+  { value: number(gold.pipeline.bronze_rows), label: "contract rows loaded from four departments" },
+  { value: number(gold.pipeline.silver_rows), label: "contracts that passed the checks" },
+  { value: number(gold.pipeline.quarantine_rows), label: "rows in quarantine, each with a reason" },
+  { value: shortMoney(gold.pipeline.net_value), label: "net contract value across the four departments" },
+  { value: "4", label: "reporting tables in gold, with no supplier names" },
+  { value: "$0.00", label: "difference between silver and gold", tone: "pass" },
 ];
 
 export const projects: Project[] = [
@@ -177,23 +200,82 @@ export const projects: Project[] = [
       "Queensland Government contract data from four departments, loaded as published, conformed to one checked schema, then shaped for reporting.",
     eyebrow: "Data engineering · Databricks · PySpark",
     category: "Data engineering",
-    stack: ["Databricks", "PySpark"],
-    status: "In progress",
-    links: {},
-    tileNote: "Case study coming soon",
+    stack: ["Databricks", "PySpark", "Delta", "Unity Catalog", "Databricks SQL"],
+    status: "Pipeline and dashboard done, scheduled job in progress",
+    links: {
+      caseStudy: "/work/databricks-pipeline",
+      code: "https://github.com/DeCarlostp/databricks-finance-pipeline",
+    },
+    tileNote: "Pipeline and dashboard done, scheduled job in progress",
     span: 5,
     visual: {
       kind: "medallion",
       layers: [
-        { label: "Bronze · as published", value: "8,579 rows", color: "bronze", width: 100 },
-        { label: "Silver · one schema, checked", value: "9 rules", color: "silver", width: 86 },
-        { label: "Gold · ready to report", value: "in progress", color: "gold", width: 40 },
+        { label: "Bronze · as published", value: `${number(gold.pipeline.bronze_rows)} rows`, color: "bronze", width: 100 },
+        { label: "Silver · one schema, checked", value: `${number(gold.pipeline.silver_rows)} rows`, color: "silver", width: 95 },
+        { label: "Gold · ready to report", value: "4 tables", color: "gold", width: 40 },
       ],
     },
-    figures: [
-      { value: "8,579", label: "Queensland Government contract rows loaded" },
-      { value: "9", label: "quality rules in silver" },
-    ],
+    figures: goldFigures,
+    // Facts from the repo's README, DECISIONS, DASHBOARD and PROGRESS (PR #4 branch).
+    caseStudy: {
+      kicker: "Case study · Data engineering",
+      intro:
+        "Four Queensland Government departments publish the contracts they award, each in its own CSV layout. This pipeline loads the files as published, checks every row against one schema, and builds reporting tables that match the checked data to the cent.",
+      role: "Solo: design, review, decisions",
+      runsOn: "Databricks Free Edition, serverless",
+      video: {
+        placeholder: "Walkthrough · [VIDEO OF YOU EXPLAINING THE PIPELINE, ABOUT 2 MIN]",
+      },
+      problem:
+        "I modelled this project on Option A of Queensland Treasury Corporation's (QTC) Data & Analytics internship: collect, transform and organise financial data, check its quality, build datasets people can reuse for reporting, and document it on a cloud platform. Mine is portfolio scale, with four files and 8,579 rows of real open data. The files disagree on column names, on how they write dates and money, and even on text encoding. It isn't affiliated with QTC or the Queensland Government.",
+      steps: [
+        { label: "Bronze", text: "Each file as published, every column text" },
+        { label: "Silver", text: "One typed schema, nine quality rules" },
+        { label: "Gold", text: "Four reporting tables, checked against silver" },
+        { label: "Dashboard", text: "Four charts in Databricks SQL", tone: "pass" },
+      ],
+      howItWorksNote:
+        "Unity Catalog holds every table in one catalog, with a schema for each layer. The transformations are plain Python functions and the notebooks only call them, so the code that runs in Databricks is the code the tests run on local Spark. [ARCHITECTURE DIAGRAM GOES HERE]",
+      decisions: [
+        {
+          title: "Bronze keeps everything as text",
+          text: "Guessing types can lose a leading zero. Each department keeps its own table and columns, so silver can be fixed and rebuilt without going back to the CSV.",
+        },
+        {
+          title: "Failed rows go to quarantine",
+          text: "Nobody can see a dropped row. A row that breaks a rule is kept with the rule's name, a plain-English reason and the original row.",
+        },
+        {
+          title: "Unclear formats are refused",
+          text: "A two-digit year or a month-first date goes to quarantine. A wrong guess would look exactly like good data.",
+        },
+        {
+          title: "Shares use gross value",
+          text: "In one test year, credits nearly cancelled the contracts and a share of net value came out at 5087%. Money is exact decimal, never floating point.",
+        },
+        {
+          title: "No supplier names in gold",
+          text: "Some suppliers are sole traders, so spend by supplier would be spend by person. Gold counts suppliers and never names them, and a test checks that.",
+        },
+        {
+          title: "Compare departments, not years",
+          text: "Each file covers a different period. A line over years would show when files were published and look like a trend.",
+        },
+      ],
+      results: goldFigures,
+      screenshot: {
+        heading: "The dashboard",
+        placeholder: "[SCREENSHOT OF THE DATABRICKS DASHBOARD]",
+        caption: "The Databricks SQL dashboard. It's private to my workspace, so the charts above redraw its four charts from an export of the gold tables.",
+      },
+      learned: [
+        "A value that looks wrong can mean something. I first sent 84 contracts worth $0 to quarantine as typos. In 83 of them the description says it's a standing offer, where the money is spent later through separate orders. They now stay in, with a flag.",
+        "Check how much data a share covers before reporting it. The limited tender share looked like a finding until I saw that 94.7% of the raw rows don't say how the contract was procured.",
+        "Matching totals don't prove every row went to one place, because one row lost and another written twice still add up. The tests compare a fingerprint of each row.",
+        "A CSV isn't always a plain table. The Police file has nine records of title and legend above its header, and the Energy file uses a different encoding from the other three.",
+      ],
+    },
   },
   {
     slug: "settlement-security",

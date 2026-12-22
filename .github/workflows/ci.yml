@@ -26,6 +26,10 @@ jobs:
         run: npm run strip-photo-metadata -- --check
       - name: Type-check (astro check)
         run: npm run check
+      # Breaks a copy of the chart data on purpose, to show the data check works.
+      # The check itself (npm run check-data) runs first inside "npm run build".
+      - name: Test the chart data check
+        run: npm test
       - name: Build
         run: npm run build
       # Every link in the built site, internal and external. Settings and the

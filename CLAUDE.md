@@ -20,6 +20,14 @@ truth for look, copy and spacing.
 - `src/layouts/CaseStudy.astro`: the case-study page. A new case study is a
   `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
 - `src/components/VideoSlot.astro`: shows a placeholder until `video.src` is set.
+- `src/components/ScreenshotSlot.astro`: the same idea for a screenshot. Set
+  `screenshot.file` and `screenshot.alt` in `projects.ts`.
+- `src/data/databricks-gold.json`: the gold-table export behind the charts on
+  `/work/databricks-pipeline`. `databricks-gold.ts` has the captions and tables,
+  `src/components/GoldCharts.astro` the HTML and `src/scripts/gold-charts.ts` the
+  drawing (Observable Plot). No supplier names, and compare departments, not years.
+- `scripts/check-gold-data.mjs`: checks that JSON's shape and totals. The build
+  runs it first; `npm test` checks that it catches bad data.
 - `src/styles/global.css`: design tokens in `@theme`.
 - `src/layouts/Base.astro`: head tags, including Open Graph and Twitter card tags.
   Every page uses it, so every page gets them.
@@ -60,9 +68,10 @@ truth for look, copy and spacing.
 npm ci              # install
 npm run dev         # local server
 npm run check       # astro check (types)
-npm run build       # static build into dist/
+npm test            # the chart data check catches bad data
+npm run build       # checks the chart data, then static build into dist/
 ```
 
-CI (`.github/workflows/ci.yml`) runs `check`, `build` and a link check (lychee)
+CI (`.github/workflows/ci.yml`) runs `check`, `test`, `build` and a link check (lychee)
 on every pull request, all in the job "build".
 Pushing to `main` deploys with `.github/workflows/deploy.yml`.

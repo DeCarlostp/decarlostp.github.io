@@ -1,0 +1,46 @@
+{
+  "generated": "2026-12-21",
+  "source": "gold tables, local run",
+  "pipeline": {
+    "bronze_rows": 8579,
+    "silver_rows": 8191,
+    "quarantine_rows": 388,
+    "net_value": 2439543143.25
+  },
+  "net_by_department": [
+    { "department": "Housing", "contracts": 4947, "net_value": 1941246937.0 },
+    { "department": "Police", "contracts": 2151, "net_value": 332409008.0 },
+    { "department": "Environment", "contracts": 931, "net_value": 141153647.06 },
+    { "department": "Energy", "contracts": 162, "net_value": 24733551.19 }
+  ],
+  "size_bands": [
+    { "department": "Energy", "band": "Under $10k", "order": 1, "contracts": 3, "total_value": 18531.54 },
+    { "department": "Energy", "band": "$10k-100k", "order": 2, "contracts": 107, "total_value": 4331540.38 },
+    { "department": "Energy", "band": "$100k-1M", "order": 3, "contracts": 45, "total_value": 9441708.98 },
+    { "department": "Energy", "band": "$1M-10M", "order": 4, "contracts": 5, "total_value": 11025760.19 },
+    { "department": "Environment", "band": "Under $10k", "order": 1, "contracts": 4, "total_value": 36367.0 },
+    { "department": "Environment", "band": "$10k-100k", "order": 2, "contracts": 587, "total_value": 22979799.0 },
+    { "department": "Environment", "band": "$100k-1M", "order": 3, "contracts": 226, "total_value": 61615117.27 },
+    { "department": "Environment", "band": "$1M-10M", "order": 4, "contracts": 29, "total_value": 56643317.79 },
+    { "department": "Housing", "band": "$10k-100k", "order": 2, "contracts": 4072, "total_value": 104853843.0 },
+    { "department": "Housing", "band": "$100k-1M", "order": 3, "contracts": 677, "total_value": 203176116.0 },
+    { "department": "Housing", "band": "$1M-10M", "order": 4, "contracts": 185, "total_value": 530331507.0 },
+    { "department": "Housing", "band": "$10M+", "order": 5, "contracts": 13, "total_value": 1102885471.0 },
+    { "department": "Police", "band": "$10k-100k", "order": 2, "contracts": 1562, "total_value": 58483253.41 },
+    { "department": "Police", "band": "$100k-1M", "order": 3, "contracts": 549, "total_value": 138034475.6 },
+    { "department": "Police", "band": "$1M-10M", "order": 4, "contracts": 37, "total_value": 94639203.86 },
+    { "department": "Police", "band": "$10M+", "order": 5, "contracts": 3, "total_value": 41252075.13 }
+  ],
+  "limited_tender": [
+    { "department": "Housing", "contracts": 4947, "method_published": 312, "limited_contracts": 137, "limited_pct": 43.9, "published_pct": 6.3 },
+    { "department": "Police", "contracts": 2151, "method_published": 70, "limited_contracts": 29, "limited_pct": 41.4, "published_pct": 3.3 },
+    { "department": "Environment", "contracts": 931, "method_published": 52, "limited_contracts": 11, "limited_pct": 21.2, "published_pct": 5.6 },
+    { "department": "Energy", "contracts": 162, "method_published": 19, "limited_contracts": 2, "limited_pct": 10.5, "published_pct": 11.7 }
+  ],
+  "supplier_concentration": [
+    { "department": "Energy", "financial_year": "2023-24", "distinct_suppliers": 84, "top_10_pct": 68.6 },
+    { "department": "Housing", "financial_year": "2024-25", "distinct_suppliers": 1374, "top_10_pct": 64.2 },
+    { "department": "Police", "financial_year": "2023-24", "distinct_suppliers": 603, "top_10_pct": 42.2 },
+    { "department": "Environment", "financial_year": "2024-25", "distinct_suppliers": 668, "top_10_pct": 27.8 }
+  ]
+}

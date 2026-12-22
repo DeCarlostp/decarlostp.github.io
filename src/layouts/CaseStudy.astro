@@ -2,6 +2,7 @@
 import Base from "./Base.astro";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import ScreenshotSlot from "../components/ScreenshotSlot.astro";
 import VideoSlot from "../components/VideoSlot.astro";
 import { nextProject, type Project } from "../data/projects";
 
@@ -23,6 +24,7 @@ const filesHere = Object.keys(photoFiles).filter((path) => path.startsWith(folde
 const photoEntries = study.photos?.items ?? [];
 for (const path of filesHere) {
   const name = path.slice(folder.length);
+  if (name === study.screenshot?.file) continue; // ScreenshotSlot checks its own
   if (!photoEntries.some((p) => p.file === name && p.alt.trim())) {
     throw new Error(`${path} has no alt text. Add it to caseStudy.photos in src/data/projects.ts.`);
   }
@@ -171,6 +173,24 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
             }
           </ul>
         </section>
+
+        {
+          Astro.slots.has("charts") && (
+            <section class={row} aria-labelledby="charts">
+              <h2 id="charts" class={sectionLabel}>The data</h2>
+              <slot name="charts" />
+            </section>
+          )
+        }
+
+        {
+          study.screenshot && (
+            <section class={row} aria-labelledby="screenshot">
+              <h2 id="screenshot" class={sectionLabel}>{study.screenshot.heading}</h2>
+              <ScreenshotSlot slug={project.slug} screenshot={study.screenshot} />
+            </section>
+          )
+        }
 
         {
           photos.length > 0 && (

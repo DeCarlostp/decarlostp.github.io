@@ -1,0 +1,11 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import GoldCharts from "../../components/GoldCharts.astro";
+import { getProject } from "../../data/projects";
+
+const project = getProject("databricks-pipeline");
+---
+
+<CaseStudy project={project}>
+  <GoldCharts slot="charts" />
+</CaseStudy>

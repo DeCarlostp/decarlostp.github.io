@@ -1,0 +1,106 @@
+---
+// The four gold-table charts. Each one is a caption, a drawing and a table.
+// The HTML has the table open and no drawing, so the page is complete with
+// JavaScript off. With it on, the inline script swaps the table for an empty
+// frame of the right height before anything is painted, and
+// scripts/gold-charts.ts draws into the frame when it comes near the screen.
+import { charts, chartsIntro, gold } from "../data/databricks-gold";
+
+const generated = gold.generated.split("-").reverse().join("/");
+---
+
+<div class="flex flex-col gap-4" data-gold-charts>
+  <p class="m-0 text-[15px] leading-[1.6] text-muted">{chartsIntro}</p>
+  {
+    charts.map((chart) => (
+      <figure class="m-0 flex flex-col gap-5 rounded-[20px] bg-surface p-5 sm:p-6" aria-labelledby={`chart-${chart.id}`}>
+        <div>
+          <h3 id={`chart-${chart.id}`} class="m-0 mb-2 text-[18px] font-semibold">
+            {chart.title}
+          </h3>
+          <figcaption class="text-[15px] leading-[1.55] text-muted">{chart.caption}</figcaption>
+        </div>
+
+        <div data-chart-frame hidden>
+          {chart.legend && (
+            <ul class="m-0 mb-4 flex list-none flex-wrap gap-x-4 gap-y-1.5 p-0 text-[13px] text-muted">
+              {chart.legend.map((item) => (
+                <li class="flex items-center gap-1.5">
+                  <span aria-hidden="true" class="size-3 rounded-[3px]" style={`background:var(--band-${item.order})`} />
+                  {item.label}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div class="relative" data-chart={chart.id} style={`height:${chart.height}px`} role="img" aria-label={chart.alt} />
+        </div>
+
+        <details open data-chart-table>
+          <summary class="w-fit cursor-pointer text-[14px] text-accent hover:text-accent-hover">
+            Data table<span class="sr-only">: {chart.title}</span>
+          </summary>
+          <div
+            class="mt-3 overflow-x-auto"
+            tabindex="0"
+            role="region"
+            aria-label={`Data table: ${chart.title}`}
+          >
+            <table class="w-full border-collapse text-[12px] tabular-nums sm:text-[13px]">
+              <thead>
+                <tr class="text-muted">
+                  {chart.table.head.map((cell, i) => (
+                    <th
+                      scope="col"
+                      class:list={["py-2 align-bottom font-medium", i ? "pl-2 sm:pl-3" : "", /^\D*$/.test(chart.table.rows[0][i]) || cell === "Contract size" ? "text-left" : "text-right"]}
+                    >
+                      {cell}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {chart.table.rows.map((row) => (
+                  <tr class="border-t border-divider">
+                    {row.map((cell, i) =>
+                      i === 0 ? (
+                        <th scope="row" class="py-2 text-left align-top font-medium">
+                          {cell}
+                        </th>
+                      ) : (
+                        <td class:list={["py-2 pl-2 align-top sm:pl-3", !cell.includes("(") && chart.table.head[i] !== "Contract size" && "whitespace-nowrap", chart.table.head[i] === "Contract size" ? "text-left" : "text-right"]}>{cell}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </figure>
+    ))
+  }
+  <p class="m-0 text-[14px] leading-[1.6] text-muted">
+    Source: {gold.source}, {generated}. Contains Queensland Government data, licensed under{" "}
+    <a href="https://creativecommons.org/licenses/by/4.0/" class="text-accent hover:text-accent-hover">CC BY 4.0</a>.
+    The files and dataset pages are listed in{" "}
+    <a
+      href="https://github.com/DeCarlostp/databricks-finance-pipeline/blob/main/docs/SOURCES.md"
+      class="text-accent hover:text-accent-hover">SOURCES.md</a>.
+  </p>
+</div>
+
+<script is:inline>
+  {
+    const root = document.querySelector("[data-gold-charts]");
+    const show = (chart) => {
+      root.querySelectorAll("[data-chart-frame]").forEach((el) => (el.hidden = !chart));
+      root.querySelectorAll("[data-chart-table]").forEach((el) => (el.open = !chart));
+    };
+    show(true);
+    // If the chart script never arrived, bring the tables back.
+    addEventListener("load", () => root.dataset.ready || show(false));
+  }
+</script>
+<script>
+  import "../scripts/gold-charts";
+</script>

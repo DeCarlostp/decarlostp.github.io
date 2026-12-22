@@ -8,17 +8,20 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run check-data && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
     "social-images": "node scripts/make-social-images.mjs",
-    "strip-photo-metadata": "node scripts/strip-photo-metadata.mjs"
+    "strip-photo-metadata": "node scripts/strip-photo-metadata.mjs",
+    "check-data": "node scripts/check-gold-data.mjs",
+    "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
+    "@observablehq/plot": "^0.6.19",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"
