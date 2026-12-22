@@ -2,6 +2,12 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 22/12/2026 · Brief WEB-6: About text, one sentence
+
+- **About.** "especially in banking" is now "especially where people's money and personal
+  information are involved". The rest of the text is unchanged, and the new wording went in
+  exactly as I wrote it, without the Humanizer pass.
+
 ## 22/12/2026 · Brief WEB-5: About text and the Credit Dragon lesson
 
 - **About.** The About tile on the home page now has my own text in place of the placeholder.
