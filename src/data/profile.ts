@@ -53,7 +53,7 @@ export const profile: Profile = {
   ],
   // The owner's own words. Don't reword.
   about:
-    "I'm Carlos, an IT student at Griffith University majoring in Networks and Cybersecurity. I'm passionate about tech and sports, and driven by curiosity. My Diploma in IT and Business Analysis showed me how much value sits in data, and how much it matters to keep it secure, especially in banking. Now I build projects that handle data carefully from end to end, and I'm working towards a career in cloud and security architecture.",
+    "I'm Carlos, an IT student at Griffith University majoring in Networks and Cybersecurity. I'm passionate about tech and sports, and driven by curiosity. My Diploma of IT (Business Analysis) showed me how much value sits in data, and how much it matters to keep it secure, especially in banking. Now I build projects that handle data carefully from end to end, and I'm working towards a career in cloud and security architecture.",
 };
 
 /** True while a value is still a [PLACEHOLDER]. Placeholders render as text, never as links. */

@@ -410,7 +410,7 @@ export const projects: Project[] = [
       },
       // The owner's own words. Don't reword.
       learned: [
-        "Credit Dragon showed me that the most valuable data is often already inside the company. We used transactions Westpac already holds, so the customer had nothing new to hand over. The harder part was adding to that data safely: connecting services like Equifax through controlled API calls, and keeping the AI inside the bank's network so customer data never left it.",
+        "Credit Dragon showed me that the most valuable data is often already inside the company. We designed it around transactions Westpac already holds, so the customer has nothing new to hand over. The harder part was designing how to add to that data safely: connecting services like Equifax through controlled API calls, and keeping the AI inside the bank's network so customer data never leaves it.",
       ],
     },
   },
