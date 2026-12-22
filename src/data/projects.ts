@@ -408,7 +408,10 @@ export const projects: Project[] = [
           },
         ],
       },
-      learned: ["[WHAT YOU LEARNED FROM CREDIT DRAGON, IN YOUR WORDS]"],
+      // The owner's own words. Don't reword.
+      learned: [
+        "Credit Dragon showed me that the most valuable data is often already inside the company. We used transactions Westpac already holds, so the customer had nothing new to hand over. The harder part was adding to that data safely: connecting services like Equifax through controlled API calls, and keeping the AI inside the bank's network so customer data never left it.",
+      ],
     },
   },
   {

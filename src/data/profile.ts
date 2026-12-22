@@ -51,7 +51,9 @@ export const profile: Profile = {
     "Finalist, Westpac Innovation & Coding Competition 2026 (presented at the finals, 20 Nov 2026)",
     "Diploma of Information Technology (Business Analysis), Mindroom Innovation, 2026, which gave 80 credit points of advanced standing",
   ],
-  about: "[A FEW LINES ABOUT YOU, IN YOUR WORDS].",
+  // The owner's own words. Don't reword.
+  about:
+    "I'm Carlos, an IT student at Griffith University majoring in Networks and Cybersecurity. I'm passionate about tech and sports, and driven by curiosity. My Diploma in IT and Business Analysis showed me how much value sits in data, and how much it matters to keep it secure, especially in banking. Now I build projects that handle data carefully from end to end, and I'm working towards a career in cloud and security architecture.",
 };
 
 /** True while a value is still a [PLACEHOLDER]. Placeholders render as text, never as links. */
