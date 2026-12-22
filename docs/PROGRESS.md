@@ -2,6 +2,14 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 22/12/2026 · Brief WEB-5: About text and the Credit Dragon lesson
+
+- **About.** The About tile on the home page now has my own text in place of the placeholder.
+- **`/work/credit-dragon`.** "What I learned" is filled in, also in my own words.
+- Both texts went in exactly as I wrote them, without the usual Humanizer pass.
+- The design README no longer lists them as placeholders. The videos,
+  architecture diagrams and dashboard screenshot are still to come.
+
 ## 22/12/2026 · Brief WEB-4: Databricks case study and interactive charts
 
 - **`/work/databricks-pipeline`.** Same layout as the other case studies, with placeholders
