@@ -21,7 +21,8 @@ truth for look, copy and spacing.
   `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
 - `src/components/VideoSlot.astro`: shows a placeholder until `video.src` is set.
 - `src/components/ScreenshotSlot.astro`: the same idea for a screenshot. Set
-  `screenshot.file` and `screenshot.alt` in `projects.ts`.
+  `screenshot.file` and `screenshot.alt` in `projects.ts`. The image links to the
+  original file.
 - `src/data/databricks-gold.json`: the gold-table export behind the charts on
   `/work/databricks-pipeline`. `databricks-gold.ts` has the captions and tables,
   `src/components/GoldCharts.astro` the HTML and `src/scripts/gold-charts.ts` the
@@ -68,7 +69,7 @@ truth for look, copy and spacing.
 npm ci              # install
 npm run dev         # local server
 npm run check       # astro check (types)
-npm test            # the chart data check catches bad data
+npm test            # chart data check catches bad data; metadata script keeps PNGs intact
 npm run build       # checks the chart data, then static build into dist/
 ```
 

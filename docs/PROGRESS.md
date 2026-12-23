@@ -2,6 +2,27 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 23/12/2026 · Brief WEB-8: dashboard screenshot quality
+
+- **The cause.** `npm run strip-photo-metadata` passed `quality: 90` for every format. For a
+  PNG, that makes sharp write a 256-colour palette, so `full_dashboard.png` had lost colours.
+  PNGs are now written lossless and in full colour; JPEG and WebP stay at quality 90.
+  `npm test` strips an RGB and an RGBA PNG and compares every pixel. With the old setting
+  put back, both tests fail.
+- **The image.** `full_dashboard.png` is again the full-colour file from the
+  `databricks-finance-pipeline` repo (`docs/images/`), byte for byte: 2993x1513, RGBA,
+  313 kB. The metadata check passes on it.
+- **`ScreenshotSlot.astro`.** Screenshots are now WebP at quality 90 (Astro's default is
+  80), in widths up to 2400. The image and an "Open full size" line under it are one link to
+  the original PNG, so it's a single stop for the Tab key.
+  - A 390px phone at 3x loads the 1200 px file and a desktop at 2x the 1600 px file, both
+    enough for the size shown. The 2000 and 2400 px files are for denser screens or browser
+    zoom.
+- **Credit Dragon photo.** Not affected. It's a JPEG, so it never got a palette: 225,646
+  colours, 3840x2160, quality 90. The file is unchanged.
+- Checked in a headless browser at 390px and 1280px: the link works by keyboard with a
+  visible focus ring, it opens the 2993 px PNG, and nothing scrolls sideways.
+
 ## 23/12/2026 · Brief WEB-7: Databricks dashboard screenshot
 
 - **`/work/databricks-pipeline`.** The dashboard screenshot replaces its placeholder. The
@@ -206,6 +227,15 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 ## Lessons
 
 Newest first. Add one whenever a PR teaches something.
+
+- **WEB-8: the same option can mean different things per format.** In sharp, `quality: 90` on
+  a JPEG is mild compression. On a PNG it turns on a 256-colour palette. The metadata check
+  passed, because it only looked for metadata. A script that rewrites images also needs a
+  test that the picture is the same afterwards.
+- **WEB-8: measure each fix by itself.** The palette was a real bug, but at the sizes the page
+  serves, the WebP compression and the shrinking cost far more detail than the palette did.
+  Fixing the PNG alone would hardly have shown. For small text, the link to the original
+  helps most.
 
 - **WEB-4: a total can only be checked if the data says what was left out.** The size bands
   don't add up to the department totals, because credits and $0 rows aren't in them. A
