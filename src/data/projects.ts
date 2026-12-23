@@ -37,14 +37,20 @@ export interface Photo {
   caption?: string;
 }
 
-export interface Screenshot {
-  heading: string;
+/** One screenshot slot: the image, or its placeholder until `file` is set. */
+export interface ScreenshotItem {
   /** File name inside src/assets/<project slug>/. Leave undefined to show the placeholder. */
   file?: string;
   /** Required once there's a file. */
   alt?: string;
   caption: string;
   placeholder: string;
+  /** Shape of the placeholder box. "phone" is a portrait phone screen. Defaults to "video" (16:9). */
+  shape?: "video" | "phone";
+}
+
+export interface Screenshot extends ScreenshotItem {
+  heading: string;
 }
 
 export interface CaseStudy {
@@ -54,6 +60,8 @@ export interface CaseStudy {
   runsOn: string;
   /** Label for the runsOn fact. Defaults to "Runs on". */
   runsOnLabel?: string;
+  /** Shown under "Links" when the project has no live or code link. */
+  linksNote?: string;
   video: {
     /** Path under public/, e.g. "/video/reconciliation.mp4". Leave undefined to show the placeholder. */
     src?: string;
@@ -68,10 +76,16 @@ export interface CaseStudy {
   myPart?: { items: string[]; note: string };
   /** Features shown up close, with a worked example where there is one. */
   spotlights?: Spotlight[];
+  /** Heading for the spotlights section. Defaults to "Up close". */
+  spotlightsLabel?: string;
   /** "From the finals" and similar. The section is hidden until a listed file exists. */
   photos?: { heading: string; items: Photo[] };
   /** One screenshot of the finished thing, or its placeholder. */
   screenshot?: Screenshot;
+  /** Several screenshots side by side, e.g. phone screens. Each shows its placeholder until it has a file. */
+  screenshots?: { heading: string; items: ScreenshotItem[] };
+  /** Planned work, not built yet. Shown as a clearly marked list. */
+  whatsNext?: string[];
   steps: { label: string; text: string; tone?: "pass" }[];
   howItWorksNote: string;
   decisions: { title: string; text: string }[];
@@ -419,16 +433,113 @@ export const projects: Project[] = [
   {
     slug: "decarlos-kitchen",
     title: "deCarlos Kitchen",
-    summary: "Meal planning, stock and receipts. Cloudflare Workers, D1, auto-deploy.",
-    eyebrow: "Personal app",
+    summary:
+      "A personal meal, stock and grocery planner, built as a learning project. Stock and the shopping list work today; meal planning is next.",
+    eyebrow: "Personal app · Cloudflare Workers · D1",
     category: "Personal app",
-    stack: ["Cloudflare Workers", "D1"],
-    status: "Private app",
-    links: {},
+    stack: ["Cloudflare Workers", "D1", "Svelte", "Tailwind CSS"],
+    status: "Private app: stock and shopping list working, planning in progress",
+    links: { caseStudy: "/work/decarlos-kitchen" },
+    tileNote: "Private app. Stock and shopping list work, planning in progress",
     span: 3,
-    tileText: "Meal planning, stock and receipts. Cloudflare Workers, D1, auto-deploy.",
+    tileText: "A meal, stock and grocery planner for my phone, on Cloudflare Workers and D1.",
     visual: { kind: "none" },
     figures: [],
+    // Facts from the private decarlos-kitchen repo, main at 2b95d6a (step 7). Only what's
+    // on main counts as built: the cookbook branch isn't merged. No app URL, worker,
+    // database or account names, and no personal data (stock, spending, roster, receipts).
+    // `npx vitest run` on main (after `vite build`): 51 tests pass.
+    caseStudy: {
+      kicker: "Case study · Personal app",
+      intro:
+        "A meal, stock and grocery planner I built for myself as a learning project. It runs on Cloudflare from a phone's home screen. Stock and the shopping list run on real data. The other screens are built from the design and still show sample data.",
+      role: "Solo: design, review, decisions",
+      runsOn: "Cloudflare Workers and D1, free tier",
+      linksNote: "None, it's a private app",
+      video: {
+        placeholder: "Demo · [DEMO VIDEO WITH VOICE-OVER]",
+      },
+      problemLabel: "What it is",
+      problem:
+        "I wanted one place to see what's in the fridge, pantry and freezer, what to use first, and what to buy. It was also how I learned to build and ship a web app, from an empty folder to automatic deploys. It's a private web app for one person, saved to the iPhone home screen, so there's no App Store fee.",
+      steps: [
+        { label: "Push", text: "A push to main starts a Cloudflare build" },
+        { label: "Migrate", text: "New database migrations go in first" },
+        { label: "Deploy", text: "The Worker and the app go live" },
+        { label: "Check", text: "Every API call checks the login token", tone: "pass" },
+      ],
+      howItWorksNote:
+        "A Cloudflare Worker serves the API and the built Svelte app. Data lives in D1, Cloudflare's SQLite database, and every change to it is a numbered migration that the deploy applies before the new code goes out. Branches and pull requests get a preview with a database of their own. The running app makes no AI calls yet: stock, totals and matching are plain SQL. I built it with Claude Code, giving it a brief per feature and a rules file in the repo for data, design and deploys. I decided the features, data and design, and reviewed each change.",
+      decisions: [
+        {
+          title: "A failed migration stops the deploy",
+          text: "Migrations run before the code, so new code never meets an old database. I never edit an old migration. A change gets a new one.",
+        },
+        {
+          title: "Previews can't touch live data",
+          text: "Previews use a separate database. The config that migrates it lists only that database, so a branch can't reach the real one.",
+        },
+        {
+          title: "Two locks on the API",
+          text: "Cloudflare Access asks for a login before anything loads. The Worker then checks the signed token on every API request, and refuses everything if a setting is missing.",
+        },
+        {
+          title: "Stock is the sum of its history",
+          text: "Every add, use, move or bin writes an event, and a batch's amount must equal the sum of its events.",
+        },
+        {
+          title: "Exact units and money",
+          text: "Amounts are stored in grams, millilitres or counts, money in whole cents, and dates as YYYY-MM-DD, shown DD/MM/YYYY.",
+        },
+        {
+          title: "Unknown is blank, not zero",
+          text: "Nutrition comes from the Australian Food Composition Database. A value it doesn't have stays blank, and any total that includes one is marked incomplete.",
+        },
+      ],
+      spotlightsLabel: "Design",
+      spotlights: [
+        {
+          title: "Dark, with Liquid Glass",
+          text: "Dark mode only, in an Apple style. Frosted glass is only on floating controls like the tab bar, buttons and sheets. Lists and cards are solid. The palette is fixed and each colour has one meaning: green for fresh or done, orange for use soon, blue for frozen or thawing, red for expired.",
+        },
+        {
+          title: "Five tabs",
+          text: "Today, Plan, Cookbook, Stock and Shop, with a round + for quick adds beside the tab bar. Every screen was drawn first as a 390px mock, then built from shared components.",
+        },
+      ],
+      results: [
+        { value: "51", label: "automated tests, run against the same migrations as the live database", tone: "pass" },
+        { value: "14", label: "database migrations, applied on every deploy" },
+        { value: "1,801", label: "rows of nutrition data from the Australian Food Composition Database" },
+      ],
+      screenshots: {
+        heading: "Screens",
+        items: [
+          {
+            shape: "phone",
+            placeholder: "[SCREENSHOT: TODAY]",
+            caption: "[PLACEHOLDER: CAPTION]",
+          },
+          {
+            shape: "phone",
+            placeholder: "[SCREENSHOT: STOCK]",
+            caption: "[PLACEHOLDER: CAPTION]",
+          },
+          {
+            shape: "phone",
+            placeholder: "[SCREENSHOT: SHOP]",
+            caption: "[PLACEHOLDER: CAPTION]",
+          },
+        ],
+      },
+      whatsNext: [
+        "Receipts: read a photo of a receipt to update stock and track spending.",
+        "Plan my week, cook now and a full cookbook, with defrost reminders.",
+        "Macros and budget screens.",
+        "AI where it helps: Gemini to read receipts and recipe links, Claude to suggest new recipes. Counting stays in the database.",
+      ],
+      learned: ["[PLACEHOLDER: WHAT I LEARNED, IN MY OWN WORDS]"],
+    },
   },
 ];
 

@@ -4,14 +4,16 @@
 // the original file, because the text in a shrunk screenshot is too small to read.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import type { Screenshot } from "../data/projects";
+import type { ScreenshotItem } from "../data/projects";
 
 interface Props {
   slug: string;
-  screenshot: Screenshot;
+  screenshot: ScreenshotItem;
+  /** Image sizes hint. The default suits one screenshot across the content column. */
+  sizes?: string;
 }
 
-const { slug, screenshot } = Astro.props;
+const { slug, screenshot, sizes = "(min-width: 1080px) 780px, (min-width: 860px) 72vw, 90vw" } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/*/*.{jpg,jpeg,png,webp,avif}", { eager: true });
 const path = `/src/assets/${slug}/${screenshot.file}`;
 if (screenshot.file && !files[path]) throw new Error(`projects.ts lists the screenshot ${path}, which doesn't exist.`);
@@ -26,7 +28,7 @@ if (screenshot.file && !screenshot.alt?.trim()) throw new Error(`${path} has no 
           src={files[path].default}
           alt={screenshot.alt!}
           widths={[480, 800, 1200, 1600, 2000, 2400]}
-          sizes="(min-width: 1080px) 780px, (min-width: 860px) 72vw, 90vw"
+          sizes={sizes}
           format="webp"
           quality={90}
           loading="lazy"
@@ -36,7 +38,12 @@ if (screenshot.file && !screenshot.alt?.trim()) throw new Error(`${path} has no 
         <span class="self-start underline underline-offset-4">Open full size</span>
       </a>
     ) : (
-      <div class="flex aspect-video w-full items-center justify-center rounded-inner border border-hairline bg-surface px-6 text-center">
+      <div
+        class:list={[
+          "flex w-full items-center justify-center rounded-inner border border-hairline bg-surface px-6 text-center",
+          screenshot.shape === "phone" ? "aspect-[9/19.5]" : "aspect-video",
+        ]}
+      >
         <p class="m-0 text-sm text-muted sm:text-[15px]">{screenshot.placeholder}</p>
       </div>
     )

@@ -24,7 +24,8 @@ const filesHere = Object.keys(photoFiles).filter((path) => path.startsWith(folde
 const photoEntries = study.photos?.items ?? [];
 for (const path of filesHere) {
   const name = path.slice(folder.length);
-  if (name === study.screenshot?.file) continue; // ScreenshotSlot checks its own
+  // ScreenshotSlot checks its own
+  if (name === study.screenshot?.file || study.screenshots?.items.some((s) => s.file === name)) continue;
   if (!photoEntries.some((p) => p.file === name && p.alt.trim())) {
     throw new Error(`${path} has no alt text. Add it to caseStudy.photos in src/data/projects.ts.`);
   }
@@ -71,6 +72,7 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
               <dd class="m-0 mt-1 flex flex-wrap gap-x-3.5">
                 {project.links.live && <a href={project.links.live} class="text-accent hover:text-accent-hover">Live app</a>}
                 {project.links.code && <a href={project.links.code} class="text-accent hover:text-accent-hover">Code</a>}
+                {!project.links.live && !project.links.code && study.linksNote && <span class="text-muted">{study.linksNote}</span>}
               </dd>
             </div>
           </dl>
@@ -131,7 +133,7 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
         {
           study.spotlights && study.spotlights.length > 0 && (
             <section class={row} aria-labelledby="up-close">
-              <h2 id="up-close" class={sectionLabel}>Up close</h2>
+              <h2 id="up-close" class={sectionLabel}>{study.spotlightsLabel ?? "Up close"}</h2>
               <div class="grid grid-cols-1 gap-4">
                 {study.spotlights.map((spot) => (
                   <div class="flex flex-col gap-4 rounded-[20px] bg-surface p-6">
@@ -188,6 +190,39 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
             <section class={row} aria-labelledby="screenshot">
               <h2 id="screenshot" class={sectionLabel}>{study.screenshot.heading}</h2>
               <ScreenshotSlot slug={project.slug} screenshot={study.screenshot} />
+            </section>
+          )
+        }
+
+        {
+          study.screenshots && study.screenshots.items.length > 0 && (
+            <section class={row} aria-labelledby="screenshots">
+              <h2 id="screenshots" class={sectionLabel}>{study.screenshots.heading}</h2>
+              <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 min-[480px]:grid-cols-2 sm:grid-cols-3">
+                {study.screenshots.items.map((shot) => (
+                  <li class="mx-auto w-full max-w-[280px] min-[480px]:max-w-none">
+                    <ScreenshotSlot
+                      slug={project.slug}
+                      screenshot={shot}
+                      sizes="(min-width: 860px) 250px, (min-width: 640px) 30vw, (min-width: 480px) 45vw, 280px"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          study.whatsNext && study.whatsNext.length > 0 && (
+            <section class={row} aria-labelledby="whats-next">
+              <h2 id="whats-next" class={sectionLabel}>What's next</h2>
+              <div class="flex flex-col gap-4">
+                <p class="m-0 text-[15px] leading-[1.6] text-muted">Planned, not built yet.</p>
+                <ul class="m-0 flex list-disc flex-col gap-3 pl-5 text-[17px] leading-[1.55]">
+                  {study.whatsNext.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
             </section>
           )
         }
