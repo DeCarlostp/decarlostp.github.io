@@ -2,6 +2,30 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 23/12/2026 · Brief WEB-9: deCarlos Kitchen case study
+
+- **`/work/decarlos-kitchen`.** Same layout as the other case studies: what it is, how it
+  works, decisions, design, results, screens, what's next and what I learned. Facts come from
+  the private `decarlos-kitchen` repo, read only, at `main` (`2b95d6a`, step 7). The
+  `cookbook` branch isn't merged, so the page doesn't count the cookbook as built.
+- **Only what works.** Stock, the shopping list and food matching run on real data. The page
+  says the other screens are built but still show sample data. Receipts, planning, macros and
+  AI in the app are under "What's next", marked "Planned, not built yet". The app makes no AI
+  calls yet. The page says AI was used to build it (Claude Code), and where it's planned.
+- **Figures.** 51 tests: `npx vitest run` on a copy of `main` after `vite build` (the repo
+  itself wasn't touched). 14 migrations in `migrations/` on `main`. 1,801 AFCD rows, from the
+  header of migration 0011.
+- **Privacy.** No app URL, no worker, database, Access team or account names, no link to the
+  repo, and no personal data. The built site was searched for those names.
+- **Placeholders.** The demo video, three phone screenshots with their captions, and "What I
+  learned".
+- **Layout.** Case studies can now have several screenshots side by side (`screenshots`,
+  with a portrait "phone" placeholder), a "What's next" list, a heading for the spotlights
+  section, and a note under "Links" when there's no public link.
+- **Home tile.** Kitchen links to the new page. Its note says it's private, that stock and the
+  shopping list work, and that planning is in progress.
+- Checked in a headless browser at 390px and 1280px: no sideways scrolling.
+
 ## 23/12/2026 · Brief WEB-8: dashboard screenshot quality
 
 - **The cause.** `npm run strip-photo-metadata` passed `quality: 90` for every format. For a
@@ -228,6 +252,10 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 
 Newest first. Add one whenever a PR teaches something.
 
+- **WEB-9: describe the main branch, not the working copy.** The kitchen repo had a newer
+  branch checked out, with a cookbook that isn't merged or live. Reading `origin/main` with
+  `git show` kept the page to what's deployed, and running the tests in a copy left the
+  private repo untouched.
 - **WEB-8: the same option can mean different things per format.** In sharp, `quality: 90` on
   a JPEG is mild compression. On a PNG it turns on a 256-colour palette. The metadata check
   passed, because it only looked for metadata. A script that rewrites images also needs a

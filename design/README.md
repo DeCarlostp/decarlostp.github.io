@@ -59,7 +59,8 @@ PNGs to see them.
   reconciliation totals). Anything not yet known stays a visible
   `[PLACEHOLDER]`, never an invented value.
 - The walkthrough and demo videos and the architecture diagrams are still
-  placeholders until the owner fills them in.
+  placeholders until the owner fills them in. So are the deCarlos Kitchen
+  screenshots and its "What I learned".
 
 ## Motion (for later, not the first build)
 
