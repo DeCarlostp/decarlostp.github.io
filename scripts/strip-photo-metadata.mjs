@@ -26,33 +26,47 @@ async function* photos(dir) {
   }
 }
 
-function hasMetadata(meta) {
+export function hasMetadata(meta) {
   return Boolean(meta.exif || meta.xmp || meta.iptc || meta.comments?.length);
 }
 
-let found = 0;
-let dirty = 0;
-for await (const path of photos(root)) {
-  found++;
-  const input = await readFile(path);
-  const meta = await sharp(input).metadata();
-  if (!hasMetadata(meta)) continue;
-  dirty++;
-  if (check) {
-    console.error(`Has metadata: ${path}`);
-    continue;
-  }
+/**
+ * Re-encodes an image without its metadata. PNGs stay lossless and full colour:
+ * passing sharp a `quality` for a PNG makes it write a 256-colour palette, which
+ * changes the pixels. Other formats are written at quality 90.
+ */
+export async function stripMetadata(input) {
+  const { format } = await sharp(input).metadata();
   // rotate() applies the EXIF orientation to the pixels, so the photo still
   // stands the right way up once the orientation tag is gone. sharp writes no
   // metadata unless asked to.
-  const format = meta.format === "heif" ? "avif" : meta.format;
-  const output = await sharp(input).rotate().toFormat(format, { quality: 90 }).toBuffer();
-  await writeFile(path, output);
-  console.log(`Stripped: ${path}`);
+  const image = sharp(input).rotate();
+  if (format === "png") return image.png().toBuffer();
+  return image.toFormat(format === "heif" ? "avif" : format, { quality: 90 }).toBuffer();
 }
 
-if (check && dirty) {
-  console.error(`${dirty} photo(s) still have metadata. Run: npm run strip-photo-metadata`);
-  process.exit(1);
+async function main() {
+  let found = 0;
+  let dirty = 0;
+  for await (const path of photos(root)) {
+    found++;
+    const input = await readFile(path);
+    if (!hasMetadata(await sharp(input).metadata())) continue;
+    dirty++;
+    if (check) {
+      console.error(`Has metadata: ${path}`);
+      continue;
+    }
+    await writeFile(path, await stripMetadata(input));
+    console.log(`Stripped: ${path}`);
+  }
+
+  if (check && dirty) {
+    console.error(`${dirty} photo(s) still have metadata. Run: npm run strip-photo-metadata`);
+    process.exit(1);
+  }
+  console.log(`${found} photo(s) checked${check ? "" : `, ${dirty} stripped`}.`);
 }
-console.log(`${found} photo(s) checked${check ? "" : `, ${dirty} stripped`}.`);
+
+// Only when run as a script, so the test can import stripMetadata.
+if (import.meta.main) await main();

@@ -18,7 +18,7 @@ Needs Node 22.23.4 or later.
 npm ci
 npm run dev        # http://localhost:4321
 npm run check      # type-check
-npm test           # tests for the chart data check
+npm test           # tests for the chart data check and the metadata script
 npm run build      # checks the chart data, then builds dist/
 ```
 
