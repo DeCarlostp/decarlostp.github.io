@@ -590,8 +590,9 @@ export const projects: Project[] = [
         placeholder: { title: "Demo video", text: "A tour of the app with a voice-over." },
       },
       problemLabel: "What it is",
+      // The owner's own words. Don't reword.
       problem:
-        "I wanted one place to see what's in the fridge, pantry and freezer, what to use first, and what to buy. It was also how I learned to build and ship a web app, from an empty folder to automatic deploys. It's a private web app for one person, saved to the iPhone home screen, so there's no App Store fee.",
+        "As someone who loves cooking and looks after my health through nutrition, I wanted one app for the whole kitchen cycle: buying groceries, knowing what's in the fridge, pantry and freezer, cooking from my own recipe collection through the week, and seeing what's left afterwards, so the next shopping list builds itself. deCarlos Kitchen is designed around that loop. Groceries come in, with receipt scanning to log them; stock goes down as recipes are cooked; and whatever runs low goes on the next list. Today, stock tracking and the shopping list run on real data, and the cookbook and receipt scanning are being built. It was also how I learned to build and ship a web app, from an empty folder to automatic deploys. It's a private web app for one person, saved to the iPhone home screen, so there's no App Store fee.",
       steps: [
         { label: "Push", text: "A push to main starts a Cloudflare build" },
         { label: "Migrate", text: "New database migrations go in first" },
@@ -659,6 +660,7 @@ export const projects: Project[] = [
           },
         ],
       },
+      whatsNextNote: "The cookbook and receipt scanning are being built. The rest is planned, not built yet.",
       whatsNext: [
         "Receipts: read a photo of a receipt to update stock and track spending.",
         "Plan my week, cook now and a full cookbook, with defrost reminders.",
