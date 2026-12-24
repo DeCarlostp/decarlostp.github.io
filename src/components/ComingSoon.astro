@@ -1,0 +1,17 @@
+---
+// A card for something that isn't ready yet, such as a video or a diagram. It has the
+// 16:9 shape of the real thing, so the page layout doesn't change when that lands.
+import type { ComingSoonCard } from "../data/projects";
+
+type Props = ComingSoonCard;
+
+const { title, text } = Astro.props;
+---
+
+<div
+  class="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-tile border border-hairline bg-surface px-6 text-center"
+>
+  <p class="m-0 mb-1 rounded-full border border-white/20 px-3 py-1 text-[13px] font-medium text-text">Coming soon</p>
+  <p class="m-0 text-[18px] font-semibold min-[860px]:text-[22px]">{title}</p>
+  <p class="m-0 text-[14px] text-muted sm:text-[15px]">{text}</p>
+</div>

@@ -61,6 +61,9 @@ PNGs to see them.
 - The walkthrough and demo videos and the architecture diagrams are still
   placeholders until the owner fills them in. So are the deCarlos Kitchen
   screenshots and its "What I learned".
+- The ANZ escrow page shows its missing video and diagram as "Coming soon" cards
+  (a pill, a title and one line) instead of brackets. It's a concept design, so it
+  has a status in place of a stack and no Results section.
 
 ## Motion (for later, not the first build)
 

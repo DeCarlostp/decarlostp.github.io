@@ -23,6 +23,9 @@ truth for look, copy and spacing.
 - `src/components/ScreenshotSlot.astro`: the same idea for a screenshot. Set
   `screenshot.file` and `screenshot.alt` in `projects.ts`. The image links to the
   original file.
+- `src/components/ComingSoon.astro`: a "Coming soon" card for a video or diagram that
+  isn't ready, used when a brief asks for that instead of a `[PLACEHOLDER]`. Set
+  `video.placeholder` to a title and text, or set `diagram`, in `projects.ts`.
 - `src/data/databricks-gold.json`: the gold-table export behind the charts on
   `/work/databricks-pipeline`. `databricks-gold.ts` has the captions and tables,
   `src/components/GoldCharts.astro` the HTML and `src/scripts/gold-charts.ts` the

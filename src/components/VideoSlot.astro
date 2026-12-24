@@ -1,12 +1,16 @@
 ---
 // Shows the walkthrough video once `src` is set; until then, a placeholder
 // with the same size, so the page layout doesn't change when the video lands.
+import type { ComingSoonCard } from "../data/projects";
+import ComingSoon from "./ComingSoon.astro";
+
 interface Props {
   title: string;
   src?: string;
   poster?: string;
   captions?: string;
-  placeholder: string;
+  /** A line of text, or a "Coming soon" card. */
+  placeholder: string | ComingSoonCard;
 }
 
 const { title, src, poster, captions, placeholder } = Astro.props;
@@ -27,6 +31,8 @@ const { title, src, poster, captions, placeholder } = Astro.props;
         {captions && <track kind="captions" src={captions} srclang="en" label="English" default />}
         <a href={src}>Download the walkthrough video</a>
       </video>
+    ) : typeof placeholder !== "string" ? (
+      <ComingSoon {...placeholder} />
     ) : (
       <div class="flex aspect-video w-full flex-col items-center justify-center gap-4 rounded-tile border border-hairline bg-surface px-6 text-center">
         <span

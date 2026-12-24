@@ -2,6 +2,7 @@
 import Base from "./Base.astro";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import ComingSoon from "../components/ComingSoon.astro";
 import ScreenshotSlot from "../components/ScreenshotSlot.astro";
 import VideoSlot from "../components/VideoSlot.astro";
 import { nextProject, type Project } from "../data/projects";
@@ -36,6 +37,9 @@ const photos = photoEntries.map((p) => {
   return { src: mod.default, alt: p.alt, caption: p.caption };
 });
 
+// Steps with an explanation need the full width; short ones sit in a row.
+const stackSteps = study.steps.some((step) => step.detail);
+
 const sectionLabel = "m-0 text-[15px] font-medium text-muted";
 const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] min-[860px]:gap-10";
 ---
@@ -54,14 +58,15 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
             {project.title}
           </h1>
           <p class="m-0 max-w-[760px] text-[18px] leading-[1.55] text-muted min-[860px]:text-[20px]">{study.intro}</p>
+          {study.disclaimer && <p class="m-0 max-w-[760px] text-[15px] leading-[1.55] text-muted">{study.disclaimer}</p>}
           <dl class="mt-2 mb-0 grid grid-cols-2 gap-4 text-[14px] min-[860px]:grid-cols-4">
             <div>
               <dt class="text-muted">Role</dt>
               <dd class="m-0 mt-1">{study.role}</dd>
             </div>
             <div>
-              <dt class="text-muted">Stack</dt>
-              <dd class="m-0 mt-1">{project.stack.join(", ")}</dd>
+              <dt class="text-muted">{project.stack.length > 0 ? "Stack" : "Status"}</dt>
+              <dd class="m-0 mt-1">{project.stack.length > 0 ? project.stack.join(", ") : project.status}</dd>
             </div>
             <div>
               <dt class="text-muted">{study.runsOnLabel ?? "Runs on"}</dt>
@@ -80,10 +85,30 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
 
         <VideoSlot title={project.title} {...study.video} />
 
+        {
+          study.background && (
+            <section class={row} aria-labelledby="background">
+              <h2 id="background" class={sectionLabel}>{study.background.heading}</h2>
+              <div class="flex flex-col gap-4 text-[17px] leading-[1.6]">
+                {study.background.text.map((text) => <p class="m-0">{text}</p>)}
+              </div>
+            </section>
+          )
+        }
+
         <section class={row} aria-labelledby="problem">
           <h2 id="problem" class={sectionLabel}>{study.problemLabel ?? "The problem"}</h2>
           <p class="m-0 text-[19px] leading-[1.55] min-[860px]:text-[22px]">{study.problem}</p>
         </section>
+
+        {
+          study.idea && (
+            <section class={row} aria-labelledby="idea">
+              <h2 id="idea" class={sectionLabel}>The idea</h2>
+              <p class="m-0 text-[19px] leading-[1.55] min-[860px]:text-[22px]">{study.idea}</p>
+            </section>
+          )
+        }
 
         {
           study.myPart && (
@@ -100,24 +125,26 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
         }
 
         <section class={row} aria-labelledby="how">
-          <h2 id="how" class={sectionLabel}>How it works</h2>
+          <h2 id="how" class={sectionLabel}>{study.howItWorksLabel ?? "How it works"}</h2>
           <div class="flex flex-col gap-4">
-            <ol class="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            <ol class:list={["m-0 grid list-none grid-cols-1 gap-3 p-0", !stackSteps && "sm:grid-cols-2 lg:grid-cols-4"]}>
               {
                 study.steps.map((step) => (
                   <li class="rounded-inner bg-surface p-5">
                     <p class:list={["m-0 text-[13px]", step.tone === "pass" ? "text-pass" : "text-muted"]}>{step.label}</p>
                     <p class="m-0 mt-1.5 text-[17px] font-semibold">{step.text}</p>
+                    {step.detail && <p class="m-0 mt-1.5 text-[15px] leading-[1.55] text-muted">{step.detail}</p>}
                   </li>
                 ))
               }
             </ol>
-            <p class="m-0 text-[15px] leading-[1.6] text-muted">{study.howItWorksNote}</p>
+            {study.howItWorksNote && <p class="m-0 text-[15px] leading-[1.6] text-muted">{study.howItWorksNote}</p>}
+            {study.diagram && <ComingSoon {...study.diagram} />}
           </div>
         </section>
 
         <section class={row} aria-labelledby="decisions">
-          <h2 id="decisions" class={sectionLabel}>Decisions</h2>
+          <h2 id="decisions" class={sectionLabel}>{study.decisionsLabel ?? "Decisions"}</h2>
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {
               study.decisions.map((d) => (
@@ -160,21 +187,23 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
           )
         }
 
-        <section class={row} aria-labelledby="results">
-          <h2 id="results" class={sectionLabel}>Results</h2>
-          <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3">
-            {
-              study.results.map((f) => (
-                <li class="border-t border-white/12 pt-4">
-                  <p class:list={["m-0 text-[40px] font-semibold tracking-[-0.03em] min-[860px]:text-[44px]", f.tone === "pass" && "text-pass"]}>
-                    {f.value}
-                  </p>
-                  <p class="m-0 mt-1 text-[14px] text-muted">{f.label}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </section>
+        {
+          study.results && study.results.length > 0 && (
+            <section class={row} aria-labelledby="results">
+              <h2 id="results" class={sectionLabel}>Results</h2>
+              <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3">
+                {study.results.map((f) => (
+                  <li class="border-t border-white/12 pt-4">
+                    <p class:list={["m-0 text-[40px] font-semibold tracking-[-0.03em] min-[860px]:text-[44px]", f.tone === "pass" && "text-pass"]}>
+                      {f.value}
+                    </p>
+                    <p class="m-0 mt-1 text-[14px] text-muted">{f.label}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
 
         {
           Astro.slots.has("charts") && (
@@ -218,7 +247,7 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
             <section class={row} aria-labelledby="whats-next">
               <h2 id="whats-next" class={sectionLabel}>What's next</h2>
               <div class="flex flex-col gap-4">
-                <p class="m-0 text-[15px] leading-[1.6] text-muted">Planned, not built yet.</p>
+                <p class="m-0 text-[15px] leading-[1.6] text-muted">{study.whatsNextNote ?? "Planned, not built yet."}</p>
                 <ul class="m-0 flex list-disc flex-col gap-3 pl-5 text-[17px] leading-[1.55]">
                   {study.whatsNext.map((item) => <li>{item}</li>)}
                 </ul>

@@ -1,0 +1,8 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import { getProject } from "../../data/projects";
+
+const project = getProject("anz-escrow");
+---
+
+<CaseStudy project={project} />
