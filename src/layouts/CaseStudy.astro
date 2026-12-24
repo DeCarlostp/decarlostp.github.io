@@ -289,9 +289,15 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
 
         <section class={row} aria-labelledby="learned">
           <h2 id="learned" class={sectionLabel}>What I learned</h2>
-          <ul class="m-0 flex list-disc flex-col gap-3 pl-5 text-[17px] leading-[1.55]">
-            {study.learned.map((item) => <li>{item}</li>)}
-          </ul>
+          {
+            Array.isArray(study.learned) ? (
+              <ul class="m-0 flex list-disc flex-col gap-3 pl-5 text-[17px] leading-[1.55]">
+                {study.learned.map((item) => <li>{item}</li>)}
+              </ul>
+            ) : (
+              <ComingSoon {...study.learned} shape="text" />
+            )
+          }
         </section>
       </article>
 

@@ -14,16 +14,18 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 - **Title.** "Stopping payment redirection in property settlements" is now "A settlement flow
   designed to stop payment redirection", since a concept hasn't stopped anything yet.
 - **Placeholders.** The demo video and the architecture diagram are "Coming soon" cards
-  (`ComingSoon.astro`). The other pages keep their brackets for now.
+  (`ComingSoon.astro`). Every bracket placeholder on the other pages is now the same card:
+  the videos, the two architecture diagrams, the Kitchen screenshots and Kitchen's "What I
+  learned". The diagram brackets used to sit at the end of a paragraph; they're now cards
+  under it. The Kitchen screenshots have no captions until the images arrive.
 - **Layout.** Case studies can now have a disclaimer, a background section, an idea section,
   steps with an explanation (these stack in one column) and their own headings for the steps
   and decisions. Results are optional.
 - **"What I learned"** went in exactly as I wrote it, without the Humanizer pass.
 - **Home tile.** ANZ links to the new page, and its note says "Concept design, in progress".
   Its slug changed from `settlement-security` to `anz-escrow`.
-- Checked in a headless browser at 390px and 1280px: no sideways scrolling. The other four
-  case studies build to the same HTML as before, apart from the stylesheet name and the
-  Databricks page's "Next" link, which now goes to this page.
+- Checked in a headless browser at 390px and 1280px: no sideways scrolling. No page in
+  the built site has bracket text. The Databricks page's "Next" link now goes to this page.
 
 ## 23/12/2026 · Brief WEB-9: deCarlos Kitchen case study
 

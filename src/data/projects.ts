@@ -1,5 +1,6 @@
 // One entry per project. Every figure comes from the project's own repo
-// (test runs, row counts, reconciliation totals). Unknowns stay [PLACEHOLDERS].
+// (test runs, row counts, reconciliation totals). Never invent an
+// unknown: leave it out, or show a "Coming soon" card (ComingSoonCard).
 
 import { gold, number, shortMoney } from "./databricks-gold";
 
@@ -43,8 +44,10 @@ export interface ScreenshotItem {
   file?: string;
   /** Required once there's a file. */
   alt?: string;
-  caption: string;
-  placeholder: string;
+  /** Line under the image. Optional while the "Coming soon" card shows. */
+  caption?: string;
+  /** "Coming soon" card shown until there's a file. */
+  placeholder: ComingSoonCard;
   /** Shape of the placeholder box. "phone" is a portrait phone screen. Defaults to "video" (16:9). */
   shape?: "video" | "phone";
 }
@@ -53,7 +56,7 @@ export interface Screenshot extends ScreenshotItem {
   heading: string;
 }
 
-/** A finished-looking card for something that isn't ready, in place of a [PLACEHOLDER]. */
+/** A finished-looking card for something that isn't ready, never bracket text. */
 export interface ComingSoonCard {
   title: string;
   text: string;
@@ -83,8 +86,8 @@ export interface CaseStudy {
     src?: string;
     poster?: string;
     captions?: string;
-    /** Placeholder text, or a "Coming soon" card. */
-    placeholder: string | ComingSoonCard;
+    /** "Coming soon" card shown until there's a video. */
+    placeholder: ComingSoonCard;
   };
   /** Where the project came from, shown before the problem. */
   background?: { heading: string; text: string[] };
@@ -120,7 +123,8 @@ export interface CaseStudy {
   decisionsLabel?: string;
   /** Leave out when there's nothing built to measure; the section is then hidden. */
   results?: Figure[];
-  learned: string[];
+  /** The owner's own words, or a "Coming soon" card until they're written. */
+  learned: string[] | ComingSoonCard;
 }
 
 export interface Project {
@@ -199,7 +203,7 @@ export const projects: Project[] = [
       role: "Solo: design, review, decisions",
       runsOn: "Google Cloud Run, Sydney",
       video: {
-        placeholder: "Walkthrough · [VIDEO OF YOU EXPLAINING THE SOLUTION, ABOUT 2 MIN]",
+        placeholder: { title: "Walkthrough video", text: "Me explaining the solution." },
       },
       problem:
         "Finance teams report from ledgers that don't always match the bank. Descriptions never line up, payments clear days later, and one mistyped date or duplicate can hide inside thousands of rows. The question isn't whether there are differences. It's whether every one is explained.",
@@ -210,7 +214,8 @@ export const projects: Project[] = [
         { label: "Report", text: "Excel exceptions, $0.00 unexplained", tone: "pass" },
       ],
       howItWorksNote:
-        "Every change ships through a pull request, tests on Linux, and a keyless deploy to Cloud Run. [FULL ARCHITECTURE DIAGRAM FROM THE PROJECT PAGE GOES HERE]",
+        "Every change ships through a pull request, tests on Linux, and a keyless deploy to Cloud Run.",
+      diagram: { title: "Architecture diagram", text: "How a change gets from a pull request to Cloud Run." },
       decisions: [
         {
           title: "Money is exact decimal",
@@ -269,7 +274,7 @@ export const projects: Project[] = [
       role: "Solo: design, review, decisions",
       runsOn: "Databricks Free Edition, serverless",
       video: {
-        placeholder: "Walkthrough · [VIDEO OF YOU EXPLAINING THE PIPELINE, ABOUT 2 MIN]",
+        placeholder: { title: "Walkthrough video", text: "Me explaining the pipeline." },
       },
       problem:
         "I modelled this project on Option A of Queensland Treasury Corporation's (QTC) Data & Analytics internship: collect, transform and organise financial data, check its quality, build datasets people can reuse for reporting, and document it on a cloud platform. Mine is portfolio scale, with four files and 8,579 rows of real open data. The files disagree on column names, on how they write dates and money, and even on text encoding. It isn't affiliated with QTC or the Queensland Government.",
@@ -280,7 +285,8 @@ export const projects: Project[] = [
         { label: "Dashboard", text: "Four charts in Databricks SQL", tone: "pass" },
       ],
       howItWorksNote:
-        "Unity Catalog holds every table in one catalog, with a schema for each layer. The transformations are plain Python functions and the notebooks only call them, so the code that runs in Databricks is the code the tests run on local Spark. [ARCHITECTURE DIAGRAM GOES HERE]",
+        "Unity Catalog holds every table in one catalog, with a schema for each layer. The transformations are plain Python functions and the notebooks only call them, so the code that runs in Databricks is the code the tests run on local Spark.",
+      diagram: { title: "Architecture diagram", text: "The path from the published files to the dashboard." },
       decisions: [
         {
           title: "Bronze keeps everything as text",
@@ -310,7 +316,7 @@ export const projects: Project[] = [
       results: goldFigures,
       screenshot: {
         heading: "The dashboard",
-        placeholder: "[SCREENSHOT OF THE DATABRICKS DASHBOARD]",
+        placeholder: { title: "Dashboard screenshot", text: "The four charts in Databricks SQL." },
         file: "full_dashboard.png",
         alt: "The Databricks dashboard for Queensland Government contract disclosures. A title line reads 8,579 rows from 4 departments, 8,191 reported, 388 quarantined with a reason. Counters show net contract value $2.44B, 8,191 contracts reported and 4 departments. Below are four bar charts: net contract value by department, with Housing at $1.94B; each department's value by contract size, with $10M+ contracts making up 56.81% of Housing's; limited tender share where a method is published, from 43.9% for Housing to 10.5% for Energy; and the share of value going to each department's top 10 suppliers, from 68.6% for Energy to 27.8% for Environment.",
         caption: "The Databricks SQL dashboard. It's private to my workspace, so the charts above redraw its four charts from an export of the gold tables.",
@@ -464,7 +470,7 @@ export const projects: Project[] = [
       runsOnLabel: "Data",
       runsOn: "Sample data only, four fictional personas",
       video: {
-        placeholder: "Demo · [CREDIT DRAGON DEMO VIDEO]",
+        placeholder: { title: "Demo video", text: "Credit Dragon in action." },
       },
       problemLabel: "The idea",
       problem:
@@ -581,7 +587,7 @@ export const projects: Project[] = [
       runsOn: "Cloudflare Workers and D1, free tier",
       linksNote: "None, it's a private app",
       video: {
-        placeholder: "Demo · [DEMO VIDEO WITH VOICE-OVER]",
+        placeholder: { title: "Demo video", text: "A tour of the app with a voice-over." },
       },
       problemLabel: "What it is",
       problem:
@@ -641,18 +647,15 @@ export const projects: Project[] = [
         items: [
           {
             shape: "phone",
-            placeholder: "[SCREENSHOT: TODAY]",
-            caption: "[PLACEHOLDER: CAPTION]",
+            placeholder: { title: "Today", text: "Screenshot of the Today tab." },
           },
           {
             shape: "phone",
-            placeholder: "[SCREENSHOT: STOCK]",
-            caption: "[PLACEHOLDER: CAPTION]",
+            placeholder: { title: "Stock", text: "Screenshot of the Stock tab." },
           },
           {
             shape: "phone",
-            placeholder: "[SCREENSHOT: SHOP]",
-            caption: "[PLACEHOLDER: CAPTION]",
+            placeholder: { title: "Shop", text: "Screenshot of the Shop tab." },
           },
         ],
       },
@@ -662,7 +665,7 @@ export const projects: Project[] = [
         "Macros and budget screens.",
         "AI where it helps: Gemini to read receipts and recipe links, Claude to suggest new recipes. Counting stays in the database.",
       ],
-      learned: ["[PLACEHOLDER: WHAT I LEARNED, IN MY OWN WORDS]"],
+      learned: { title: "In my own words", text: "I'm still writing this one up." },
     },
   },
 ];
