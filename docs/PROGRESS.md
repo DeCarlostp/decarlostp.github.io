@@ -2,6 +2,17 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 24/12/2026 · Brief WEB-11: Kitchen "What it is" text
+
+- **`/work/decarlos-kitchen`.** The "What it is" paragraph is now my own text, exactly as I
+  wrote it, without the Humanizer pass.
+- **Rest of the page.** The new text says the cookbook and receipt scanning are being built.
+  The line above "What's next" said everything there was "Planned, not built yet", so it now
+  separates those two from the rest. The list itself is unchanged.
+- **Home tile.** Kitchen's note now says the cookbook and receipt scanning are in progress,
+  instead of "planning in progress".
+- Checked in a headless browser at 390px and 1280px: no sideways scrolling.
+
 ## 24/12/2026 · Brief WEB-10: ANZ escrow case study
 
 - **`/work/anz-escrow`.** The case study for my concept design from the ANZ Cyber Crime
