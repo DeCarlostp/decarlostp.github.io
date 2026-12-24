@@ -9,6 +9,8 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 - **Rest of the page.** The new text says the cookbook and receipt scanning are being built.
   The line above "What's next" said everything there was "Planned, not built yet", so it now
   separates those two from the rest. The list itself is unchanged.
+- **Home tile.** Kitchen's note now says the cookbook and receipt scanning are in progress,
+  instead of "planning in progress".
 - Checked in a headless browser at 390px and 1280px: no sideways scrolling.
 
 ## 24/12/2026 · Brief WEB-10: ANZ escrow case study
