@@ -30,7 +30,7 @@ npm run build      # checks the chart data, then builds dist/
 - `src/data/databricks-gold.json`: the numbers behind the charts on the Databricks
   page, exported from the pipeline's gold tables. The build stops if they don't add up.
 
-Anything still unknown is a visible `[PLACEHOLDER]`. Change it in those two files,
+Anything that isn't ready shows a "Coming soon" card. Change it in those two files,
 not in the pages.
 
 The social preview image (`public/og.png`) and the icons are made from the

@@ -1,10 +1,11 @@
 ---
-// A project screenshot. Shows a placeholder until `file` is set in projects.ts;
+// A project screenshot. Shows a "Coming soon" card until `file` is set in projects.ts;
 // the file goes in src/assets/<project slug>/, like the photos. The image links to
 // the original file, because the text in a shrunk screenshot is too small to read.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import type { ScreenshotItem } from "../data/projects";
+import ComingSoon from "./ComingSoon.astro";
 
 interface Props {
   slug: string;
@@ -38,15 +39,8 @@ if (screenshot.file && !screenshot.alt?.trim()) throw new Error(`${path} has no 
         <span class="self-start underline underline-offset-4">Open full size</span>
       </a>
     ) : (
-      <div
-        class:list={[
-          "flex w-full items-center justify-center rounded-inner border border-hairline bg-surface px-6 text-center",
-          screenshot.shape === "phone" ? "aspect-[9/19.5]" : "aspect-video",
-        ]}
-      >
-        <p class="m-0 text-sm text-muted sm:text-[15px]">{screenshot.placeholder}</p>
-      </div>
+      <ComingSoon {...screenshot.placeholder} shape={screenshot.shape} />
     )
   }
-  <figcaption class="text-[14px] text-muted">{screenshot.caption}</figcaption>
+  {screenshot.caption && <figcaption class="text-[14px] text-muted">{screenshot.caption}</figcaption>}
 </figure>

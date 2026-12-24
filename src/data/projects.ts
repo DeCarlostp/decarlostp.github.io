@@ -1,5 +1,6 @@
 // One entry per project. Every figure comes from the project's own repo
-// (test runs, row counts, reconciliation totals). Unknowns stay [PLACEHOLDERS].
+// (test runs, row counts, reconciliation totals). Never invent an
+// unknown: leave it out, or show a "Coming soon" card (ComingSoonCard).
 
 import { gold, number, shortMoney } from "./databricks-gold";
 
@@ -43,8 +44,10 @@ export interface ScreenshotItem {
   file?: string;
   /** Required once there's a file. */
   alt?: string;
-  caption: string;
-  placeholder: string;
+  /** Line under the image. Optional while the "Coming soon" card shows. */
+  caption?: string;
+  /** "Coming soon" card shown until there's a file. */
+  placeholder: ComingSoonCard;
   /** Shape of the placeholder box. "phone" is a portrait phone screen. Defaults to "video" (16:9). */
   shape?: "video" | "phone";
 }
@@ -53,9 +56,25 @@ export interface Screenshot extends ScreenshotItem {
   heading: string;
 }
 
+/** A finished-looking card for something that isn't ready, never bracket text. */
+export interface ComingSoonCard {
+  title: string;
+  text: string;
+}
+
+export interface Step {
+  label: string;
+  text: string;
+  /** A sentence or two of explanation. If any step has one, the steps stack in one column. */
+  detail?: string;
+  tone?: "pass";
+}
+
 export interface CaseStudy {
   kicker: string;
   intro: string;
+  /** Shown under the intro, e.g. who the project isn't affiliated with. */
+  disclaimer?: string;
   role: string;
   runsOn: string;
   /** Label for the runsOn fact. Defaults to "Runs on". */
@@ -67,11 +86,16 @@ export interface CaseStudy {
     src?: string;
     poster?: string;
     captions?: string;
-    placeholder: string;
+    /** "Coming soon" card shown until there's a video. */
+    placeholder: ComingSoonCard;
   };
+  /** Where the project came from, shown before the problem. */
+  background?: { heading: string; text: string[] };
   problem: string;
   /** Heading for the problem section. Defaults to "The problem". */
   problemLabel?: string;
+  /** The approach in a few sentences, shown before the steps. */
+  idea?: string;
   /** For team projects: exactly what I did, and a note on who did the rest. */
   myPart?: { items: string[]; note: string };
   /** Features shown up close, with a worked example where there is one. */
@@ -86,11 +110,21 @@ export interface CaseStudy {
   screenshots?: { heading: string; items: ScreenshotItem[] };
   /** Planned work, not built yet. Shown as a clearly marked list. */
   whatsNext?: string[];
-  steps: { label: string; text: string; tone?: "pass" }[];
-  howItWorksNote: string;
+  /** Line above the list. Defaults to "Planned, not built yet." */
+  whatsNextNote?: string;
+  /** Heading for the steps. Defaults to "How it works". */
+  howItWorksLabel?: string;
+  steps: Step[];
+  howItWorksNote?: string;
+  /** "Coming soon" card for the architecture diagram, under the steps. */
+  diagram?: ComingSoonCard;
   decisions: { title: string; text: string }[];
-  results: Figure[];
-  learned: string[];
+  /** Heading for the decisions section. Defaults to "Decisions". */
+  decisionsLabel?: string;
+  /** Leave out when there's nothing built to measure; the section is then hidden. */
+  results?: Figure[];
+  /** The owner's own words, or a "Coming soon" card until they're written. */
+  learned: string[] | ComingSoonCard;
 }
 
 export interface Project {
@@ -169,7 +203,7 @@ export const projects: Project[] = [
       role: "Solo: design, review, decisions",
       runsOn: "Google Cloud Run, Sydney",
       video: {
-        placeholder: "Walkthrough · [VIDEO OF YOU EXPLAINING THE SOLUTION, ABOUT 2 MIN]",
+        placeholder: { title: "Walkthrough video", text: "Me explaining the solution." },
       },
       problem:
         "Finance teams report from ledgers that don't always match the bank. Descriptions never line up, payments clear days later, and one mistyped date or duplicate can hide inside thousands of rows. The question isn't whether there are differences. It's whether every one is explained.",
@@ -180,7 +214,8 @@ export const projects: Project[] = [
         { label: "Report", text: "Excel exceptions, $0.00 unexplained", tone: "pass" },
       ],
       howItWorksNote:
-        "Every change ships through a pull request, tests on Linux, and a keyless deploy to Cloud Run. [FULL ARCHITECTURE DIAGRAM FROM THE PROJECT PAGE GOES HERE]",
+        "Every change ships through a pull request, tests on Linux, and a keyless deploy to Cloud Run.",
+      diagram: { title: "Architecture diagram", text: "How a change gets from a pull request to Cloud Run." },
       decisions: [
         {
           title: "Money is exact decimal",
@@ -239,7 +274,7 @@ export const projects: Project[] = [
       role: "Solo: design, review, decisions",
       runsOn: "Databricks Free Edition, serverless",
       video: {
-        placeholder: "Walkthrough · [VIDEO OF YOU EXPLAINING THE PIPELINE, ABOUT 2 MIN]",
+        placeholder: { title: "Walkthrough video", text: "Me explaining the pipeline." },
       },
       problem:
         "I modelled this project on Option A of Queensland Treasury Corporation's (QTC) Data & Analytics internship: collect, transform and organise financial data, check its quality, build datasets people can reuse for reporting, and document it on a cloud platform. Mine is portfolio scale, with four files and 8,579 rows of real open data. The files disagree on column names, on how they write dates and money, and even on text encoding. It isn't affiliated with QTC or the Queensland Government.",
@@ -250,7 +285,8 @@ export const projects: Project[] = [
         { label: "Dashboard", text: "Four charts in Databricks SQL", tone: "pass" },
       ],
       howItWorksNote:
-        "Unity Catalog holds every table in one catalog, with a schema for each layer. The transformations are plain Python functions and the notebooks only call them, so the code that runs in Databricks is the code the tests run on local Spark. [ARCHITECTURE DIAGRAM GOES HERE]",
+        "Unity Catalog holds every table in one catalog, with a schema for each layer. The transformations are plain Python functions and the notebooks only call them, so the code that runs in Databricks is the code the tests run on local Spark.",
+      diagram: { title: "Architecture diagram", text: "The path from the published files to the dashboard." },
       decisions: [
         {
           title: "Bronze keeps everything as text",
@@ -280,7 +316,7 @@ export const projects: Project[] = [
       results: goldFigures,
       screenshot: {
         heading: "The dashboard",
-        placeholder: "[SCREENSHOT OF THE DATABRICKS DASHBOARD]",
+        placeholder: { title: "Dashboard screenshot", text: "The four charts in Databricks SQL." },
         file: "full_dashboard.png",
         alt: "The Databricks dashboard for Queensland Government contract disclosures. A title line reads 8,579 rows from 4 departments, 8,191 reported, 388 quarantined with a reason. Counters show net contract value $2.44B, 8,191 contracts reported and 4 departments. Below are four bar charts: net contract value by department, with Housing at $1.94B; each department's value by contract size, with $10M+ contracts making up 56.81% of Housing's; limited tender share where a method is published, from 43.9% for Housing to 10.5% for Energy; and the share of value going to each department's top 10 suppliers, from 68.6% for Energy to 27.8% for Environment.",
         caption: "The Databricks SQL dashboard. It's private to my workspace, so the charts above redraw its four charts from an export of the gold tables.",
@@ -294,21 +330,115 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "settlement-security",
-    title: "Stopping payment redirection in property settlements",
+    slug: "anz-escrow",
+    title: "A settlement flow designed to stop payment redirection",
     summary:
-      "Five-stage zero-trust flow: signed tokens, payee confirmation, biometric checks, audit log. Concept prototype, not affiliated with ANZ.",
+      "A concept design for property settlements that takes bank details off email. The bank verifies them, and the conveyancer never holds the raw data.",
     eyebrow: "Security architecture · ANZ hackathon",
     category: "Security architecture",
+    // Nothing is built, so there's no stack: the page shows the status instead.
     stack: [],
-    status: "Concept prototype",
-    links: {},
-    tileNote: "Case study coming soon",
+    status: "Concept design, in progress",
+    links: { caseStudy: "/work/anz-escrow" },
+    tileNote: "Concept design, in progress",
     span: 5,
     tileText:
-      "Five-stage zero-trust flow: signed tokens, payee confirmation, biometric checks, audit log. Concept prototype, not affiliated with ANZ.",
+      "A five-stage concept that takes bank details off email, so the bank verifies them before it pays. Not affiliated with or endorsed by ANZ.",
     visual: { kind: "flow", stages: 5 },
     figures: [],
+    // Facts from the owner's brief (WEB-10). It's a proposed design: never describe it
+    // as built, say "designed to stop", and don't name internal ANZ products.
+    caseStudy: {
+      kicker: "Case study · Security architecture",
+      intro:
+        "A proposed way to settle a property sale without sending bank details by email. It's designed to stop payment redirection, where someone who gets into an inbox changes where the money goes.",
+      disclaimer: "A concept I designed for a hackathon scenario. Not affiliated with or endorsed by ANZ.",
+      role: "Solo: the whole design",
+      runsOnLabel: "Made for",
+      runsOn: "ANZ Cyber Crime Challenge 2026",
+      linksNote: "None, it's a concept design",
+      video: {
+        placeholder: { title: "Demo video", text: "A walkthrough of the settlement flow." },
+      },
+      background: {
+        heading: "The challenge",
+        text: [
+          "The ANZ Cyber Crime Challenge 2026 was run by ANZ and Griffith University on 19 and 20 October 2026. Teams investigated a simulated fraud and money-laundering case in six phases: payment compromise, money mules, identity, property and beneficial ownership, crypto layering, and intelligence fusion.",
+          "I was in a team of four, and we didn't make the final six. I went to day 2 at ANZ headquarters anyway and completed the individual Wiz Capture the Flag. I designed this solution on my own overnight, then sent it to ANZ with a recorded demo.",
+        ],
+      },
+      problem:
+        "In the scenario, an attacker hid a mailbox rule in a conveyancer's email and redirected a property settlement of $587,420. Settlement details travel by email, so whoever controls the inbox can change where the money goes.",
+      idea: "Take the bank details off email entirely. The conveyancer still runs the settlement but never holds the raw details, and the bank verifies them before the conveyancer approves anything.",
+      howItWorksLabel: "How it would work",
+      steps: [
+        {
+          label: "1 · Start",
+          text: "The conveyancer starts a settlement in the bank's platform",
+          detail: "The platform sends the buyer and seller a signed link by SMS, not email. Each link has a single purpose.",
+        },
+        {
+          label: "2 · Enter",
+          text: "The buyer and seller enter their own account details",
+          detail:
+            "They do it on a page hosted by the bank. They verify their identity through a biometric vendor (ConnectID, for example) and give consent with a passkey (FIDO2).",
+        },
+        {
+          label: "3 · Verify",
+          text: "The bank checks the account details",
+          detail:
+            "Confirmation of Payee (AP+) checks the account name. Corporate sellers also go through a business verification service, such as Eftsure. The conveyancer only sees \"Verified\" and masked numbers.",
+        },
+        {
+          label: "4 · Approve",
+          text: "The conveyancer approves the verified details",
+          detail: "They approve with a one-time code and attach the due-diligence checklist.",
+        },
+        {
+          label: "5 · Pay",
+          text: "The bank checks the approval, then pays",
+          detail:
+            "It verifies that the approval came from that conveyancer and pays through the New Payments Platform. A write-once audit record keeps who approved what.",
+        },
+      ],
+      diagram: { title: "Architecture diagram", text: "The design is still being refined." },
+      decisionsLabel: "Design principles",
+      decisions: [
+        {
+          title: "Each party holds only what it needs",
+          text: "The conveyancer needs to know the details are verified. They don't need the account numbers, so they see masked ones.",
+        },
+        {
+          title: "No bank details by email",
+          text: "The buyer and seller give their details straight to the bank, so there are none in the conveyancer's inbox to read or change.",
+        },
+        {
+          title: "Verify before paying",
+          text: "The account name, the person's identity and the conveyancer's approval are all checked before any money moves.",
+        },
+        {
+          title: "An audit trail you can show",
+          text: "The record of who approved what is written once, so it's there when an auditor asks.",
+        },
+      ],
+      spotlightsLabel: "Trade-offs",
+      spotlights: [
+        {
+          title: "More steps up front",
+          text: "Buyers and sellers have more to do before the settlement can go ahead.",
+        },
+        {
+          title: "It depends on outside services",
+          text: "The flow relies on Confirmation of Payee and identity verification being available.",
+        },
+      ],
+      whatsNextNote: "This is a concept design from October 2026, not a built system.",
+      whatsNext: ["The architecture is being refined.", "A working prototype of the backend is planned."],
+      // The owner's own words. Don't reword.
+      learned: [
+        "Designing the escrow settlement flow taught me that security is mostly decided by the architecture, before any code is written. Every extra place critical data gets copied to is another place it can leak, and another thing to prove to an auditor. So I designed the flow so each party only ever holds the data it actually needs, which keeps the risk small and makes compliance something you can show, not just claim.",
+      ],
+    },
   },
   {
     slug: "credit-dragon",
@@ -340,7 +470,7 @@ export const projects: Project[] = [
       runsOnLabel: "Data",
       runsOn: "Sample data only, four fictional personas",
       video: {
-        placeholder: "Demo · [CREDIT DRAGON DEMO VIDEO]",
+        placeholder: { title: "Demo video", text: "Credit Dragon in action." },
       },
       problemLabel: "The idea",
       problem:
@@ -457,7 +587,7 @@ export const projects: Project[] = [
       runsOn: "Cloudflare Workers and D1, free tier",
       linksNote: "None, it's a private app",
       video: {
-        placeholder: "Demo · [DEMO VIDEO WITH VOICE-OVER]",
+        placeholder: { title: "Demo video", text: "A tour of the app with a voice-over." },
       },
       problemLabel: "What it is",
       problem:
@@ -517,18 +647,15 @@ export const projects: Project[] = [
         items: [
           {
             shape: "phone",
-            placeholder: "[SCREENSHOT: TODAY]",
-            caption: "[PLACEHOLDER: CAPTION]",
+            placeholder: { title: "Today", text: "Screenshot of the Today tab." },
           },
           {
             shape: "phone",
-            placeholder: "[SCREENSHOT: STOCK]",
-            caption: "[PLACEHOLDER: CAPTION]",
+            placeholder: { title: "Stock", text: "Screenshot of the Stock tab." },
           },
           {
             shape: "phone",
-            placeholder: "[SCREENSHOT: SHOP]",
-            caption: "[PLACEHOLDER: CAPTION]",
+            placeholder: { title: "Shop", text: "Screenshot of the Shop tab." },
           },
         ],
       },
@@ -538,7 +665,7 @@ export const projects: Project[] = [
         "Macros and budget screens.",
         "AI where it helps: Gemini to read receipts and recipe links, Claude to suggest new recipes. Counting stays in the database.",
       ],
-      learned: ["[PLACEHOLDER: WHAT I LEARNED, IN MY OWN WORDS]"],
+      learned: { title: "In my own words", text: "I'm still writing this one up." },
     },
   },
 ];

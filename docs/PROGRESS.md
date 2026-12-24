@@ -2,6 +2,31 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 24/12/2026 · Brief WEB-10: ANZ escrow case study
+
+- **`/work/anz-escrow`.** The case study for my concept design from the ANZ Cyber Crime
+  Challenge 2026: the challenge, the problem, the idea, five stages, design principles,
+  trade-offs, what's next and what I learned. Facts come from the brief. It's text only,
+  with no images or logos.
+- **A proposal, not a system.** The heading is "How it would work", the status is "Concept
+  design, in progress", and there's no Results section because nothing has been measured.
+  The line saying it isn't affiliated with or endorsed by ANZ is under the intro.
+- **Title.** "Stopping payment redirection in property settlements" is now "A settlement flow
+  designed to stop payment redirection", since a concept hasn't stopped anything yet.
+- **Placeholders.** The demo video and the architecture diagram are "Coming soon" cards
+  (`ComingSoon.astro`). Every bracket placeholder on the other pages is now the same card:
+  the videos, the two architecture diagrams, the Kitchen screenshots and Kitchen's "What I
+  learned". The diagram brackets used to sit at the end of a paragraph; they're now cards
+  under it. The Kitchen screenshots have no captions until the images arrive.
+- **Layout.** Case studies can now have a disclaimer, a background section, an idea section,
+  steps with an explanation (these stack in one column) and their own headings for the steps
+  and decisions. Results are optional.
+- **"What I learned"** went in exactly as I wrote it, without the Humanizer pass.
+- **Home tile.** ANZ links to the new page, and its note says "Concept design, in progress".
+  Its slug changed from `settlement-security` to `anz-escrow`.
+- Checked in a headless browser at 390px and 1280px: no sideways scrolling. No page in
+  the built site has bracket text. The Databricks page's "Next" link now goes to this page.
+
 ## 23/12/2026 · Brief WEB-9: deCarlos Kitchen case study
 
 - **`/work/decarlos-kitchen`.** Same layout as the other case studies: what it is, how it
@@ -252,6 +277,10 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 
 Newest first. Add one whenever a PR teaches something.
 
+- **WEB-10: a template can make a claim by itself.** The case-study layout had fixed "Stack",
+  "Results" and "How it works" headings, which suit something that's running. For a concept
+  they would have suggested a built system even with careful copy, so they're now optional or
+  can be renamed.
 - **WEB-9: describe the main branch, not the working copy.** The kitchen repo had a newer
   branch checked out, with a cookbook that isn't merged or live. Reading `origin/main` with
   `git show` kept the page to what's deployed, and running the tests in a copy left the

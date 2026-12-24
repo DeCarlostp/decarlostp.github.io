@@ -56,11 +56,14 @@ PNGs to see them.
 ## Content rules
 
 - Every figure is real and comes from a project's repo (tests, rows,
-  reconciliation totals). Anything not yet known stays a visible
-  `[PLACEHOLDER]`, never an invented value.
-- The walkthrough and demo videos and the architecture diagrams are still
-  placeholders until the owner fills them in. So are the deCarlos Kitchen
-  screenshots and its "What I learned".
+  reconciliation totals). Never invent a value.
+- Anything not ready yet shows a "Coming soon" card (a pill, a title and one
+  line), never bracket text. It has the shape of the real thing: 16:9, a phone
+  screen, or just its content for text. Still to come: the walkthrough and demo
+  videos, the architecture diagrams, the deCarlos Kitchen screenshots and its
+  "What I learned".
+- The ANZ escrow page is a concept design, so it has a status in place of a
+  stack and no Results section.
 
 ## Motion (for later, not the first build)
 

@@ -19,10 +19,13 @@ truth for look, copy and spacing.
   its case study. Pages are built from these files; don't hard-code copy in pages.
 - `src/layouts/CaseStudy.astro`: the case-study page. A new case study is a
   `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
-- `src/components/VideoSlot.astro`: shows a placeholder until `video.src` is set.
+- `src/components/VideoSlot.astro`: shows a "Coming soon" card until `video.src` is set.
 - `src/components/ScreenshotSlot.astro`: the same idea for a screenshot. Set
   `screenshot.file` and `screenshot.alt` in `projects.ts`. The image links to the
   original file.
+- `src/components/ComingSoon.astro`: a "Coming soon" card for a video or diagram that
+  isn't ready, or text still to be written. Its title and line come from
+  `placeholder`, `diagram` or `learned` in `projects.ts`.
 - `src/data/databricks-gold.json`: the gold-table export behind the charts on
   `/work/databricks-pipeline`. `databricks-gold.ts` has the captions and tables,
   `src/components/GoldCharts.astro` the HTML and `src/scripts/gold-charts.ts` the
@@ -43,8 +46,8 @@ truth for look, copy and spacing.
 1. **Dark theme only.** Use the tokens from `design/README.md` (in `global.css`).
    No light mode and no new colours without updating the design README.
 2. **Real facts only.** Every figure comes from a project's repo (tests, rows,
-   totals). Anything not known stays a visible `[PLACEHOLDER]`. Never invent a
-   value, and never turn a placeholder into a link.
+   totals). Anything not ready shows a "Coming soon" card, never bracket text.
+   Never invent a value, and never turn a placeholder into a link.
 3. **No analytics, tracking or cookies.** No third-party scripts. Builds run
    with `ASTRO_TELEMETRY_DISABLED=1`.
 4. **Accessible.** Text contrast at least 4.5:1. Real links for navigation and

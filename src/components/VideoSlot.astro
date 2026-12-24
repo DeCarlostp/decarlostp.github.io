@@ -1,12 +1,15 @@
 ---
-// Shows the walkthrough video once `src` is set; until then, a placeholder
-// with the same size, so the page layout doesn't change when the video lands.
+// Shows the walkthrough video once `src` is set; until then, a "Coming
+// soon" card with the same size, so the page layout doesn't change when the video lands.
+import type { ComingSoonCard } from "../data/projects";
+import ComingSoon from "./ComingSoon.astro";
+
 interface Props {
   title: string;
   src?: string;
   poster?: string;
   captions?: string;
-  placeholder: string;
+  placeholder: ComingSoonCard;
 }
 
 const { title, src, poster, captions, placeholder } = Astro.props;
@@ -28,17 +31,7 @@ const { title, src, poster, captions, placeholder } = Astro.props;
         <a href={src}>Download the walkthrough video</a>
       </video>
     ) : (
-      <div class="flex aspect-video w-full flex-col items-center justify-center gap-4 rounded-tile border border-hairline bg-surface px-6 text-center">
-        <span
-          aria-hidden="true"
-          class="flex size-14 items-center justify-center rounded-full bg-text sm:size-[76px]"
-        >
-          <svg width="26" height="26" viewBox="0 0 24 24" class="size-5 sm:size-[26px]">
-            <path d="M8 5v14l11-7z" fill="#0A0A0B" />
-          </svg>
-        </span>
-        <p class="m-0 text-sm text-muted sm:text-[15px]">{placeholder}</p>
-      </div>
+      <ComingSoon {...placeholder} />
     )
   }
 </section>
