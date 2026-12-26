@@ -250,12 +250,12 @@ export const projects: Project[] = [
     eyebrow: "Data engineering · Databricks · PySpark",
     category: "Data engineering",
     stack: ["Databricks", "PySpark", "Delta", "Unity Catalog", "Databricks SQL"],
-    status: "Pipeline and dashboard done, scheduled job in progress",
+    status: "Pipeline and dashboard done, job scheduled weekly",
     links: {
       caseStudy: "/work/databricks-pipeline",
       code: "https://github.com/DeCarlostp/databricks-finance-pipeline",
     },
-    tileNote: "Pipeline and dashboard done, scheduled job in progress",
+    tileNote: "Pipeline and dashboard done, job scheduled weekly",
     span: 5,
     visual: {
       kind: "medallion",
