@@ -2,6 +2,16 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 26/12/2026 · Brief WEB-12: Databricks job status
+
+- **Home tile.** The Databricks note said "scheduled job in progress". It now says "Pipeline
+  and dashboard done, job scheduled weekly". `status` in `projects.ts` has the same text.
+- **The job.** `finpipe weekly` is scheduled for Sundays at 16:00 Brisbane time. Its first
+  run, started by hand on 23/12/2026, finished with all four tasks green. Both facts match
+  the `databricks-finance-pipeline` README.
+- **`/work/databricks-pipeline`.** No change. The page doesn't mention the job and has no
+  "What's next" list.
+
 ## 24/12/2026 · Brief WEB-11: Kitchen "What it is" text
 
 - **`/work/decarlos-kitchen`.** The "What it is" paragraph is now my own text, exactly as I
