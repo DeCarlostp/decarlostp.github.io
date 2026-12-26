@@ -1,0 +1,74 @@
+---
+// An architecture diagram from projects.ts, drawn as inline SVG at build time. Wide screens
+// get the left-to-right version; below 1024px the same content is stacked, so nothing
+// shrinks or scrolls sideways. Only one of the two is displayed (and read out) at a time.
+import type { ArchitectureDiagram } from "../data/projects";
+import { describe, layout } from "../lib/diagram-layout";
+
+interface Props {
+  id: string;
+  diagram: ArchitectureDiagram;
+}
+
+const { id, diagram } = Astro.props;
+const versions = [
+  { name: "wide", shapes: layout(diagram, 966, false), class: "hidden lg:block" },
+  { name: "stacked", shapes: layout(diagram, 316, true), class: "mx-auto max-w-[400px] lg:hidden" },
+];
+const textClass = {
+  title: "fill-text text-[15px] font-semibold",
+  strong: "fill-text text-[13px] font-semibold",
+  body: "fill-muted text-[13px]",
+  pass: "fill-pass text-[13px] font-semibold",
+};
+const arrowHead = (l: { x1: number; x2: number; y2: number }) =>
+  l.x1 === l.x2
+    ? `M${l.x2 - 4} ${l.y2 - 7}L${l.x2} ${l.y2 - 3}L${l.x2 + 4} ${l.y2 - 7}`
+    : `M${l.x2 - 7} ${l.y2 - 4}L${l.x2 - 3} ${l.y2}L${l.x2 - 7} ${l.y2 + 4}`;
+---
+
+<figure class="m-0 flex flex-col gap-3">
+  <div class="rounded-tile border border-hairline bg-surface p-4 sm:p-6">
+    {
+      versions.map(({ name, shapes, class: className }) => (
+        <svg
+          viewBox={`-1 -1 ${shapes.width + 2} ${shapes.height + 2}`}
+          class:list={["h-auto w-full font-sans", className]}
+          role="img"
+          aria-labelledby={`${id}-${name}-title`}
+          aria-describedby={`${id}-${name}-desc`}
+          data-diagram={name}
+        >
+          <title id={`${id}-${name}-title`}>{diagram.title}</title>
+          <desc id={`${id}-${name}-desc`}>{describe(diagram)}</desc>
+          {shapes.boxes.map((b) => (
+            <rect
+              x={b.x}
+              y={b.y}
+              width={b.w}
+              height={b.h}
+              rx={b.inner ? 10 : 16}
+              class:list={["stroke-white/12", b.inner ? "fill-surface" : "fill-inset"]}
+            />
+          ))}
+          {shapes.lines.map((l) => (
+            <path
+              d={`M${l.x1} ${l.y1}L${l.x2 - (l.x1 === l.x2 ? 0 : 3)} ${l.y2 - (l.x1 === l.x2 ? 3 : 0)}${l.arrow ? arrowHead(l) : ""}`}
+              class="fill-none stroke-muted"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          ))}
+          {shapes.dots.map((d) => (
+            <circle cx={d.x} cy={d.y} r={d.r} class={d.accent ? "fill-accent" : "fill-muted"} />
+          ))}
+          {shapes.texts.map((t) => (
+            <text x={t.x} y={t.y} class={textClass[t.style]}>{t.text}</text>
+          ))}
+        </svg>
+      ))
+    }
+  </div>
+  <figcaption class="text-[14px] text-muted">{diagram.caption}</figcaption>
+</figure>

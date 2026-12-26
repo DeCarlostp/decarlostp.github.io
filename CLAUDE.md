@@ -21,8 +21,13 @@ truth for look, copy and spacing.
   `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
 - `src/components/VideoSlot.astro`: shows a "Coming soon" card until `video.src` is set.
 - `src/components/ScreenshotSlot.astro`: the same idea for a screenshot. Set
-  `screenshot.file` and `screenshot.alt` in `projects.ts`. The image links to the
-  original file.
+  `screenshot.file` and `screenshot.alt` in `projects.ts`.
+- `src/components/ZoomImage.astro`: every screenshot and photo. Clicking one zooms it over
+  the page (`src/scripts/image-zoom.ts`, a native `<dialog>`). With JavaScript off it's a
+  link to the original file.
+- `src/components/ArchitectureDiagram.astro`: draws a `diagram` from `projects.ts` as inline
+  SVG at build time (`src/lib/diagram-layout.ts`), left to right from 1024px and stacked
+  below. Check its text against the project's repo.
 - `src/components/ComingSoon.astro`: a "Coming soon" card for a video or diagram that
   isn't ready, or text still to be written. Its title and line come from
   `placeholder`, `diagram` or `learned` in `projects.ts`.

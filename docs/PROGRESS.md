@@ -2,6 +2,34 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 26/12/2026 · Brief WEB-13: architecture diagrams, home stats, image zoom
+
+- **Architecture diagrams.** `/work/databricks-pipeline` and `/work/reconciliation` have real
+  diagrams in place of the "Coming soon" cards. They're inline SVG drawn at build time from
+  `projects.ts`, with no library. From 1024px they run left to right, and below that the same
+  content is stacked. A caption and one line per stage sit underneath, replacing the four step
+  cards that said the same thing.
+- **Checked against the repos** (`databricks-finance-pipeline` at `5cce4c1`,
+  `data-quality-recon` at `aebe7d3`). Every number in the brief matched, and `uv run pytest`
+  still passes 112 tests. Two statements didn't match, so the diagram follows the repo:
+  - The engineer and analyst roles in `sql/grants.sql` are "designed, not applied on Free
+    Edition". The repo says nothing runs that file.
+  - Six of the nine silver rules send a row to quarantine. The other three (missing ABN, $0
+    value, value under $10,000) only add a warning, and the row stays in silver.
+- **The weekly job's arrows** point at bronze, silver and gold, not at Land, because the files
+  are uploaded by hand.
+- **Home stats.** Each figure names its project and links to its page. The $0 figure covers
+  both projects, so it has two links. The reconciliation page's Results gained 40 problems
+  found, 0 stored cloud keys and $0 idle cost, and the Databricks page says "$0 when idle".
+- **`/work/databricks-pipeline`** now says "Runs every Sunday as a scheduled Databricks job."
+- **Image zoom.** The "Open full size" link is gone. The dashboard screenshot and the Credit
+  Dragon photo zoom out of their place over the dimmed, blurred page, and close with a click
+  anywhere, Esc or the close button. It's a native `<dialog>` and a small script. With reduced
+  motion it only fades, and with JavaScript off the image links to the original file.
+- Checked in headless Chromium at 390, 768, 1024 and 1280px: no sideways scrolling and no
+  diagram text outside its box. The zoom was tested by mouse, tap, keyboard and pinch.
+- Not checked: Safari, or a real phone.
+
 ## 26/12/2026 · Brief WEB-12: Databricks job status
 
 - **Home tile.** The Databricks note said "scheduled job in progress". It now says "Pipeline
@@ -298,6 +326,13 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 
 Newest first. Add one whenever a PR teaches something.
 
+- **WEB-13: a design file isn't a running feature.** The grants file is in the repo and has a
+  test, so listing its roles beside the lineage and the column mask looked right. Its first
+  comment says no notebook runs it. A diagram makes everything in it look live, so it has to
+  say which parts aren't.
+- **WEB-13: check the test before the page.** The first pinch test said zooming didn't work.
+  Sending real two-finger touches, with the image open and closed, showed the page was fine
+  and the simulated gesture had done nothing.
 - **WEB-10: a template can make a claim by itself.** The case-study layout had fixed "Stack",
   "Results" and "How it works" headings, which suit something that's running. For a concept
   they would have suggested a built system even with careful copy, so they're now optional or

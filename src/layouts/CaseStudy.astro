@@ -1,10 +1,11 @@
 ---
 import Base from "./Base.astro";
-import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import ArchitectureDiagram from "../components/ArchitectureDiagram.astro";
 import ComingSoon from "../components/ComingSoon.astro";
 import ScreenshotSlot from "../components/ScreenshotSlot.astro";
 import VideoSlot from "../components/VideoSlot.astro";
+import ZoomImage from "../components/ZoomImage.astro";
 import { nextProject, type Project } from "../data/projects";
 
 interface Props {
@@ -39,6 +40,11 @@ const photos = photoEntries.map((p) => {
 
 // Steps with an explanation need the full width; short ones sit in a row.
 const stackSteps = study.steps.some((step) => step.detail);
+
+// A finished diagram is drawn full width with the steps as a list under it. Until then the
+// steps are cards, with a "Coming soon" card for the diagram.
+const diagram = study.diagram && "stages" in study.diagram ? study.diagram : undefined;
+const comingDiagram = study.diagram && !("stages" in study.diagram) ? study.diagram : undefined;
 
 const sectionLabel = "m-0 text-[15px] font-medium text-muted";
 const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] min-[860px]:gap-10";
@@ -124,24 +130,42 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
           )
         }
 
-        <section class={row} aria-labelledby="how">
-          <h2 id="how" class={sectionLabel}>{study.howItWorksLabel ?? "How it works"}</h2>
-          <div class="flex flex-col gap-4">
-            <ol class:list={["m-0 grid list-none grid-cols-1 gap-3 p-0", !stackSteps && "sm:grid-cols-2 lg:grid-cols-4"]}>
-              {
-                study.steps.map((step) => (
-                  <li class="rounded-inner bg-surface p-5">
-                    <p class:list={["m-0 text-[13px]", step.tone === "pass" ? "text-pass" : "text-muted"]}>{step.label}</p>
-                    <p class="m-0 mt-1.5 text-[17px] font-semibold">{step.text}</p>
-                    {step.detail && <p class="m-0 mt-1.5 text-[15px] leading-[1.55] text-muted">{step.detail}</p>}
+        {
+          diagram ? (
+            <section class="flex flex-col gap-5" aria-labelledby="how">
+              <h2 id="how" class={sectionLabel}>{study.howItWorksLabel ?? "How it works"}</h2>
+              <ArchitectureDiagram id={`${project.slug}-diagram`} diagram={diagram} />
+              <ol class="m-0 flex list-none flex-col p-0 text-[17px] leading-[1.55]">
+                {study.steps.map((step) => (
+                  <li class="grid grid-cols-1 gap-x-6 border-t border-divider py-3 sm:grid-cols-[120px_minmax(0,1fr)]">
+                    <span class="font-semibold">{step.label}</span>
+                    <span class="text-muted">{step.text}</span>
                   </li>
-                ))
-              }
-            </ol>
-            {study.howItWorksNote && <p class="m-0 text-[15px] leading-[1.6] text-muted">{study.howItWorksNote}</p>}
-            {study.diagram && <ComingSoon {...study.diagram} />}
-          </div>
-        </section>
+                ))}
+              </ol>
+              {study.howItWorksNote && <p class="m-0 max-w-[760px] text-[15px] leading-[1.6] text-muted">{study.howItWorksNote}</p>}
+            </section>
+          ) : (
+            <section class={row} aria-labelledby="how">
+              <h2 id="how" class={sectionLabel}>{study.howItWorksLabel ?? "How it works"}</h2>
+              <div class="flex flex-col gap-4">
+                <ol class:list={["m-0 grid list-none grid-cols-1 gap-3 p-0", !stackSteps && "sm:grid-cols-2 lg:grid-cols-4"]}>
+                  {
+                    study.steps.map((step) => (
+                      <li class="rounded-inner bg-surface p-5">
+                        <p class:list={["m-0 text-[13px]", step.tone === "pass" ? "text-pass" : "text-muted"]}>{step.label}</p>
+                        <p class="m-0 mt-1.5 text-[17px] font-semibold">{step.text}</p>
+                        {step.detail && <p class="m-0 mt-1.5 text-[15px] leading-[1.55] text-muted">{step.detail}</p>}
+                      </li>
+                    ))
+                  }
+                </ol>
+                {study.howItWorksNote && <p class="m-0 text-[15px] leading-[1.6] text-muted">{study.howItWorksNote}</p>}
+                {comingDiagram && <ComingSoon {...comingDiagram} />}
+              </div>
+            </section>
+          )
+        }
 
         <section class={row} aria-labelledby="decisions">
           <h2 id="decisions" class={sectionLabel}>{study.decisionsLabel ?? "Decisions"}</h2>
@@ -218,7 +242,7 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
           study.screenshot && (
             <section class={row} aria-labelledby="screenshot">
               <h2 id="screenshot" class={sectionLabel}>{study.screenshot.heading}</h2>
-              <ScreenshotSlot slug={project.slug} screenshot={study.screenshot} />
+              <ScreenshotSlot slug={project.slug} screenshot={study.screenshot} label={study.screenshot.heading} />
             </section>
           )
         }
@@ -233,6 +257,7 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
                     <ScreenshotSlot
                       slug={project.slug}
                       screenshot={shot}
+                      label={shot.caption ?? shot.placeholder.title}
                       sizes="(min-width: 860px) 250px, (min-width: 640px) 30vw, (min-width: 480px) 45vw, 280px"
                     />
                   </li>
@@ -264,19 +289,16 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
                 {photos.map((photo) => (
                   <li>
                     <figure class="m-0 flex flex-col gap-2">
-                      <Image
+                      <ZoomImage
                         src={photo.src}
                         alt={photo.alt}
+                        label={photo.caption ?? study.photos!.heading}
                         widths={[480, 800, 1200]}
                         sizes={
                           photos.length > 1
                             ? "(min-width: 860px) 380px, (min-width: 640px) 45vw, 90vw"
                             : "(min-width: 1080px) 780px, (min-width: 860px) 72vw, 90vw"
                         }
-                        format="webp"
-                        loading="lazy"
-                        decoding="async"
-                        class="h-auto w-full rounded-inner bg-surface"
                       />
                       {photo.caption && <figcaption class="text-[14px] text-muted">{photo.caption}</figcaption>}
                     </figure>

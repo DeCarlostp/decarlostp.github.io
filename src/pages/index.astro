@@ -4,7 +4,7 @@ import SiteNav from "../components/SiteNav.astro";
 import ProjectTile from "../components/ProjectTile.astro";
 import LinkedInCard from "../components/LinkedInCard.astro";
 import { profile, isPlaceholder } from "../data/profile";
-import { projects, highlights } from "../data/projects";
+import { getProject, projects, highlights } from "../data/projects";
 
 const { degree } = profile;
 const progress = Math.round((degree.creditPoints.earned / degree.creditPoints.total) * 100);
@@ -47,10 +47,27 @@ const emailIsSet = !isPlaceholder(profile.email);
         <div class="col-span-full grid grid-cols-2 gap-4 min-[860px]:grid-cols-4">
           <h2 class="sr-only">In numbers</h2>
           {
-            highlights.map((figure) => (
-              <div class="border-t border-white/10 px-1 py-6">
-                <p class="m-0 text-[34px] font-semibold tracking-[-0.03em] min-[860px]:text-[40px]">{figure.value}</p>
-                <p class="m-0 mt-1 text-[14px] text-muted">{figure.label}</p>
+            highlights.map(({ value, label }) => (
+              <div class="relative border-t border-white/10 px-1 py-6">
+                <p class="m-0 text-[34px] font-semibold tracking-[-0.03em] min-[860px]:text-[40px]">{value}</p>
+                <p class="m-0 mt-1 text-[14px] text-muted">
+                  {label.map((part) =>
+                    typeof part === "string" ? (
+                      part
+                    ) : (
+                      <a
+                        href={getProject(part.project).links.caseStudy}
+                        class:list={[
+                          "text-accent underline underline-offset-4 hover:text-accent-hover",
+                          // With one link, the whole figure is the target.
+                          label.filter((p) => typeof p !== "string").length === 1 && "after:absolute after:inset-0 after:content-['']",
+                        ]}
+                      >
+                        {part.text}
+                      </a>
+                    ),
+                  )}
+                </p>
               </div>
             ))
           }
