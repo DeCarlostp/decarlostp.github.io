@@ -1,20 +1,22 @@
 ---
 // A project screenshot. Shows a "Coming soon" card until `file` is set in projects.ts;
-// the file goes in src/assets/<project slug>/, like the photos. The image links to
-// the original file, because the text in a shrunk screenshot is too small to read.
-import { Image } from "astro:assets";
+// the file goes in src/assets/<project slug>/, like the photos. Clicking the
+// image zooms it, because the text in a shrunk screenshot is too small to read.
 import type { ImageMetadata } from "astro";
 import type { ScreenshotItem } from "../data/projects";
 import ComingSoon from "./ComingSoon.astro";
+import ZoomImage from "./ZoomImage.astro";
 
 interface Props {
   slug: string;
   screenshot: ScreenshotItem;
+  /** Short name for the zoom control. */
+  label: string;
   /** Image sizes hint. The default suits one screenshot across the content column. */
   sizes?: string;
 }
 
-const { slug, screenshot, sizes = "(min-width: 1080px) 780px, (min-width: 860px) 72vw, 90vw" } = Astro.props;
+const { slug, screenshot, label, sizes = "(min-width: 1080px) 780px, (min-width: 860px) 72vw, 90vw" } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/*/*.{jpg,jpeg,png,webp,avif}", { eager: true });
 const path = `/src/assets/${slug}/${screenshot.file}`;
 if (screenshot.file && !files[path]) throw new Error(`projects.ts lists the screenshot ${path}, which doesn't exist.`);
@@ -24,20 +26,14 @@ if (screenshot.file && !screenshot.alt?.trim()) throw new Error(`${path} has no 
 <figure class="m-0 flex flex-col gap-2">
   {
     screenshot.file ? (
-      <a href={files[path].default.src} class="flex flex-col gap-2 text-[15px] text-accent hover:text-accent-hover">
-        <Image
-          src={files[path].default}
-          alt={screenshot.alt!}
-          widths={[480, 800, 1200, 1600, 2000, 2400]}
-          sizes={sizes}
-          format="webp"
-          quality={90}
-          loading="lazy"
-          decoding="async"
-          class="h-auto w-full rounded-inner border border-hairline bg-surface"
-        />
-        <span class="self-start underline underline-offset-4">Open full size</span>
-      </a>
+      <ZoomImage
+        src={files[path].default}
+        alt={screenshot.alt!}
+        label={label}
+        widths={[480, 800, 1200, 1600, 2000, 2400]}
+        sizes={sizes}
+        quality={90}
+      />
     ) : (
       <ComingSoon {...screenshot.placeholder} shape={screenshot.shape} />
     )

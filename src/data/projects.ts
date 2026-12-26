@@ -70,6 +70,37 @@ export interface Step {
   tone?: "pass";
 }
 
+export interface DiagramNode {
+  label: string;
+  text?: string;
+}
+
+export interface DiagramStage {
+  label: string;
+  /** One paragraph each. */
+  text: string[];
+  points?: string[];
+  /** What comes out, in boxes at the foot of the stage. */
+  results: (DiagramNode & { tone?: "pass" })[];
+  /** True if the diagram's schedule runs this stage. */
+  scheduled?: boolean;
+}
+
+/** Drawn by ArchitectureDiagram.astro. Its text is checked against the project's repo. */
+export interface ArchitectureDiagram {
+  /** Name for screen readers. */
+  title: string;
+  caption: string;
+  /** What runs the stages, across the top. */
+  schedule?: { label: string; text: string };
+  /** Left to right, or top to bottom on small screens. */
+  stages: DiagramStage[];
+  /** What sits under every stage. */
+  foundation?: { label: string; items: DiagramNode[] };
+  /** How a code change ships. */
+  delivery: { label: string; nodes: DiagramNode[] };
+}
+
 export interface CaseStudy {
   kicker: string;
   intro: string;
@@ -116,8 +147,8 @@ export interface CaseStudy {
   howItWorksLabel?: string;
   steps: Step[];
   howItWorksNote?: string;
-  /** "Coming soon" card for the architecture diagram, under the steps. */
-  diagram?: ComingSoonCard;
+  /** The architecture diagram, with the steps as a list under it, or a "Coming soon" card. */
+  diagram?: ArchitectureDiagram | ComingSoonCard;
   decisions: { title: string; text: string }[];
   /** Heading for the decisions section. Defaults to "Decisions". */
   decisionsLabel?: string;
@@ -157,6 +188,9 @@ const reconFigures: Figure[] = [
   { value: "112", label: "automated tests" },
   { value: "154", label: "lines matched in the sample, 10 explained" },
   { value: "$0.00", label: "unexplained difference", tone: "pass" },
+  { value: "40", label: "data quality problems found in the sample" },
+  { value: "0", label: "stored cloud keys: deploys use federated identity" },
+  { value: "$0", label: "idle cost: the app scales to zero" },
 ];
 
 const goldFigures: Figure[] = [
@@ -208,14 +242,59 @@ export const projects: Project[] = [
       problem:
         "Finance teams report from ledgers that don't always match the bank. Descriptions never line up, payments clear days later, and one mistyped date or duplicate can hide inside thousands of rows. The question isn't whether there are differences. It's whether every one is explained.",
       steps: [
-        { label: "Load", text: "Ledger, bank, chart of accounts" },
-        { label: "Validate", text: "Seven rules, each tested" },
-        { label: "Reconcile", text: "Reference first, then amount ±3 business days" },
-        { label: "Report", text: "Excel exceptions, $0.00 unexplained", tone: "pass" },
+        { label: "Load", text: "pandas reads the ledger, bank statement and chart of accounts from CSV." },
+        { label: "Validate", text: "Seven rules check the ledger, and each problem row gets a reason in plain English." },
+        { label: "Reconcile", text: "SQL in DuckDB pairs ledger and bank lines, then checks that the totals close." },
+        { label: "Report", text: "The results come out as an Excel workbook, a summary in the app and a command-line printout." },
       ],
-      howItWorksNote:
-        "Every change ships through a pull request, tests on Linux, and a keyless deploy to Cloud Run.",
-      diagram: { title: "Architecture diagram", text: "How a change gets from a pull request to Cloud Run." },
+      diagram: {
+        title: "Architecture of the reconciliation tool",
+        caption: "From three CSV files to an exceptions report, and how a code change reaches Cloud Run. The $0.00 is the result on the sample data.",
+        stages: [
+          {
+            label: "Load",
+            text: ["CSV files, uploaded or from a synthetic sample with seeded errors."],
+            points: ["General ledger", "Bank statement", "Chart of accounts"],
+            results: [{ label: "pandas loader" }],
+          },
+          {
+            label: "Validate",
+            text: ["7 rules:"],
+            points: [
+              "Required fields",
+              "Duplicate ID",
+              "Unknown account",
+              "Unbalanced journal",
+              "Date outside period",
+              "Zero or negative amount",
+              "Invalid cost centre",
+            ],
+            results: [{ label: "Exception rows" }],
+          },
+          {
+            label: "Reconcile",
+            text: ["DuckDB SQL. Match by payment reference first, then the same amount within 3 business days."],
+            points: ["Matched", "Ledger only", "Bank only", "Mismatch"],
+            results: [{ label: "Totals check", text: "$0.00 unexplained", tone: "pass" }],
+          },
+          {
+            label: "Report",
+            text: ["The same results, three ways."],
+            results: [{ label: "Excel exceptions workbook" }, { label: "In-app summary" }, { label: "CLI" }],
+          },
+        ],
+        delivery: {
+          label: "How a change ships",
+          nodes: [
+            { label: "Claude Code" },
+            { label: "Pull request" },
+            { label: "GitHub Actions", text: "ruff + pytest" },
+            { label: "Workload Identity Federation", text: "No stored keys" },
+            { label: "Artifact Registry" },
+            { label: "Cloud Run, Sydney", text: "Max 1 instance, scales to zero. Preview URL per PR" },
+          ],
+        },
+      },
       decisions: [
         {
           title: "Money is exact decimal",
@@ -272,21 +351,90 @@ export const projects: Project[] = [
       intro:
         "Four Queensland Government departments publish the contracts they award, each in its own CSV layout. This pipeline loads the files as published, checks every row against one schema, and builds reporting tables that match the checked data to the cent.",
       role: "Solo: design, review, decisions",
-      runsOn: "Databricks Free Edition, serverless",
+      runsOn: "Databricks Free Edition, serverless, $0 when idle",
       video: {
         placeholder: { title: "Walkthrough video", text: "Me explaining the pipeline." },
       },
       problem:
         "I modelled this project on Option A of Queensland Treasury Corporation's (QTC) Data & Analytics internship: collect, transform and organise financial data, check its quality, build datasets people can reuse for reporting, and document it on a cloud platform. Mine is portfolio scale, with four files and 8,579 rows of real open data. The files disagree on column names, on how they write dates and money, and even on text encoding. It isn't affiliated with QTC or the Queensland Government.",
       steps: [
-        { label: "Bronze", text: "Each file as published, every column text" },
-        { label: "Silver", text: "One typed schema, nine quality rules" },
-        { label: "Gold", text: "Four reporting tables, checked against silver" },
-        { label: "Dashboard", text: "Four charts in Databricks SQL", tone: "pass" },
+        { label: "Land", text: "The four CSVs are uploaded unchanged, and SOURCES.md records where each one came from." },
+        { label: "Bronze", text: "Each layout gets its own table, with every value kept as text." },
+        { label: "Silver", text: "Rows move to one typed schema, and nine rules decide which are flagged or quarantined." },
+        { label: "Gold", text: "Four reporting tables are built from silver and checked against it to the cent." },
       ],
       howItWorksNote:
-        "Unity Catalog holds every table in one catalog, with a schema for each layer. The transformations are plain Python functions and the notebooks only call them, so the code that runs in Databricks is the code the tests run on local Spark.",
-      diagram: { title: "Architecture diagram", text: "The path from the published files to the dashboard." },
+        "Runs every Sunday as a scheduled Databricks job. The transformations are plain Python functions and the notebooks only call them, so the code that runs in Databricks is the code the tests run on local Spark.",
+      diagram: {
+        title: "Architecture of the Databricks pipeline",
+        caption: "From the published CSVs to the dashboard, and how a code change reaches the weekly run.",
+        schedule: {
+          label: "Databricks job “finpipe weekly”",
+          text: "Runs every stage in order, Sundays 16:00 Brisbane",
+        },
+        stages: [
+          {
+            label: "Land",
+            text: [
+              "Contract disclosure CSVs from 4 Queensland Government departments, in 4 layouts.",
+              "Uploaded unchanged. Every file is recorded in SOURCES.md.",
+            ],
+            results: [{ label: "Unity Catalog volume" }],
+          },
+          {
+            label: "Bronze",
+            scheduled: true,
+            text: ["One table per layout, append only.", "Every value kept as text, plus _source_file and _loaded_at."],
+            results: [{ label: "8,579 rows" }],
+          },
+          {
+            label: "Silver",
+            scheduled: true,
+            text: [
+              "One schema: AUD as DECIMAL(18,2), dates, no duplicates.",
+              // 9 rules in src/finpipe/rules.py: 6 errors, 3 warnings.
+              "9 quality rules: 6 send a row to quarantine, 3 only add a warning.",
+              "8,579 = 8,191 + 388",
+            ],
+            results: [
+              { label: "Pass: 8,191 rows", text: "Silver tables", tone: "pass" },
+              { label: "Fail: 388 rows", text: "Quarantine, with rule + reason" },
+            ],
+          },
+          {
+            label: "Gold",
+            scheduled: true,
+            text: ["4 tables:"],
+            points: [
+              "Spend by department and year",
+              "By category and size band",
+              "Procurement method mix",
+              "Supplier concentration",
+            ],
+            results: [{ label: "SQL dashboard", text: "Gold reconciles to the cent" }],
+          },
+        ],
+        foundation: {
+          label: "Unity Catalog governs every layer",
+          items: [
+            { label: "One catalog", text: "All the tables and the landing volume" },
+            // The repo says the grants aren't run: Free Edition has one user and no groups.
+            { label: "Engineer and analyst roles", text: "Designed in sql/grants.sql, not applied on Free Edition" },
+            { label: "Lineage", text: "From bronze to gold" },
+            { label: "Column mask", text: "On the supplier ABN" },
+          ],
+        },
+        delivery: {
+          label: "How a change ships",
+          nodes: [
+            { label: "Claude Code" },
+            { label: "Pull request", text: "main is protected" },
+            { label: "GitHub Actions", text: "Tests" },
+            { label: "main branch" },
+            { label: "Next weekly run", text: "Reads the code straight from GitHub" },
+          ],
+        },
+      },
       decisions: [
         {
           title: "Bronze keeps everything as text",
@@ -672,12 +820,21 @@ export const projects: Project[] = [
   },
 ];
 
-/** The row of figures on the home page. */
-export const highlights: Figure[] = [
-  { value: "112", label: "automated tests on the reconciliation tool" },
-  { value: "8,579", label: "Queensland Government contract rows loaded" },
-  { value: "0", label: "stored cloud keys: deploys use federated identity" },
-  { value: "$0", label: "idle hosting cost, by design" },
+/** A home page figure. Each label names its project and links to its page. */
+export interface Highlight {
+  value: string;
+  label: (string | { text: string; project: string })[];
+}
+
+const recon = { text: "reconciliation tool", project: "reconciliation" };
+const pipeline = { text: "Databricks pipeline", project: "databricks-pipeline" };
+
+/** The row of figures on the home page. Each one is also on the page it links to. */
+export const highlights: Highlight[] = [
+  { value: "112", label: ["automated tests: ", recon] },
+  { value: number(gold.pipeline.bronze_rows), label: ["contract rows: ", pipeline] },
+  { value: "0", label: ["stored cloud keys: ", recon, " deploys with federated identity"] },
+  { value: "$0", label: ["idle cost: ", recon, " and ", pipeline, " both scale to zero"] },
 ];
 
 export function getProject(slug: string): Project {

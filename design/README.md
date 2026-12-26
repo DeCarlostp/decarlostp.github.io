@@ -53,6 +53,23 @@ PNGs to see them.
   With JavaScript off, only the caption and the table show.
 - No animation.
 
+## Architecture diagrams
+
+- Inline SVG in the site's tokens: a Surface card, Inset boxes with a 12% border, muted
+  arrows and an accent dot before each stage name. Results sit in small boxes at the foot
+  of a stage, with Pass green only for a result that passed.
+- Full width under the "How it works" heading, then a caption, then one line per stage.
+  That list replaces the step cards in the mockup.
+- Left to right from 1024px. Below that, the same content stacked top to bottom.
+
+## Image zoom
+
+- Clicking or tapping a screenshot or photo zooms it from its place to the middle of the
+  screen (320ms), over the page dimmed to 65% and blurred by 16px. There's no "Open full
+  size" link.
+- A click anywhere, Esc or the round close button (44px, top right) zooms it back. Under
+  `prefers-reduced-motion` it only fades.
+
 ## Content rules
 
 - Every figure is real and comes from a project's repo (tests, rows,
@@ -60,8 +77,10 @@ PNGs to see them.
 - Anything not ready yet shows a "Coming soon" card (a pill, a title and one
   line), never bracket text. It has the shape of the real thing: 16:9, a phone
   screen, or just its content for text. Still to come: the walkthrough and demo
-  videos, the architecture diagrams, the deCarlos Kitchen screenshots and its
+  videos, the ANZ escrow architecture diagram, the deCarlos Kitchen screenshots and its
   "What I learned".
+- Every home page figure names its project and links to its page, and the page shows
+  the same figure.
 - The ANZ escrow page is a concept design, so it has a status in place of a
   stack and no Results section.
 

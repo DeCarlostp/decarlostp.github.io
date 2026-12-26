@@ -1,0 +1,45 @@
+---
+// An image that zooms out of its place to the middle of the screen when clicked, tapped or
+// opened with Enter. The control sits over the image, so the alt text is still read on its
+// own. In the HTML it's a link to the original file, which is what works with JavaScript
+// off; scripts/image-zoom.ts swaps it for a button that opens the zoom.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** Short name for the control, e.g. "The dashboard". */
+  label: string;
+  widths: number[];
+  sizes: string;
+  quality?: number;
+}
+
+const { src, alt, label, widths, sizes, quality } = Astro.props;
+---
+
+<div class="relative">
+  <Image
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    format="webp"
+    quality={quality}
+    loading="lazy"
+    decoding="async"
+    class="h-auto w-full rounded-inner border border-hairline bg-surface"
+  />
+  <a
+    href={src.src}
+    class="absolute inset-0 cursor-zoom-in rounded-inner"
+    aria-label={`${label}, full-size image`}
+    data-zoom={label}
+    data-width={src.width}
+    data-height={src.height}></a>
+</div>
+
+<script>
+  import "../scripts/image-zoom";
+</script>
