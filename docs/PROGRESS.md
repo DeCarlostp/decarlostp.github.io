@@ -2,6 +2,27 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 27/12/2026 · Brief WEB-14: a preview image for every page
+
+- **Preview images.** Each case study has its own image for shared links, in the style of the
+  home page's: "Case study" and the project's short name, the page title, one line of facts
+  and the accent bar. The home image hasn't changed, and the 404 page still uses it.
+- **Made by the build.** `src/pages/og/[slug].png.ts` draws one for every project with a case
+  study, using satori for the layout and sharp for the PNG. The title comes from
+  `projects.ts`, and so do the short name and the line, in a new `preview` field. A case
+  study without that field fails the type check.
+- **The lines** repeat what each page already says. The ANZ one says it's a concept design,
+  not affiliated with or endorsed by ANZ. There are no logos or screenshots.
+- **Head tags.** They were already on every page. Case studies now point `og:image` and its
+  alt text at their own image.
+- **Check.** `npm run build` ends with `scripts/check-social-previews.mjs`, so CI and the deploy
+  both run it. Every page needs its tags and a 1200x630 PNG that exists, has no metadata and
+  isn't cut off, and a case study can't share an image. 14 tests break a small site to show
+  it catches each problem.
+- `design/screens/social-previews.png` shows all six images.
+- Not checked: the cards in LinkedIn, Slack, iMessage or email, which can only read the images
+  once they're deployed.
+
 ## 26/12/2026 · Brief WEB-13: architecture diagrams, home stats, image zoom
 
 - **Architecture diagrams.** `/work/databricks-pipeline` and `/work/reconciliation` have real
@@ -326,6 +347,10 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 
 Newest first. Add one whenever a PR teaches something.
 
+- **WEB-14: the right size doesn't mean the right picture.** The first images were 1200x630 PNGs
+  and passed every check, but the title ran off the side and the bottom row was missing.
+  satori adds padding to the outside of a box unless it's told `border-box`. I only saw it by
+  opening them. The check now also looks for anything in the margins and for the blue bar.
 - **WEB-13: a design file isn't a running feature.** The grants file is in the repo and has a
   test, so listing its roles beside the lineage and the column mask looked right. Its first
   comment says no notebook runs it. A diagram makes everything in it look live, so it has to

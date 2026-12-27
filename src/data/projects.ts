@@ -103,6 +103,12 @@ export interface ArchitectureDiagram {
 
 export interface CaseStudy {
   kicker: string;
+  /**
+   * The image shared links show, drawn with the project's title (src/lib/social-image.ts).
+   * `name` is the project's short name. `line` repeats facts already on the page and fits
+   * on one line, up to about 70 characters.
+   */
+  preview: { name: string; line: string };
   intro: string;
   /** Shown under the intro, e.g. who the project isn't affiliated with. */
   disclaimer?: string;
@@ -232,6 +238,10 @@ export const projects: Project[] = [
     figures: reconFigures,
     caseStudy: {
       kicker: "Case study · Data quality",
+      preview: {
+        name: "Bank reconciliation",
+        line: "112 automated tests · $0.00 unexplained in the sample data",
+      },
       intro:
         "A tool that checks a general ledger against the bank before anyone reports from it, and explains every dollar of difference in plain English.",
       role: "Solo: design, review, decisions",
@@ -348,6 +358,10 @@ export const projects: Project[] = [
     // Facts from the repo's README, DECISIONS, DASHBOARD and PROGRESS (PR #4 branch).
     caseStudy: {
       kicker: "Case study · Data engineering",
+      preview: {
+        name: "Databricks pipeline",
+        line: `${number(gold.pipeline.bronze_rows)} contract records · reconciles to the cent`,
+      },
       intro:
         "Four Queensland Government departments publish the contracts they award, each in its own CSV layout. This pipeline loads the files as published, checks every row against one schema, and builds reporting tables that match the checked data to the cent.",
       role: "Solo: design, review, decisions",
@@ -498,6 +512,10 @@ export const projects: Project[] = [
     // as built, say "designed to stop", and don't name internal ANZ products.
     caseStudy: {
       kicker: "Case study · Security architecture",
+      preview: {
+        name: "ANZ escrow",
+        line: "Concept design · Not affiliated with or endorsed by ANZ",
+      },
       intro:
         "A proposed way to settle a property sale without sending bank details by email. It's designed to stop payment redirection, where someone who gets into an inbox changes where the money goes.",
       disclaimer: "A concept I designed for a hackathon scenario. Not affiliated with or endorsed by ANZ.",
@@ -612,6 +630,10 @@ export const projects: Project[] = [
     // Competition 2026. The team was a finalist; there was no prize.
     caseStudy: {
       kicker: "Case study · Team project",
+      preview: {
+        name: "Credit Dragon",
+        line: "Team project · Finalist, Westpac Innovation & Coding Competition 2026",
+      },
       intro:
         "A credit coach inside the Westpac app. It reads the customer's own Westpac transactions, explains what moves their credit score, and turns better habits into a dragon that grows with them. Our team, NCKS Solutions from Griffith University, was a finalist in the Westpac Innovation & Coding Competition 2026 and presented it at the finals on 20 November 2026.",
       role: "Team project: NCKS Solutions, Griffith University",
@@ -729,6 +751,10 @@ export const projects: Project[] = [
     // `npx vitest run` on main (after `vite build`): 51 tests pass.
     caseStudy: {
       kicker: "Case study · Personal app",
+      preview: {
+        name: "deCarlos Kitchen",
+        line: "Private app · Stock and shopping list working · 51 automated tests",
+      },
       intro:
         "A meal, stock and grocery planner I built for myself as a learning project. It runs on Cloudflare from a phone's home screen. Stock and the shopping list run on real data. The other screens are built from the design and still show sample data.",
       role: "Solo: design, review, decisions",

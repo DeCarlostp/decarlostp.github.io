@@ -43,6 +43,11 @@ truth for look, copy and spacing.
 - `scripts/make-social-images.mjs`: makes `public/og.png` (1200x630),
   `apple-touch-icon.png` and `favicon.ico` from the headline. Rerun it
   (`npm run social-images`) whenever the headline changes.
+- `src/pages/og/[slug].png.ts` and `src/lib/social-image.ts`: draw each case study's preview
+  image at build time from its title and `preview` in `projects.ts`. `preview.line` only
+  repeats facts already on the page. No company logos, and no Kitchen screenshots.
+- `scripts/check-social-previews.mjs`: checks every built page's Open Graph tags and image.
+  The build runs it last; `npm test` checks that it catches broken previews.
 - `lychee.toml`: link-check settings. Add to its `exclude` list only for links
   CI can't check, with a comment saying why.
 
@@ -77,8 +82,8 @@ truth for look, copy and spacing.
 npm ci              # install
 npm run dev         # local server
 npm run check       # astro check (types)
-npm test            # chart data check catches bad data; metadata script keeps PNGs intact
-npm run build       # checks the chart data, then static build into dist/
+npm test            # chart data and link preview checks catch problems; metadata script keeps PNGs intact
+npm run build       # checks the chart data, static build into dist/, checks link previews
 ```
 
 CI (`.github/workflows/ci.yml`) runs `check`, `test`, `build` and a link check (lychee)

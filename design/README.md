@@ -70,6 +70,13 @@ PNGs to see them.
 - A click anywhere, Esc or the round close button (44px, top right) zooms it back. Under
   `prefers-reduced-motion` it only fades.
 
+## Link preview images
+
+- 1200x630, on Background with 80px and 88px padding (`screens/social-previews.png`).
+- A 24px muted label at the top, the title at 72px / 1.05 / 600 in Text, then a 24px muted
+  line beside a 140px bar half filled with Accent.
+- Text only: no logos and no screenshots.
+
 ## Content rules
 
 - Every figure is real and comes from a project's repo (tests, rows,
