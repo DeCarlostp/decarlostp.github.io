@@ -149,7 +149,7 @@ function draw(Plot: PlotModule, box: HTMLElement, chart: Chart) {
 }
 
 /** One tooltip per chart. Single bars respond along their whole row, segments across their own width. */
-function addTooltip(box: HTMLElement, chart: Chart) {
+function addTooltip(box: HTMLElement, chart: Chart, signal: AbortSignal) {
   const tip = document.createElement("div");
   tip.className = "chart-tip";
   tip.hidden = true;
@@ -187,8 +187,8 @@ function addTooltip(box: HTMLElement, chart: Chart) {
   box.addEventListener("pointerdown", move);
   // A finger leaves the screen after every tap; keep the tooltip until the next one.
   box.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && hide());
-  document.addEventListener("pointerdown", (e) => box.contains(e.target as Node) || hide());
-  document.addEventListener("keydown", (e) => e.key === "Escape" && hide());
+  document.addEventListener("pointerdown", (e) => box.contains(e.target as Node) || hide(), { signal });
+  document.addEventListener("keydown", (e) => e.key === "Escape" && hide(), { signal });
 }
 
 function fallBackToTable(box: HTMLElement) {
@@ -197,9 +197,16 @@ function fallBackToTable(box: HTMLElement) {
   figure.querySelector("details")!.open = true;
 }
 
-const root = document.querySelector<HTMLElement>("[data-gold-charts]");
-if (root) {
-  root.dataset.ready = "true";
+/** Swaps the tables for empty frames, as GoldCharts.astro's inline script does on a full load. */
+function showFrames(page: Document) {
+  page.querySelectorAll<HTMLElement>("[data-chart-frame]").forEach((el) => (el.hidden = false));
+  page.querySelectorAll<HTMLDetailsElement>("[data-chart-table]").forEach((el) => (el.open = false));
+}
+
+function setUp(root: HTMLElement) {
+  // Gone with the page: the router swaps the body without reloading.
+  const gone = new AbortController();
+  const observers: { disconnect(): void }[] = [];
   const nearby = new IntersectionObserver(
     (entries) => {
       for (const { isIntersecting, target } of entries) {
@@ -209,19 +216,47 @@ if (root) {
         const chart = data[box.dataset.chart as ChartId];
         import("@observablehq/plot")
           .then((Plot) => {
+            if (gone.signal.aborted) return;
             draw(Plot, box, chart);
-            addTooltip(box, chart);
+            addTooltip(box, chart, gone.signal);
             let width = box.clientWidth;
-            new ResizeObserver(() => {
+            const resized = new ResizeObserver(() => {
               if (box.clientWidth === width) return;
               width = box.clientWidth;
               draw(Plot, box, chart);
-            }).observe(box);
+            });
+            resized.observe(box);
+            observers.push(resized);
           })
           .catch(() => fallBackToTable(box));
       }
     },
     { rootMargin: "600px" },
   );
+  observers.push(nearby);
   root.querySelectorAll("[data-chart]").forEach((box) => nearby.observe(box));
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      gone.abort();
+      observers.forEach((observer) => observer.disconnect());
+    },
+    { signal: gone.signal },
+  );
 }
+
+/** Sets up the charts once, on first load and after the router swaps the page in. */
+function setUpPage() {
+  const root = document.querySelector<HTMLElement>("[data-gold-charts]:not([data-ready])");
+  if (!root) return;
+  root.dataset.ready = "true";
+  // The router doesn't run the inline script a second time.
+  showFrames(document);
+  setUp(root);
+}
+
+setUpPage();
+// Before the swap, so the page is its final height when Back restores the scroll position.
+document.addEventListener("astro:before-swap", (event) => showFrames(event.newDocument));
+document.addEventListener("astro:after-swap", setUpPage);
+document.addEventListener("astro:page-load", setUpPage);

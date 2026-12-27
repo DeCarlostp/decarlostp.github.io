@@ -18,8 +18,9 @@ Needs Node 22.23.4 or later.
 npm ci
 npm run dev        # http://localhost:4321
 npm run check      # type-check
-npm test           # tests for the colours, chart data, link preview and metadata scripts
+npm test           # colours, chart data, link previews, metadata, icons and carousel
 npm run build      # checks the chart data, builds dist/, then checks the link previews
+npm run check-carousel  # after a build: the carousel in a real browser (needs Playwright)
 ```
 
 ## Where the content lives
@@ -36,9 +37,10 @@ not in the pages.
 Each case study's preview image for shared links is drawn during the build, from its
 title and `preview` text in `projects.ts`.
 
-The home page's preview image (`public/og.png`) and the icons are made from the
-headline in `profile.ts`. After changing the headline or the colours, run
-`npm run social-images` (needs Playwright with Chromium).
+The home page's preview image (`public/og.png`) is made from the headline in
+`profile.ts`, and the icons from the colours. After changing either, run
+`npm run social-images` (needs Playwright with Chromium). If an icon changes, raise the
+`?v=` on the icon links so browsers fetch it again.
 
 ## Design
 

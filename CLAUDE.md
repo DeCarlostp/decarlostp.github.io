@@ -21,7 +21,13 @@ truth for look, copy and spacing.
   `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
 - `src/components/ProjectCarousel.astro`: "More projects" at the foot of every case study,
   from `projects.ts`. A plain scrolling row, which `src/scripts/project-carousel.ts` turns
-  into a cover flow unless reduced motion is on.
+  into a cover flow unless reduced motion is on. Its position and looping are in
+  `src/lib/carousel-loop.ts`.
+- `src/scripts/card-zoom.ts`: the front card's image grows into the next page's header.
+  Case studies use Astro's `<ClientRouter />`, so their scripts must also set up again on
+  `astro:page-load` and `astro:after-swap`, and clean up on `astro:before-swap`.
+- `scripts/check-carousel.mjs`: `npm run check-carousel` drives the carousel in a browser.
+  Needs Playwright, so CI doesn't run it. Run it after changing the carousel or router.
 - `src/components/VideoSlot.astro`: shows a "Coming soon" card until `video.src` is set.
 - `src/components/ScreenshotSlot.astro`: the same idea for a screenshot. Set
   `screenshot.file` and `screenshot.alt` in `projects.ts`.
@@ -47,9 +53,10 @@ truth for look, copy and spacing.
   written anywhere else in `src/`.
 - `src/layouts/Base.astro`: head tags, including Open Graph and Twitter card tags.
   Every page uses it, so every page gets them.
-- `scripts/make-social-images.mjs`: makes `public/og.png` (1200x630),
-  `apple-touch-icon.png` and `favicon.ico` from the headline. Rerun it
-  (`npm run social-images`) whenever the headline or the colours change. It writes `favicon.svg` too.
+- `scripts/make-social-images.mjs`: makes `public/og.png` (1200x630) from the headline.
+- `scripts/make-icons.mjs`: makes `favicon.svg`, and from it `favicon.ico`,
+  `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `site.webmanifest`. Rerun both
+  (`npm run social-images`) whenever the headline or the colours change.
 - `src/pages/og/[slug].png.ts` and `src/lib/social-image.ts`: draw each case study's preview
   image at build time from its title and `preview` in `projects.ts`. `preview.line` only
   repeats facts already on the page. No company logos, and no Kitchen screenshots.

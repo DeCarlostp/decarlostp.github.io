@@ -1,7 +1,8 @@
-// Renders the social preview image (public/og.png, 1200x630) and the favicons from the home page headline, in the site's dark style.
+// Renders the home page's social preview image (public/og.png, 1200x630) from the headline, in the site's
+// dark style. The icons are made by scripts/make-icons.mjs, which "npm run social-images" runs next.
 // Run after changing the headline or the colours:  npm run social-images
 // Needs Playwright with Chromium (npx playwright install chromium).
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { profile } from "../src/data/profile.ts";
@@ -40,9 +41,6 @@ const og = page(
   { width: 1200, height: 630 },
 );
 
-const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${bg}"/><circle cx="16" cy="16" r="7" fill="${accent}"/></svg>\n`;
-await writeFile(`${root}public/favicon.svg`, icon);
-
 const browser = await chromium.launch();
 async function shot(html, size, path) {
   const p = await browser.newPage({ viewport: size, deviceScaleFactor: 1 });
@@ -52,27 +50,6 @@ async function shot(html, size, path) {
   await p.close();
 }
 await shot(og, { width: 1200, height: 630 }, `${root}public/og.png`);
-await shot(page(icon.replace("<svg ", '<svg width="180" height="180" '), { width: 180, height: 180 }), { width: 180, height: 180 }, `${root}public/apple-touch-icon.png`);
-const png32 = await (async () => {
-  const p = await browser.newPage({ viewport: { width: 32, height: 32 }, deviceScaleFactor: 1 });
-  await p.setContent(page(icon.replace("<svg ", '<svg width="32" height="32" '), { width: 32, height: 32 }));
-  const buf = await p.screenshot({ omitBackground: true });
-  await p.close();
-  return buf;
-})();
 await browser.close();
 
-// favicon.ico holding one 32x32 PNG (ICO files may embed PNG data as-is).
-const header = Buffer.alloc(22);
-header.writeUInt16LE(0, 0); // reserved
-header.writeUInt16LE(1, 2); // type: icon
-header.writeUInt16LE(1, 4); // one image
-header.writeUInt8(32, 6); // width
-header.writeUInt8(32, 7); // height
-header.writeUInt16LE(1, 10); // colour planes
-header.writeUInt16LE(32, 12); // bits per pixel
-header.writeUInt32LE(png32.length, 14);
-header.writeUInt32LE(22, 18); // image data offset
-await writeFile(`${root}public/favicon.ico`, Buffer.concat([header, png32]));
-
-console.log("Wrote public/og.png, public/favicon.svg, public/apple-touch-icon.png, public/favicon.ico");
+console.log("Wrote public/og.png");
