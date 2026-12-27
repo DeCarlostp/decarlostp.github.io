@@ -5,23 +5,26 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
+import { token } from "../src/lib/design-tokens.mjs";
 import { checkPreviews } from "./check-social-previews.mjs";
 
 const site = "https://decarlostp.github.io";
 const temp = await mkdtemp(join(tmpdir(), "previews-"));
 after(() => rm(temp, { recursive: true }));
 
-/** A dark image with the blue accent bar at `left`, or no bar at all. */
-const png = (width, height, left = 500) => {
-  const bar = { create: { width: 70, height: 10, channels: 3, background: "#0A84FF" } };
-  return sharp({ create: { width, height, channels: 3, background: "#0A0A0B" } })
-    .composite(left === null ? [] : [{ input: bar, left, top: 200 }])
+/** A dark image with the accent bar at `left` and `top`, or no bar at all. */
+const png = (width, height, left = 500, top = 540, accent = token("--accent")) => {
+  const bar = { create: { width: 70, height: 10, channels: 3, background: accent } };
+  return sharp({ create: { width, height, channels: 3, background: token("--color-bg") } })
+    .composite(left === null ? [] : [{ input: bar, left, top }])
     .png();
 };
 const good = await png(1200, 630).toBuffer();
 const clipped = await png(1200, 630, 1130).toBuffer();
 const noBar = await png(1200, 630, null).toBuffer();
-const small = await png(600, 315).toBuffer();
+const topOnly = await png(1200, 630, 500, 80).toBuffer();
+const green = await png(1200, 630, 500, 540, "#4C9F70").toBuffer();
+const small = await png(600, 315, 100, 200).toBuffer();
 const tagged = await png(1200, 630).withExif({ IFD0: { Make: "Test camera" } }).toBuffer();
 const jpeg = await png(1200, 630).jpeg().toBuffer();
 
@@ -55,6 +58,9 @@ async function problems(change = () => {}) {
 test("a good site passes", async () => assert.equal(await problems(), ""));
 
 const page = "work/a/index.html";
+const ownAccent = (f) => (f[page] = `<html style="--accent:#4C9F70;--accent-hover:#fff">${f[page]}`);
+test("a case study with its own accent passes", async () =>
+  assert.equal(await problems((f) => (ownAccent(f), (f["og/a.png"] = green))), ""));
 const edit = (from, to) => (f) => {
   assert.ok(f[page].includes(from));
   f[page] = f[page].replaceAll(from, to);
@@ -74,6 +80,8 @@ const broken = {
   "an image with metadata": [(f) => (f["og/a.png"] = tagged), /has metadata/],
   "text running off the edge": [(f) => (f["og/a.png"] = clipped), /cut off/],
   "a bottom row pushed off the image": [(f) => (f["og/a.png"] = noBar), /cut off/],
+  "accent at the top but no bar at the bottom": [(f) => (f["og/a.png"] = topOnly), /cut off/],
+  "an image in the wrong accent": [ownAccent, /cut off/],
 };
 for (const [name, [change, expected]] of Object.entries(broken)) {
   test(`catches ${name}`, async () => assert.match(await problems(change), expected));

@@ -13,23 +13,23 @@ const initials = isPlaceholder(name)
       .slice(0, 2);
 ---
 
-<section aria-labelledby="linkedin-heading" class="tile gap-5">
-  <p class="m-0 text-[13px] text-muted">LinkedIn</p>
+<section aria-labelledby="linkedin-heading" class="card tile gap-5">
+  <p class="label m-0">LinkedIn</p>
   <div class="flex items-center gap-4">
     {
       initials && (
         <span
           aria-hidden="true"
-          class="flex size-14 shrink-0 items-center justify-center rounded-full bg-track text-[19px] font-semibold tracking-[-0.01em]"
+          class="flex size-14 shrink-0 items-center justify-center rounded-card border border-outline bg-bg font-mono text-[19px]"
         >
           {initials}
         </span>
       )
     }
     <div class="min-w-0">
-      <h2 id="linkedin-heading" class="m-0 text-[20px] leading-[1.2] font-semibold tracking-[-0.02em]">{name}</h2>
-      <p class="m-0 mt-1 text-[15px] text-muted">{linkedin.headline}</p>
-      <p class="m-0 mt-0.5 text-[14px] text-muted">{linkedin.organisation}</p>
+      <h2 id="linkedin-heading" class="m-0 text-[20px] leading-[1.2] font-normal tracking-[-0.02em]">{name}</h2>
+      <p class="m-0 mt-1 text-[15px] text-silver">{linkedin.headline}</p>
+      <p class="m-0 mt-0.5 text-[14px] text-silver">{linkedin.organisation}</p>
     </div>
   </div>
   {
@@ -37,12 +37,12 @@ const initials = isPlaceholder(name)
       <a
         href={linkedin.url}
         rel="noopener noreferrer"
-        class="self-start rounded-full bg-text px-5 py-3 text-[15px] font-semibold text-bg hover:bg-white"
+        class="btn btn-outline self-start"
       >
         View on LinkedIn<span class="sr-only"> (opens linkedin.com)</span> <span aria-hidden="true">↗</span>
       </a>
     ) : (
-      <p class="m-0 text-[15px] text-muted">LinkedIn · {linkedin.label}</p>
+      <p class="m-0 text-[15px] text-silver">LinkedIn · {linkedin.label}</p>
     )
   }
 </section>

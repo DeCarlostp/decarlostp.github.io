@@ -5,6 +5,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { token } from "../src/lib/design-tokens.mjs";
 import { hasMetadata } from "./strip-photo-metadata.mjs";
 
 const site = "https://decarlostp.github.io";
@@ -33,9 +34,12 @@ function metaTags(html) {
 }
 
 const margin = 60;
+/** The label at the top is in the accent colour too, so only look for the bar near the bottom. */
+const barFrom = 420;
 
 /** Text that runs off the image leaves something in the margin, or pushes the accent bar out. */
-async function isCutOff(file) {
+async function isCutOff(file, accentHex) {
+  const bar = [1, 3, 5].map((i) => parseInt(accentHex.slice(i, i + 2), 16));
   const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width, height, channels } = info;
   let accent = false;
@@ -45,13 +49,13 @@ async function isCutOff(file) {
       const inMargin = x < margin || y < margin || x >= width - margin || y >= height - margin;
       // Every pixel in the margin has to match the top-left corner.
       if (inMargin && [0, 1, 2].some((c) => Math.abs(data[i + c] - data[c]) > 8)) return true;
-      accent ||= data[i] === 0x0a && data[i + 1] === 0x84 && data[i + 2] === 0xff;
+      accent ||= y >= barFrom && bar.every((c, j) => data[i + j] === c);
     }
   }
   return !accent;
 }
 
-async function imageProblem(dist, url) {
+async function imageProblem(dist, url, accent) {
   if (!url.startsWith(`${site}/`)) return `og:image isn't an absolute URL on ${site}: ${url}`;
   const path = new URL(url).pathname;
   let file, meta;
@@ -64,7 +68,7 @@ async function imageProblem(dist, url) {
   if (meta.format !== "png") return `og:image ${path} is ${meta.format}, not png`;
   if (meta.width !== 1200 || meta.height !== 630) return `og:image ${path} is ${meta.width}x${meta.height}, not 1200x630`;
   if (hasMetadata(meta)) return `og:image ${path} has metadata`;
-  if (await isCutOff(file)) return `og:image ${path} is cut off: something is in the ${margin}px margin, or the accent bar is missing`;
+  if (await isCutOff(file, accent)) return `og:image ${path} is cut off: something is in the ${margin}px margin, or the accent bar is missing`;
 }
 
 /** Returns the number of pages and a list of problems, empty when every preview is fine. */
@@ -73,7 +77,10 @@ export async function checkPreviews(dist) {
   const problems = pages.length ? [] : [`no pages in ${dist}`];
   const usedBy = new Map();
   for (const page of pages) {
-    const tags = metaTags(await readFile(join(dist, page), "utf8"));
+    const html = await readFile(join(dist, page), "utf8");
+    const tags = metaTags(html);
+    // A case study with its own accent sets it on <html>, and its image uses it too.
+    const accent = html.match(/<html[^>]*--accent:\s*(#[0-9a-f]{6})/i)?.[1] ?? token("--accent");
     const report = (problem) => problems.push(`${page}: ${problem}`);
     const value = (key) => tags.get(key)?.[0] ?? "";
     for (const key of required) {
@@ -91,7 +98,7 @@ export async function checkPreviews(dist) {
 
     const image = value("og:image");
     if (!image) continue;
-    const problem = await imageProblem(dist, image);
+    const problem = await imageProblem(dist, image, accent);
     if (problem) report(problem);
     // The 404 page shares the home image. Case studies can't share one with any page.
     if (usedBy.has(image) && page.startsWith("work/")) report(`has the same og:image as ${usedBy.get(image)}`);

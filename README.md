@@ -18,7 +18,7 @@ Needs Node 22.23.4 or later.
 npm ci
 npm run dev        # http://localhost:4321
 npm run check      # type-check
-npm test           # tests for the chart data, link preview and metadata scripts
+npm test           # tests for the colours, chart data, link preview and metadata scripts
 npm run build      # checks the chart data, builds dist/, then checks the link previews
 ```
 
@@ -37,7 +37,7 @@ Each case study's preview image for shared links is drawn during the build, from
 title and `preview` text in `projects.ts`.
 
 The home page's preview image (`public/og.png`) and the icons are made from the
-headline in `profile.ts`. After changing the headline, run
+headline in `profile.ts`. After changing the headline or the colours, run
 `npm run social-images` (needs Playwright with Chromium).
 
 ## Design

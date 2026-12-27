@@ -2,6 +2,32 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 27/12/2026 · Brief WEB-15: new look and design rules
+
+- **New look on every page.** Carbon background, deep green cards with a silver top edge,
+  gold accent, regular-weight headings, Geist Mono for labels and numbers, and 8px corners.
+  The contact card is no longer white, and the green for passed results is gone: the one
+  result that matters in a section is gold instead.
+- **Home stat links** have no underline until you hover over them, like the links in the
+  contact card.
+- **One place for colours.** They're all in `global.css`. Tailwind's own palette is turned
+  off, and the preview images, icons and checks read the same file.
+- **Accent per project.** `accent` in `projects.ts` changes one case study and its preview
+  image. No project sets it yet, so every page is gold. I tried a green one locally on the
+  reconciliation page, then took it out.
+- **Charts.** Single bars are silver. The contract size bands go from light to dark green.
+  Hovering a bar now outlines it instead of dimming the others, which made their labels
+  hard to read.
+- **Preview images** are redrawn in the new colours and fonts, and so are the icons.
+- **Tests.** `npm test` works out the contrast of 21 colour pairs. The lowest is 4.69:1. It
+  also fails if a colour is written outside `global.css`.
+- **Design rules** are in `CLAUDE.md`, and `design/README.md` has the new tokens.
+- Checked in headless Chromium at 390, 768 and 1280px, on all six pages and the 404: no
+  sideways scrolling, no cut-off text and no text under 4.5:1.
+- Not checked: Safari, a real phone, or the new previews in LinkedIn and other apps.
+- Still to do: the LinkedIn banner and the GitHub profile banner need the new colours. The
+  profile banner is in another repo.
+
 ## 27/12/2026 · Brief WEB-14: a preview image for every page
 
 - **Preview images.** Each case study has its own image for shared links, in the style of the
@@ -346,6 +372,14 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 ## Lessons
 
 Newest first. Add one whenever a PR teaches something.
+
+- **WEB-15: Tailwind drops tokens it can't see being used.** The size bands are only named
+  inside a script, so four of the five colours never reached the page and those bars came
+  out white. Types, tests and the build all passed. `@theme static` keeps every token.
+- **WEB-15: a search for "headline" finds the first one.** The home preview image read the
+  headline with a pattern, and the LinkedIn card had since added its own `headline` higher
+  up in the file. The redrawn image had the wrong sentence at the right size, so the preview
+  check passed it. The script now imports the profile instead of searching its text.
 
 - **WEB-14: the right size doesn't mean the right picture.** The first images were 1200x630 PNGs
   and passed every check, but the title ran off the side and the bottom row was missing.

@@ -12,6 +12,8 @@ export interface Profile {
     organisation: string;
   };
   github: { handle: string; url: string };
+  /** Small line above the headline. */
+  label: string;
   headline: string;
   intro: string;
   lookingFor: string;
@@ -36,6 +38,7 @@ export const profile: Profile = {
     organisation: "Griffith University",
   },
   github: { handle: "DeCarlostp", url: "https://github.com/DeCarlostp" },
+  label: "Cloud, data and security",
   headline: "I build cloud data systems that finance teams can trust.",
   intro:
     "IT student at Griffith University, majoring in Networks and Cybersecurity. Pipelines, reconciliation and security architecture, with the tests and decision records to back them.",

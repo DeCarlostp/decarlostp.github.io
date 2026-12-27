@@ -29,11 +29,11 @@ const { src, alt, label, widths, sizes, quality } = Astro.props;
     quality={quality}
     loading="lazy"
     decoding="async"
-    class="h-auto w-full rounded-inner border border-hairline bg-surface"
+    class="h-auto w-full rounded-card border border-line bg-card"
   />
   <a
     href={src.src}
-    class="absolute inset-0 cursor-zoom-in rounded-inner"
+    class="absolute inset-0 cursor-zoom-in rounded-card"
     aria-label={`${label}, full-size image`}
     data-zoom={label}
     data-width={src.width}

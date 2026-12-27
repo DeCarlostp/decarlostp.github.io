@@ -30,7 +30,8 @@ jobs:
       # The check itself (npm run check-data) runs first inside "npm run build".
       # Does the same for the link preview check, which runs last inside "npm run build".
       # Also tests that stripping metadata keeps a PNG's colours and pixels.
-      - name: Test the chart data, link preview and metadata scripts
+      # And checks text contrast, and that colours are only written in global.css.
+      - name: Test the colours, chart data, link preview and metadata scripts
         run: npm test
       - name: Build
         run: npm run build

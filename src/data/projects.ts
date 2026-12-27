@@ -7,7 +7,8 @@ import { gold, number, shortMoney } from "./databricks-gold";
 export interface Figure {
   value: string;
   label: string;
-  tone?: "pass";
+  /** Shown in the accent colour. At most one per section, here and in steps and diagrams. */
+  tone?: "highlight";
 }
 
 export interface ProjectLinks {
@@ -67,7 +68,7 @@ export interface Step {
   text: string;
   /** A sentence or two of explanation. If any step has one, the steps stack in one column. */
   detail?: string;
-  tone?: "pass";
+  tone?: "highlight";
 }
 
 export interface DiagramNode {
@@ -81,7 +82,7 @@ export interface DiagramStage {
   text: string[];
   points?: string[];
   /** What comes out, in boxes at the foot of the stage. */
-  results: (DiagramNode & { tone?: "pass" })[];
+  results: (DiagramNode & { tone?: "highlight" })[];
   /** True if the diagram's schedule runs this stage. */
   scheduled?: boolean;
 }
@@ -173,7 +174,7 @@ export interface Project {
   category: string;
   stack: string[];
   status: string;
-  /** Shown in green on the tile when true. */
+  /** Shows the status on the tile when true. */
   live?: boolean;
   /** Short label in the tile's top corner, e.g. "Finalist". */
   badge?: string;
@@ -186,6 +187,11 @@ export interface Project {
   tileText?: string;
   visual: TileVisual;
   figures: Figure[];
+  /**
+   * The project's own accent, a #rrggbb colour, for its page and preview image. Leave out
+   * for the site's gold. It must pass 4.5:1 as text and under a button's label (npm test).
+   */
+  accent?: `#${string}`;
   caseStudy?: CaseStudy;
 }
 
@@ -193,7 +199,7 @@ export interface Project {
 const reconFigures: Figure[] = [
   { value: "112", label: "automated tests" },
   { value: "154", label: "lines matched in the sample, 10 explained" },
-  { value: "$0.00", label: "unexplained difference", tone: "pass" },
+  { value: "$0.00", label: "unexplained difference", tone: "highlight" },
   { value: "40", label: "data quality problems found in the sample" },
   { value: "0", label: "stored cloud keys: deploys use federated identity" },
   { value: "$0", label: "idle cost: the app scales to zero" },
@@ -205,7 +211,7 @@ const goldFigures: Figure[] = [
   { value: number(gold.pipeline.quarantine_rows), label: "rows in quarantine, each with a reason" },
   { value: shortMoney(gold.pipeline.net_value), label: "net contract value across the four departments" },
   { value: "4", label: "reporting tables in gold, with no supplier names" },
-  { value: "$0.00", label: "difference between silver and gold", tone: "pass" },
+  { value: "$0.00", label: "difference between silver and gold", tone: "highlight" },
 ];
 
 export const projects: Project[] = [
@@ -285,7 +291,7 @@ export const projects: Project[] = [
             label: "Reconcile",
             text: ["DuckDB SQL. Match by payment reference first, then the same amount within 3 business days."],
             points: ["Matched", "Ledger only", "Bank only", "Mismatch"],
-            results: [{ label: "Totals check", text: "$0.00 unexplained", tone: "pass" }],
+            results: [{ label: "Totals check", text: "$0.00 unexplained", tone: "highlight" }],
           },
           {
             label: "Report",
@@ -411,7 +417,7 @@ export const projects: Project[] = [
               "8,579 = 8,191 + 388",
             ],
             results: [
-              { label: "Pass: 8,191 rows", text: "Silver tables", tone: "pass" },
+              { label: "Pass: 8,191 rows", text: "Silver tables", tone: "highlight" },
               { label: "Fail: 388 rows", text: "Quarantine, with rule + reason" },
             ],
           },
@@ -658,7 +664,7 @@ export const projects: Project[] = [
         { label: "Read", text: "The customer's own Westpac transactions" },
         { label: "Explain", text: "What moves their credit score" },
         { label: "Suggest", text: "Actions the customer approves, one at a time" },
-        { label: "Grow", text: "Better habits grow the dragon", tone: "pass" },
+        { label: "Grow", text: "Better habits grow the dragon", tone: "highlight" },
       ],
       howItWorksNote:
         "It only uses data Westpac already holds. The prototype is plain HTML on Westpac's GEL design system, checked by an automated audit of 252 checks, with the AR dragon in a native iOS app.",
@@ -771,7 +777,7 @@ export const projects: Project[] = [
         { label: "Push", text: "A push to main starts a Cloudflare build" },
         { label: "Migrate", text: "New database migrations go in first" },
         { label: "Deploy", text: "The Worker and the app go live" },
-        { label: "Check", text: "Every API call checks the login token", tone: "pass" },
+        { label: "Check", text: "Every API call checks the login token", tone: "highlight" },
       ],
       howItWorksNote:
         "A Cloudflare Worker serves the API and the built Svelte app. Data lives in D1, Cloudflare's SQLite database, and every change to it is a numbered migration that the deploy applies before the new code goes out. Branches and pull requests get a preview with a database of their own. The running app makes no AI calls yet: stock, totals and matching are plain SQL. I built it with Claude Code, giving it a brief per feature and a rules file in the repo for data, design and deploys. I decided the features, data and design, and reviewed each change.",
@@ -813,7 +819,7 @@ export const projects: Project[] = [
         },
       ],
       results: [
-        { value: "51", label: "automated tests, run against the same migrations as the live database", tone: "pass" },
+        { value: "51", label: "automated tests, run against the same migrations as the live database", tone: "highlight" },
         { value: "14", label: "database migrations, applied on every deploy" },
         { value: "1,801", label: "rows of nutrition data from the Australian Food Composition Database" },
       ],
@@ -850,6 +856,7 @@ export const projects: Project[] = [
 export interface Highlight {
   value: string;
   label: (string | { text: string; project: string })[];
+  tone?: "highlight";
 }
 
 const recon = { text: "reconciliation tool", project: "reconciliation" };
@@ -860,7 +867,7 @@ export const highlights: Highlight[] = [
   { value: "112", label: ["automated tests: ", recon] },
   { value: number(gold.pipeline.bronze_rows), label: ["contract rows: ", pipeline] },
   { value: "0", label: ["stored cloud keys: ", recon, " deploys with federated identity"] },
-  { value: "$0", label: ["idle cost: ", recon, " and ", pipeline, " both scale to zero"] },
+  { value: "$0", label: ["idle cost: ", recon, " and ", pipeline, " both scale to zero"], tone: "highlight" },
 ];
 
 export function getProject(slug: string): Project {
