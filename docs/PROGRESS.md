@@ -8,6 +8,8 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
   gold accent, regular-weight headings, Geist Mono for labels and numbers, and 8px corners.
   The contact card is no longer white, and the green for passed results is gone: the one
   result that matters in a section is gold instead.
+- **Home stat links** have no underline until you hover over them, like the links in the
+  contact card.
 - **One place for colours.** They're all in `global.css`. Tailwind's own palette is turned
   off, and the preview images, icons and checks read the same file.
 - **Accent per project.** `accent` in `projects.ts` changes one case study and its preview

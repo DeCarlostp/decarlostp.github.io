@@ -59,7 +59,7 @@ const emailIsSet = !isPlaceholder(profile.email);
                       <a
                         href={getProject(part.project).links.caseStudy}
                         class:list={[
-                          "text-accent underline underline-offset-4 hover:text-accent-hover",
+                          "text-accent underline-offset-4 hover:text-accent-hover hover:underline",
                           // With one link, the whole figure is the target.
                           label.filter((p) => typeof p !== "string").length === 1 && "after:absolute after:inset-0 after:content-['']",
                         ]}
