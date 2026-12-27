@@ -3,13 +3,13 @@
 // are broken here with approximate letter widths for Geist, rounded up to be safe.
 import type { ArchitectureDiagram, DiagramNode, DiagramStage } from "../data/projects";
 
-export type TextStyle = "title" | "body" | "strong" | "pass";
+export type TextStyle = "title" | "body" | "strong" | "highlight";
 export interface Shapes {
   width: number;
   height: number;
   boxes: { x: number; y: number; w: number; h: number; inner?: boolean }[];
   texts: { x: number; y: number; text: string; style: TextStyle }[];
-  dots: { x: number; y: number; r: number; accent?: boolean }[];
+  dots: { x: number; y: number; r: number }[];
   /** Straight lines. `arrow` puts a head on the end. */
   lines: { x1: number; y1: number; x2: number; y2: number; arrow?: boolean }[];
 }
@@ -57,7 +57,7 @@ export function layout(diagram: ArchitectureDiagram, width: number, stacked: boo
     return y;
   };
   const title = (text: string, x: number, y: number, w: number) => {
-    s.dots.push({ x: x + 4, y: y + 8, r: 4, accent: true });
+    s.dots.push({ x: x + 4, y: y + 8, r: 4 });
     return write(text, x + 16, y, w - 16, "title");
   };
 
@@ -68,7 +68,7 @@ export function layout(diagram: ArchitectureDiagram, width: number, stacked: boo
       const top = y;
       const box = { x, y: top, w, h: 0, inner: true };
       s.boxes.push(box);
-      y = write(result.label, x + 10, y + 8, w - 20, result.tone === "pass" ? "pass" : "strong");
+      y = write(result.label, x + 10, y + 8, w - 20, result.tone ?? "strong");
       if (result.text) y = write(result.text, x + 10, y, w - 20, "body");
       y += 8;
       box.h = y - top;

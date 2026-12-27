@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { token } from "../lib/design-tokens.mjs";
 import { profile, isPlaceholder } from "../data/profile";
 
 interface Props {
@@ -10,6 +11,8 @@ interface Props {
   /** Path of the social preview image, a 1200x630 PNG. Defaults to the home page's. */
   image?: string;
   imageAlt?: string;
+  /** A project's own accent, a #rrggbb colour. Defaults to the site's gold. */
+  accent?: string;
 }
 
 const siteName = isPlaceholder(profile.name) ? "Portfolio" : profile.name;
@@ -19,7 +22,10 @@ const {
   type = "website",
   image = "/og.png",
   imageAlt = `“${profile.headline}” in white on a dark background.`,
+  accent,
 } = Astro.props;
+// The accent is the only token a page can change. Its hover shade follows from it.
+const accentStyle = accent && `--accent:${accent};--accent-hover:color-mix(in srgb, ${accent} 75%, var(--color-text))`;
 const pageTitle = title ? `${title} · ${siteName}` : `${siteName} · ${profile.headline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Social sites need absolute image URLs.
@@ -27,12 +33,12 @@ const imageUrl = new URL(image, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" style={accentStyle}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0A0A0B" />
+    <meta name="theme-color" content={token("--color-bg")} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

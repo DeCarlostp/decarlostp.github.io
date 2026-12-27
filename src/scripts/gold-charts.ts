@@ -20,12 +20,14 @@ interface Chart {
   stacked?: boolean;
 }
 
-const ACCENT = "var(--color-accent)";
+// Silver, not the accent: a chart full of gold bars wouldn't highlight anything.
+const SINGLE = "var(--color-silver)";
 const TEXT = "var(--color-text)";
-const MUTED = "var(--color-muted)";
+const MUTED = "var(--color-silver)";
+const MONO = "var(--font-mono)";
 const ROW = 56;
 const BAR = 20;
-const LABEL_ROOM = 64;
+const LABEL_ROOM = 72;
 
 const notesFrom = <T extends { department: string }>(rows: T[], note: (row: T) => string) =>
   Object.fromEntries(rows.map((r) => [r.department, note(r)]));
@@ -39,7 +41,7 @@ const data: Record<ChartId, Chart> = {
       department: r.department,
       x1: 0,
       x2: r.net_value,
-      fill: ACCENT,
+      fill: SINGLE,
       label: shortMoney(r.net_value),
       tip: [fullMoney(r.net_value), `${r.department}, net of credits, ${number(r.contracts)} contracts`],
     })),
@@ -59,7 +61,7 @@ const data: Record<ChartId, Chart> = {
         department: r.department,
         x1,
         x2,
-        fill: `var(--band-${r.order})`,
+        fill: `var(--color-band-${r.order})`,
         label: `${r.share.toFixed(0)}%`,
         tip: [
           `${fullMoney(r.total_value)} (${percent(r.share)})`,
@@ -75,7 +77,7 @@ const data: Record<ChartId, Chart> = {
       department: r.department,
       x1: 0,
       x2: r.limited_pct,
-      fill: ACCENT,
+      fill: SINGLE,
       label: percent(r.limited_pct),
       tip: [
         percent(r.limited_pct),
@@ -90,7 +92,7 @@ const data: Record<ChartId, Chart> = {
       department: r.department,
       x1: 0,
       x2: r.top_10_pct,
-      fill: ACCENT,
+      fill: SINGLE,
       label: percent(r.top_10_pct),
       tip: [
         percent(r.top_10_pct),
@@ -136,10 +138,10 @@ function draw(Plot: PlotModule, box: HTMLElement, chart: Chart) {
             y: middle,
             text: "label",
             // Dark text on every step but the darkest, for 4.5:1 or better.
-            fill: (b: Bar) => (b.fill === "var(--band-5)" ? TEXT : "var(--color-bg)"),
-            fontWeight: 500,
+            fill: (b: Bar) => (b.fill === "var(--color-band-5)" ? TEXT : "var(--color-bg)"),
+            fontFamily: MONO,
           })
-        : Plot.text(chart.bars, { x: "x2", y: middle, dx: 8, textAnchor: "start", text: "label", fill: TEXT }),
+        : Plot.text(chart.bars, { x: "x2", y: middle, dx: 8, textAnchor: "start", text: "label", fill: TEXT, fontFamily: MONO }),
     ],
   });
   box.querySelector("svg")?.remove();
@@ -159,7 +161,7 @@ function addTooltip(box: HTMLElement, chart: Chart) {
   const rects = () => box.querySelectorAll<SVGElement>("svg [aria-label=rect] > *");
   const hide = () => {
     tip.hidden = true;
-    rects().forEach((r) => r.classList.remove("chart-dim"));
+    rects().forEach((r) => r.classList.remove("chart-on"));
   };
   const move = (event: PointerEvent) => {
     const area = box.getBoundingClientRect();
@@ -173,7 +175,7 @@ function addTooltip(box: HTMLElement, chart: Chart) {
     if (i < 0) return hide();
     [value.textContent, text.textContent] = chart.bars[i].tip;
     tip.hidden = false;
-    rects().forEach((r, j) => r.classList.toggle("chart-dim", j !== i));
+    rects().forEach((r, j) => r.classList.toggle("chart-on", j === i));
     // Below the bar, or above it on the last row, and never past the card's edges.
     const barTop = departments.indexOf(department) * ROW + 24;
     const below = barTop + BAR + 8;

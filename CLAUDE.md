@@ -37,12 +37,16 @@ truth for look, copy and spacing.
   drawing (Observable Plot). No supplier names, and compare departments, not years.
 - `scripts/check-gold-data.mjs`: checks that JSON's shape and totals. The build
   runs it first; `npm test` checks that it catches bad data.
-- `src/styles/global.css`: design tokens in `@theme`.
+- `src/styles/global.css`: design tokens in `@theme`, the only place colours are written.
+- `src/lib/design-tokens.mjs`: reads those colours for what can't use CSS variables
+  (preview images, icons, the `theme-color` tag, the checks).
+- `scripts/design-tokens.test.mjs`: fails if a text pair is under 4.5:1 or a colour is
+  written anywhere else in `src/`.
 - `src/layouts/Base.astro`: head tags, including Open Graph and Twitter card tags.
   Every page uses it, so every page gets them.
 - `scripts/make-social-images.mjs`: makes `public/og.png` (1200x630),
   `apple-touch-icon.png` and `favicon.ico` from the headline. Rerun it
-  (`npm run social-images`) whenever the headline changes.
+  (`npm run social-images`) whenever the headline or the colours change. It writes `favicon.svg` too.
 - `src/pages/og/[slug].png.ts` and `src/lib/social-image.ts`: draw each case study's preview
   image at build time from its title and `preview` in `projects.ts`. `preview.line` only
   repeats facts already on the page. No company logos, and no Kitchen screenshots.
@@ -76,13 +80,28 @@ truth for look, copy and spacing.
    paths and headings stay as they are.
 9. **Responsive down to 390px.** No sideways scrolling at that width.
 
+## Design rules
+
+- Use the tokens in `global.css`; never hard-code colours.
+- Keep gold rare: the main button, links and at most one highlight per section, plus the
+  dot and small label in a page's hero. Never for headings, borders or icons generally.
+- Deep green cards must stand apart through the silver edge or a border, never through
+  the green alone.
+- Charts: colours must also differ in lightness, not just hue (colour-blind safe), and
+  keep data labels on marks.
+- Headlines regular weight; numbers and labels in Geist Mono; 8px radius everywhere.
+- Project pages may change only the accent token (`accent` in `projects.ts`) to suit
+  their project; everything else stays shared.
+- When the palette changes, flag that the LinkedIn banner, GitHub profile banner and
+  preview images must match.
+
 ## Commands
 
 ```
 npm ci              # install
 npm run dev         # local server
 npm run check       # astro check (types)
-npm test            # chart data and link preview checks catch problems; metadata script keeps PNGs intact
+npm test            # colour contrast; chart data and link preview checks catch problems; metadata script keeps PNGs intact
 npm run build       # checks the chart data, static build into dist/, checks link previews
 ```
 

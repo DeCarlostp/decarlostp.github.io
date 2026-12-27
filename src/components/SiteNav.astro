@@ -3,10 +3,11 @@ import { profile } from "../data/profile";
 ---
 
 <nav aria-label="Main" class="flex flex-wrap items-center justify-between gap-4">
-  <a href="/" class="text-[17px] font-semibold tracking-[-0.01em] text-text hover:text-accent">{profile.name}</a>
+  <a href="/" class="flex items-center gap-2.5 text-[17px] font-medium tracking-[-0.01em] text-text hover:text-accent">
+    <span aria-hidden="true" class="size-2.5 rounded-full bg-accent"></span>{profile.name}</a>
   <ul class="m-0 flex list-none gap-7 p-0 text-[15px]">
-    <li><a href="/#work" class="text-muted hover:text-text">Work</a></li>
-    <li><a href="/#about" class="text-muted hover:text-text">About</a></li>
-    <li><a href="/#contact" class="text-muted hover:text-text">Contact</a></li>
+    <li><a href="/#work" class="text-silver hover:text-text">Work</a></li>
+    <li><a href="/#about" class="text-silver hover:text-text">About</a></li>
+    <li><a href="/#contact" class="text-silver hover:text-text">Contact</a></li>
   </ul>
 </nav>

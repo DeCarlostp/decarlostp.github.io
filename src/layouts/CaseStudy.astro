@@ -48,44 +48,44 @@ const stackSteps = study.steps.some((step) => step.detail);
 const diagram = study.diagram && "stages" in study.diagram ? study.diagram : undefined;
 const comingDiagram = study.diagram && !("stages" in study.diagram) ? study.diagram : undefined;
 
-const sectionLabel = "m-0 text-[15px] font-medium text-muted";
+const sectionLabel = "label m-0 font-normal min-[860px]:text-[14px]";
 const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] min-[860px]:gap-10";
 ---
 
-<Base title={project.title} description={project.summary} type="article" image={preview.path} imageAlt={preview.alt}>
+<Base title={project.title} description={project.summary} type="article" image={preview.path} imageAlt={preview.alt} accent={project.accent}>
   <div class="mx-auto flex max-w-[1080px] flex-col gap-14 px-5 pt-7 pb-24 sm:px-8 min-[860px]:gap-[72px]">
-    <a href="/#work" class="self-start text-[15px] text-muted hover:text-text">
+    <a href="/#work" class="self-start text-[15px] text-silver hover:text-text">
       <span aria-hidden="true">← </span>All work
     </a>
 
     <main id="main" class="flex flex-col gap-14 min-[860px]:gap-[72px]">
       <article class="contents">
         <header class="-mt-6 flex flex-col gap-6 min-[860px]:-mt-8">
-          <p class="m-0 text-[15px] text-muted">{study.kicker}</p>
-          <h1 class="m-0 text-[40px] leading-[1.03] font-semibold tracking-[-0.035em] min-[860px]:text-[64px]">
+          <p class="hero-label">{study.kicker}</p>
+          <h1 class="m-0 text-balance text-[40px] leading-[1.05] font-normal tracking-[-0.035em] min-[860px]:text-[64px]">
             {project.title}
           </h1>
-          <p class="m-0 max-w-[760px] text-[18px] leading-[1.55] text-muted min-[860px]:text-[20px]">{study.intro}</p>
-          {study.disclaimer && <p class="m-0 max-w-[760px] text-[15px] leading-[1.55] text-muted">{study.disclaimer}</p>}
+          <p class="m-0 max-w-[760px] text-[18px] leading-[1.55] text-silver min-[860px]:text-[20px]">{study.intro}</p>
+          {study.disclaimer && <p class="m-0 max-w-[760px] text-[15px] leading-[1.55] text-silver">{study.disclaimer}</p>}
           <dl class="mt-2 mb-0 grid grid-cols-2 gap-4 text-[14px] min-[860px]:grid-cols-4">
             <div>
-              <dt class="text-muted">Role</dt>
+              <dt class="label">Role</dt>
               <dd class="m-0 mt-1">{study.role}</dd>
             </div>
             <div>
-              <dt class="text-muted">{project.stack.length > 0 ? "Stack" : "Status"}</dt>
+              <dt class="label">{project.stack.length > 0 ? "Stack" : "Status"}</dt>
               <dd class="m-0 mt-1">{project.stack.length > 0 ? project.stack.join(", ") : project.status}</dd>
             </div>
             <div>
-              <dt class="text-muted">{study.runsOnLabel ?? "Runs on"}</dt>
+              <dt class="label">{study.runsOnLabel ?? "Runs on"}</dt>
               <dd class="m-0 mt-1">{study.runsOn}</dd>
             </div>
             <div>
-              <dt class="text-muted">Links</dt>
+              <dt class="label">Links</dt>
               <dd class="m-0 mt-1 flex flex-wrap gap-x-3.5">
                 {project.links.live && <a href={project.links.live} class="text-accent hover:text-accent-hover">Live app</a>}
                 {project.links.code && <a href={project.links.code} class="text-accent hover:text-accent-hover">Code</a>}
-                {!project.links.live && !project.links.code && study.linksNote && <span class="text-muted">{study.linksNote}</span>}
+                {!project.links.live && !project.links.code && study.linksNote && <span class="text-silver">{study.linksNote}</span>}
               </dd>
             </div>
           </dl>
@@ -126,7 +126,7 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
                 <ul class="m-0 flex list-disc flex-col gap-3 pl-5 text-[17px] leading-[1.55]">
                   {study.myPart.items.map((item) => <li>{item}</li>)}
                 </ul>
-                <p class="m-0 text-[15px] leading-[1.6] text-muted">{study.myPart.note}</p>
+                <p class="m-0 text-[15px] leading-[1.6] text-silver">{study.myPart.note}</p>
               </div>
             </section>
           )
@@ -139,13 +139,13 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
               <ArchitectureDiagram id={`${project.slug}-diagram`} diagram={diagram} />
               <ol class="m-0 flex list-none flex-col p-0 text-[17px] leading-[1.55]">
                 {study.steps.map((step) => (
-                  <li class="grid grid-cols-1 gap-x-6 border-t border-divider py-3 sm:grid-cols-[120px_minmax(0,1fr)]">
-                    <span class="font-semibold">{step.label}</span>
-                    <span class="text-muted">{step.text}</span>
+                  <li class="grid grid-cols-1 gap-x-6 border-t border-line py-3 sm:grid-cols-[120px_minmax(0,1fr)]">
+                    <span class="font-medium">{step.label}</span>
+                    <span class="text-silver">{step.text}</span>
                   </li>
                 ))}
               </ol>
-              {study.howItWorksNote && <p class="m-0 max-w-[760px] text-[15px] leading-[1.6] text-muted">{study.howItWorksNote}</p>}
+              {study.howItWorksNote && <p class="m-0 max-w-[760px] text-[15px] leading-[1.6] text-silver">{study.howItWorksNote}</p>}
             </section>
           ) : (
             <section class={row} aria-labelledby="how">
@@ -154,15 +154,15 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
                 <ol class:list={["m-0 grid list-none grid-cols-1 gap-3 p-0", !stackSteps && "sm:grid-cols-2 lg:grid-cols-4"]}>
                   {
                     study.steps.map((step) => (
-                      <li class="rounded-inner bg-surface p-5">
-                        <p class:list={["m-0 text-[13px]", step.tone === "pass" ? "text-pass" : "text-muted"]}>{step.label}</p>
-                        <p class="m-0 mt-1.5 text-[17px] font-semibold">{step.text}</p>
-                        {step.detail && <p class="m-0 mt-1.5 text-[15px] leading-[1.55] text-muted">{step.detail}</p>}
+                      <li class="card p-5">
+                        <p class:list={["label m-0", step.tone && "text-accent"]}>{step.label}</p>
+                        <p class="m-0 mt-1.5 text-[17px]">{step.text}</p>
+                        {step.detail && <p class="m-0 mt-1.5 text-[15px] leading-[1.55] text-silver">{step.detail}</p>}
                       </li>
                     ))
                   }
                 </ol>
-                {study.howItWorksNote && <p class="m-0 text-[15px] leading-[1.6] text-muted">{study.howItWorksNote}</p>}
+                {study.howItWorksNote && <p class="m-0 text-[15px] leading-[1.6] text-silver">{study.howItWorksNote}</p>}
                 {comingDiagram && <ComingSoon {...comingDiagram} />}
               </div>
             </section>
@@ -174,9 +174,9 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {
               study.decisions.map((d) => (
-                <div class="rounded-[20px] bg-surface p-6">
-                  <h3 class="m-0 mb-2 text-[18px] font-semibold">{d.title}</h3>
-                  <p class="m-0 text-[15px] leading-[1.55] text-muted">{d.text}</p>
+                <div class="card p-6">
+                  <h3 class="m-0 mb-2 text-[18px] font-normal">{d.title}</h3>
+                  <p class="m-0 text-[15px] leading-[1.55] text-silver">{d.text}</p>
                 </div>
               ))
             }
@@ -189,20 +189,20 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
               <h2 id="up-close" class={sectionLabel}>{study.spotlightsLabel ?? "Up close"}</h2>
               <div class="grid grid-cols-1 gap-4">
                 {study.spotlights.map((spot) => (
-                  <div class="flex flex-col gap-4 rounded-[20px] bg-surface p-6">
-                    <h3 class="m-0 text-[18px] font-semibold">{spot.title}</h3>
-                    <p class="m-0 text-[15px] leading-[1.55] text-muted">{spot.text}</p>
+                  <div class="flex flex-col gap-4 card p-6">
+                    <h3 class="m-0 text-[18px] font-normal">{spot.title}</h3>
+                    <p class="m-0 text-[15px] leading-[1.55] text-silver">{spot.text}</p>
                     {spot.example && (
-                      <dl class="m-0 rounded-inner bg-inset px-5 py-[18px] font-mono text-[12px] leading-[2] text-muted sm:text-[13px]">
+                      <dl class="m-0 rounded-card border border-line bg-bg px-5 py-[18px] font-mono text-[12px] leading-[2] text-silver sm:text-[13px]">
                         {spot.example.lines.map((line) => (
                           <div class="flex flex-wrap justify-between gap-x-4">
                             <dt>{line.label}</dt>
                             <dd class="m-0 text-text">{line.value}</dd>
                           </div>
                         ))}
-                        <div class="mt-1 flex flex-wrap justify-between gap-x-4 border-t border-white/10 pt-1">
+                        <div class="mt-1 flex flex-wrap justify-between gap-x-4 border-t border-line pt-1">
                           <dt>{spot.example.result.label}</dt>
-                          <dd class="m-0 text-pass">{spot.example.result.value}</dd>
+                          <dd class="m-0 text-accent">{spot.example.result.value}</dd>
                         </div>
                       </dl>
                     )}
@@ -219,11 +219,11 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
               <h2 id="results" class={sectionLabel}>Results</h2>
               <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3">
                 {study.results.map((f) => (
-                  <li class="border-t border-white/12 pt-4">
-                    <p class:list={["m-0 text-[40px] font-semibold tracking-[-0.03em] min-[860px]:text-[44px]", f.tone === "pass" && "text-pass"]}>
+                  <li class="card p-4 sm:p-5">
+                    <p class:list={["stat", f.tone && "text-accent"]}>
                       {f.value}
                     </p>
-                    <p class="m-0 mt-1 text-[14px] text-muted">{f.label}</p>
+                    <p class="m-0 mt-1 text-[14px] text-silver">{f.label}</p>
                   </li>
                 ))}
               </ul>
@@ -274,7 +274,7 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
             <section class={row} aria-labelledby="whats-next">
               <h2 id="whats-next" class={sectionLabel}>What's next</h2>
               <div class="flex flex-col gap-4">
-                <p class="m-0 text-[15px] leading-[1.6] text-muted">{study.whatsNextNote ?? "Planned, not built yet."}</p>
+                <p class="m-0 text-[15px] leading-[1.6] text-silver">{study.whatsNextNote ?? "Planned, not built yet."}</p>
                 <ul class="m-0 flex list-disc flex-col gap-3 pl-5 text-[17px] leading-[1.55]">
                   {study.whatsNext.map((item) => <li>{item}</li>)}
                 </ul>
@@ -302,7 +302,7 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
                             : "(min-width: 1080px) 780px, (min-width: 860px) 72vw, 90vw"
                         }
                       />
-                      {photo.caption && <figcaption class="text-[14px] text-muted">{photo.caption}</figcaption>}
+                      {photo.caption && <figcaption class="text-[14px] text-silver">{photo.caption}</figcaption>}
                     </figure>
                   </li>
                 ))}
@@ -330,18 +330,18 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
           next.links.caseStudy ? (
             <a
               href={next.links.caseStudy}
-              class="inline-block rounded-full bg-text px-[22px] py-3.5 text-[15px] font-semibold text-bg hover:bg-white"
+              class="btn"
             >
               Next: {next.title} <span aria-hidden="true">→</span>
             </a>
           ) : (
             <div class="flex flex-col items-start gap-3">
-              <p class="m-0 text-[15px] text-muted">
+              <p class="m-0 text-[15px] text-silver">
                 Next: {next.title}. Case study coming soon.
               </p>
               <a
                 href="/#work"
-                class="inline-block rounded-full bg-text px-[22px] py-3.5 text-[15px] font-semibold text-bg hover:bg-white"
+                class="btn"
               >
                 See all work <span aria-hidden="true">→</span>
               </a>
