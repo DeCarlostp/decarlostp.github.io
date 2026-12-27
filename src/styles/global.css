@@ -233,6 +233,108 @@
     border-color: var(--color-silver);
   }
 
+  /* "More projects" (ProjectCarousel.astro): a plain row that scrolls, until
+     scripts/project-carousel.ts adds .is-cover. */
+  .carousel {
+    container-type: inline-size;
+  }
+
+  .carousel-arrow {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-card);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .carousel-arrow:hover {
+    border-color: var(--color-silver);
+  }
+
+  .carousel-track {
+    --slide: 76cqi;
+    position: relative;
+    display: flex;
+    gap: 16px;
+    margin: 8px 0 0;
+    /* Room for the focus ring, which the scroll box would otherwise cut off. */
+    padding: 8px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8px;
+  }
+
+  .carousel-slide {
+    position: relative;
+    display: flex;
+    flex: 0 0 var(--slide);
+    scroll-snap-align: start;
+  }
+
+  .carousel-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .carousel-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .carousel-title {
+    padding: 12px 16px 16px;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  a.carousel-card:hover {
+    border-color: var(--color-silver);
+  }
+
+  .carousel :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  .is-cover .carousel-track {
+    gap: 0;
+    padding: 16px 0;
+    /* Lets the first and last slides reach the middle. */
+    padding-inline: calc(50cqi - var(--slide) / 2);
+    scroll-padding-inline: 0;
+    scrollbar-width: none;
+  }
+
+  .is-cover .carousel-slide {
+    scroll-snap-align: center;
+  }
+
+  /* The slide stays put for scroll-snap; only the card inside it is turned. */
+  .is-cover .carousel-card {
+    transform: translateX(var(--x, 0px)) perspective(900px) rotateY(var(--turn, 0deg)) scale(var(--size, 1));
+  }
+
+  .is-cover .carousel-card > * {
+    opacity: var(--fade, 1);
+  }
+
+  .is-cover .carousel-card[data-front] {
+    border-color: var(--color-accent);
+    border-top-color: var(--color-silver);
+  }
+
+  @media (min-width: 768px) {
+    .carousel-track {
+      --slide: min(420px, 52cqi);
+    }
+  }
+
   .skip-link {
     position: absolute;
     left: 16px;

@@ -2,6 +2,21 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 27/12/2026 · Brief WEB-16: more projects at the foot of each case study
+
+- **A project slider on every case study**, above the "Next" link. This page's card is at
+  the front and the others sit behind it, turned and faded. It loops, and a new entry in
+  `projects.ts` shows up without other changes.
+- **Moving it:** swipe, trackpad, the arrow buttons or the arrow keys. Clicking a card
+  behind brings it forward, and clicking the front one opens it.
+- **Phones** (under 768px) show only the edges of the neighbouring cards.
+- **Reduced motion and no JavaScript** get a flat row that scrolls.
+- Cards use the preview images the build already draws at `/og/`. No new library.
+- No image transition between pages: the case studies have no hero image for it to grow into.
+- Checked in headless Chromium at 390, 768 and 1280px, with the keyboard, with reduced
+  motion and with JavaScript off.
+- Not checked: Safari, Firefox, a real phone or trackpad, or a screen reader.
+
 ## 27/12/2026 · Brief WEB-15: new look and design rules
 
 - **New look on every page.** Carbon background, deep green cards with a silver top edge,
@@ -370,6 +385,13 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
   case study.
 
 ## Lessons
+
+- **WEB-16: transforms move scroll-snap points.** Snapping follows an element's transformed
+  box, so turning the slide itself would shift where it stops. The slide stays still and
+  the card inside it turns.
+- **WEB-16: a loop doesn't need copied cards.** CSS `order` rotates the slides to keep the
+  front one in the middle, so each link exists once. The Tab order still starts at the
+  current project.
 
 Newest first. Add one whenever a PR teaches something.
 

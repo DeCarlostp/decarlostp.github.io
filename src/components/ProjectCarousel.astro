@@ -1,0 +1,61 @@
+---
+// "More projects" at the foot of a case study: every project in portfolio order, starting
+// with this one and wrapping round. Without JavaScript, or under reduced motion, it's a
+// plain row that scrolls. scripts/project-carousel.ts turns it into the cover flow.
+import { projects } from "../data/projects";
+import { socialImage } from "../lib/social-image";
+
+interface Props {
+  /** Slug of the page this is on. Its card comes first. */
+  current: string;
+}
+
+const { current } = Astro.props;
+const start = projects.findIndex((p) => p.slug === current);
+const cards = [...projects.slice(start), ...projects.slice(0, start)];
+const arrow = "carousel-arrow";
+---
+
+<section class="carousel" aria-labelledby="more-projects" data-carousel>
+  <div class="flex items-center justify-between gap-4">
+    <h2 id="more-projects" class="label m-0 font-normal min-[860px]:text-[14px]">More projects</h2>
+    <div class="flex gap-2" data-carousel-controls hidden>
+      <button type="button" class={arrow} data-step="-1" aria-label="Previous project" aria-controls="more-projects-list">
+        <span aria-hidden="true">←</span>
+      </button>
+      <button type="button" class={arrow} data-step="1" aria-label="Next project" aria-controls="more-projects-list">
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <ul id="more-projects-list" class="carousel-track" tabindex="0" aria-label="Projects. Use the left and right arrow keys to move.">
+    {
+      cards.map((project) => (
+        <li class="carousel-slide">
+          {project.links.caseStudy && project.caseStudy ? (
+            <a
+              href={project.links.caseStudy}
+              class="card carousel-card"
+              aria-current={project.slug === current ? "page" : undefined}
+              draggable="false"
+            >
+              <img src={socialImage(project).path} alt="" width="1200" height="630" loading="lazy" decoding="async" draggable="false" />
+              <span class="carousel-title">{project.title}</span>
+            </a>
+          ) : (
+            // No page yet, so no preview image and no link.
+            <div class="card carousel-card">
+              <span class="carousel-title">{project.title}</span>
+              <span class="px-4 pb-4 font-mono text-[13px]">Case study coming soon</span>
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import "../scripts/project-carousel";
+</script>
