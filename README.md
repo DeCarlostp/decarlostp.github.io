@@ -18,8 +18,8 @@ Needs Node 22.23.4 or later.
 npm ci
 npm run dev        # http://localhost:4321
 npm run check      # type-check
-npm test           # tests for the chart data check and the metadata script
-npm run build      # checks the chart data, then builds dist/
+npm test           # tests for the chart data, link preview and metadata scripts
+npm run build      # checks the chart data, builds dist/, then checks the link previews
 ```
 
 ## Where the content lives
@@ -33,7 +33,10 @@ npm run build      # checks the chart data, then builds dist/
 Anything that isn't ready shows a "Coming soon" card. Change it in those two files,
 not in the pages.
 
-The social preview image (`public/og.png`) and the icons are made from the
+Each case study's preview image for shared links is drawn during the build, from its
+title and `preview` text in `projects.ts`.
+
+The home page's preview image (`public/og.png`) and the icons are made from the
 headline in `profile.ts`. After changing the headline, run
 `npm run social-images` (needs Playwright with Chromium).
 
@@ -45,5 +48,5 @@ colours, type and layout rules, and `design/screens/` has the mockups.
 ## How changes ship
 
 Every change goes through a pull request. CI builds the site, type-checks it,
-checks the chart data and checks every link, internal and external. Merging to `main` deploys to
+checks the chart data and link previews, and checks every link, internal and external. Merging to `main` deploys to
 GitHub Pages. Progress and lessons are in `docs/PROGRESS.md`.

@@ -28,8 +28,9 @@ jobs:
         run: npm run check
       # Breaks a copy of the chart data on purpose, to show the data check works.
       # The check itself (npm run check-data) runs first inside "npm run build".
+      # Does the same for the link preview check, which runs last inside "npm run build".
       # Also tests that stripping metadata keeps a PNG's colours and pixels.
-      - name: Test the chart data check and the metadata script
+      - name: Test the chart data, link preview and metadata scripts
         run: npm test
       - name: Build
         run: npm run build

@@ -8,13 +8,14 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check-data && astro build",
+    "build": "npm run check-data && astro build && npm run check-previews",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
     "social-images": "node scripts/make-social-images.mjs",
     "strip-photo-metadata": "node scripts/strip-photo-metadata.mjs",
     "check-data": "node scripts/check-gold-data.mjs",
+    "check-previews": "node scripts/check-social-previews.mjs",
     "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
@@ -28,6 +29,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@fontsource/geist": "^5.3.1",
+    "satori": "^0.67.1",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   }
