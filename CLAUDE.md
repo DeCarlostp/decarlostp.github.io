@@ -19,6 +19,9 @@ truth for look, copy and spacing.
   its case study. Pages are built from these files; don't hard-code copy in pages.
 - `src/layouts/CaseStudy.astro`: the case-study page. A new case study is a
   `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
+- `src/components/ProjectCarousel.astro`: "More projects" at the foot of every case study,
+  from `projects.ts`. A plain scrolling row, which `src/scripts/project-carousel.ts` turns
+  into a cover flow unless reduced motion is on.
 - `src/components/VideoSlot.astro`: shows a "Coming soon" card until `video.src` is set.
 - `src/components/ScreenshotSlot.astro`: the same idea for a screenshot. Set
   `screenshot.file` and `screenshot.alt` in `projects.ts`.

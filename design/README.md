@@ -87,6 +87,16 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 - A click anywhere, Esc or the close button (44px, top right) zooms it back. Under
   `prefers-reduced-motion` it only fades.
 
+## More projects
+
+- At the foot of every case study, above the "Next" link: one card per project, its link
+  preview image and title, in portfolio order starting with the current one and looping.
+- The front card is flat, with a gold edge under the silver one. The others sit behind it,
+  turned, smaller and faded. Below 768px only the edges of the neighbours show, barely turned.
+- Swipe, trackpad, the two arrow buttons or the arrow keys move it. A click on a card
+  behind brings it forward; a click on the front card opens the page.
+- Under `prefers-reduced-motion`, and without JavaScript, it's a flat row that scrolls.
+
 ## Link preview images
 
 - 1200x630, on `bg` with 80px and 88px padding (`screens/social-previews.png`).
