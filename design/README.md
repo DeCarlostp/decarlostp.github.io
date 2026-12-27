@@ -17,7 +17,7 @@ still the reference for layout and copy, but not for colour, weight or radius.
 - **Project pages: the case-study layout** (`screens/project-page-part-1.png`,
   `screens/project-page-part-2.png`, `source/project-page.dc.html`).
   Header and facts, a video slot near the top, then The problem, How it
-  works, Decisions, Results, What I learned, and a link to the next project.
+  works, Decisions, Results, What I learned, and "More projects".
 - Direction A (`home-a-case-studies.*`) was the alternative home page. Keep
   it for reference only; its calmer project rows may be reused later.
 
@@ -89,13 +89,29 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 
 ## More projects
 
-- At the foot of every case study, above the "Next" link: one card per project, its link
-  preview image and title, in portfolio order starting with the current one and looping.
+- At the foot of every case study, and the way to the next project: one card per project,
+  with its link preview image, in portfolio order starting with the current one and looping.
 - The front card is flat, with a gold edge under the silver one. The others sit behind it,
-  turned, smaller and faded. Below 768px only the edges of the neighbours show, barely turned.
-- Swipe, trackpad, the two arrow buttons or the arrow keys move it. A click on a card
-  behind brings it forward; a click on the front card opens the page.
+  turned, smaller and faded.
+- Under the cards, centred: previous arrow, three dots, next arrow. The middle dot is gold
+  and bigger and stands for the card in front; the other two stand for its neighbours.
+  Arrows are 44px with a silver outline, 8px radius and a gold focus ring.
+- Below 768px the front card is 82% of the screen with about 8% of each neighbour showing,
+  barely turned. The title under the image gives way to one caption in 14px Geist: the
+  short name and its key fact (`preview.caption` in `projects.ts`).
+- Swipe, trackpad, mouse drag, the arrow buttons or the arrow keys move it, one project a
+  press. A click on a card behind brings it forward; a click on the front card opens the page.
+- Opening the front card grows its image into the next page's header (View Transitions API,
+  420ms, the image zoom's easing) while the page fades in under it. Without the API, under
+  `prefers-reduced-motion` and for every other move between case studies, it only fades.
 - Under `prefers-reduced-motion`, and without JavaScript, it's a flat row that scrolls.
+
+## Icons
+
+- A gold dot on carbon. `npm run social-images` makes `favicon.svg` from the tokens, and
+  every other icon and `site.webmanifest` from that SVG (`scripts/make-icons.mjs`).
+- Home screen and manifest icons fill their square. Icon links carry `?v=2`: raise it when
+  an icon changes.
 
 ## Link preview images
 

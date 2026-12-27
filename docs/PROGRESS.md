@@ -2,6 +2,31 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 27/12/2026 · Brief WEB-17: carousel fixes
+
+- **No "Next" button.** The cards under "More projects" are the way on. By keyboard, Tab
+  reaches the next project's card and Enter opens it.
+- **Fast input.** Swiping or pressing quickly no longer makes the loop jump. The arrows,
+  keys, swipe and trackpad now move one position that counts up for ever
+  (`src/lib/carousel-loop.ts`), so going past the last project is just one more step. Every
+  press counts, and the cards pass at 14 a second at most.
+- **Zoom into the page.** Clicking the front card grows its image into the next page's
+  header while the page fades in. Case studies now use Astro's `<ClientRouter />`; the home
+  and 404 pages still load normally. Without the View Transitions API, and with reduced
+  motion, it's a short fade. On a phone the card is already most of the width, so it grows
+  only a little.
+- **Controls** are under the cards: previous, three dots, next.
+- **Phones.** The front card is 82% of the screen with its neighbours peeking. A caption
+  with the short name and one fact replaces the repeated title. At 390x844 the whole
+  carousel is 343px, 41% of the screen.
+- **Icons.** All made from `favicon.svg`, with a 16px and 32px `favicon.ico`, 192px and
+  512px icons, a web manifest and `?v=2` on the links.
+- **Checks.** `npm test` runs rapid presses and swipes against the carousel's numbers and
+  checks the icons. `npm run check-carousel` does it in headless Chromium at 390, 768 and
+  1280px: 10 presses each way, touch swipes, keyboard, reduced motion, the zoom and Back.
+- Not checked: Safari (desktop or iOS, including the new icon), Firefox, a real phone or
+  trackpad, or a screen reader.
+
 ## 27/12/2026 · Brief WEB-16: more projects at the foot of each case study
 
 - **A project slider on every case study**, above the "Next" link. This page's card is at
@@ -385,6 +410,14 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
   case study.
 
 ## Lessons
+
+- **WEB-17: two owners of one position will fight.** The old loop let the browser animate the
+  scroll while the script moved the scroll to re-centre the cards. A quick second press
+  landed in the middle of that and the row jumped. Now one number says where the carousel
+  is and the cards are drawn from it.
+- **WEB-17: a client router changes when scripts run.** After going Back to the Databricks
+  page the charts stayed hidden, because neither script ran again without a page load. Any
+  script on a case study now sets up after each page swap and cleans up before the next.
 
 - **WEB-16: transforms move scroll-snap points.** Snapping follows an element's transformed
   box, so turning the slide itself would shift where it stops. The slide stays still and

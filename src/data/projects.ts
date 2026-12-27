@@ -107,9 +107,10 @@ export interface CaseStudy {
   /**
    * The image shared links show, drawn with the project's title (src/lib/social-image.ts).
    * `name` is the project's short name. `line` repeats facts already on the page and fits
-   * on one line, up to about 70 characters.
+   * on one line, up to about 70 characters. `caption` is its key fact, shown after the
+   * name under the card in "More projects" on phones, so keep it under 40 characters.
    */
-  preview: { name: string; line: string };
+  preview: { name: string; line: string; caption: string };
   intro: string;
   /** Shown under the intro, e.g. who the project isn't affiliated with. */
   disclaimer?: string;
@@ -247,6 +248,7 @@ export const projects: Project[] = [
       preview: {
         name: "Bank reconciliation",
         line: "112 automated tests · $0.00 unexplained in the sample data",
+        caption: "$0.00 unexplained in the sample data",
       },
       intro:
         "A tool that checks a general ledger against the bank before anyone reports from it, and explains every dollar of difference in plain English.",
@@ -367,6 +369,7 @@ export const projects: Project[] = [
       preview: {
         name: "Databricks pipeline",
         line: `${number(gold.pipeline.bronze_rows)} contract records · reconciles to the cent`,
+        caption: `${number(gold.pipeline.bronze_rows)} records, reconciles to the cent`,
       },
       intro:
         "Four Queensland Government departments publish the contracts they award, each in its own CSV layout. This pipeline loads the files as published, checks every row against one schema, and builds reporting tables that match the checked data to the cent.",
@@ -521,6 +524,7 @@ export const projects: Project[] = [
       preview: {
         name: "ANZ escrow",
         line: "Concept design · Not affiliated with or endorsed by ANZ",
+        caption: "Concept design, not affiliated with ANZ",
       },
       intro:
         "A proposed way to settle a property sale without sending bank details by email. It's designed to stop payment redirection, where someone who gets into an inbox changes where the money goes.",
@@ -639,6 +643,7 @@ export const projects: Project[] = [
       preview: {
         name: "Credit Dragon",
         line: "Team project · Finalist, Westpac Innovation & Coding Competition 2026",
+        caption: "Finalist, Westpac competition 2026",
       },
       intro:
         "A credit coach inside the Westpac app. It reads the customer's own Westpac transactions, explains what moves their credit score, and turns better habits into a dragon that grows with them. Our team, NCKS Solutions from Griffith University, was a finalist in the Westpac Innovation & Coding Competition 2026 and presented it at the finals on 20 November 2026.",
@@ -760,6 +765,7 @@ export const projects: Project[] = [
       preview: {
         name: "deCarlos Kitchen",
         line: "Private app · Stock and shopping list working · 51 automated tests",
+        caption: "Stock and shopping list working",
       },
       intro:
         "A meal, stock and grocery planner I built for myself as a learning project. It runs on Cloudflare from a phone's home screen. Stock and the shopping list run on real data. The other screens are built from the design and still show sample data.",
@@ -874,10 +880,4 @@ export function getProject(slug: string): Project {
   const project = projects.find((p) => p.slug === slug);
   if (!project) throw new Error(`No project with slug "${slug}"`);
   return project;
-}
-
-/** The project after this one, wrapping round to the first. */
-export function nextProject(slug: string): Project {
-  const i = projects.findIndex((p) => p.slug === slug);
-  return projects[(i + 1) % projects.length];
 }

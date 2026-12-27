@@ -12,10 +12,11 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "social-images": "node scripts/make-social-images.mjs",
+    "social-images": "node scripts/make-social-images.mjs && node scripts/make-icons.mjs",
     "strip-photo-metadata": "node scripts/strip-photo-metadata.mjs",
     "check-data": "node scripts/check-gold-data.mjs",
     "check-previews": "node scripts/check-social-previews.mjs",
+    "check-carousel": "node scripts/check-carousel.mjs",
     "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {

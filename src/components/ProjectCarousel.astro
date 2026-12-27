@@ -17,17 +17,7 @@ const arrow = "carousel-arrow";
 ---
 
 <section class="carousel" aria-labelledby="more-projects" data-carousel>
-  <div class="flex items-center justify-between gap-4">
-    <h2 id="more-projects" class="label m-0 font-normal min-[860px]:text-[14px]">More projects</h2>
-    <div class="flex gap-2" data-carousel-controls hidden>
-      <button type="button" class={arrow} data-step="-1" aria-label="Previous project" aria-controls="more-projects-list">
-        <span aria-hidden="true">←</span>
-      </button>
-      <button type="button" class={arrow} data-step="1" aria-label="Next project" aria-controls="more-projects-list">
-        <span aria-hidden="true">→</span>
-      </button>
-    </div>
-  </div>
+  <h2 id="more-projects" class="carousel-heading label m-0 font-normal min-[860px]:text-[14px]">More projects</h2>
 
   <ul id="more-projects-list" class="carousel-track" tabindex="0" aria-label="Projects. Use the left and right arrow keys to move.">
     {
@@ -42,6 +32,9 @@ const arrow = "carousel-arrow";
             >
               <img src={socialImage(project).path} alt="" width="1200" height="630" loading="lazy" decoding="async" draggable="false" />
               <span class="carousel-title">{project.title}</span>
+              <span class="carousel-caption">
+                {project.caseStudy.preview.name} · {project.caseStudy.preview.caption}
+              </span>
             </a>
           ) : (
             // No page yet, so no preview image and no link.
@@ -54,8 +47,24 @@ const arrow = "carousel-arrow";
       ))
     }
   </ul>
+
+  {/* Under the cards: previous, where you are (left is previous, right is next), next. */}
+  <div class="carousel-controls" data-carousel-controls hidden>
+    <button type="button" class={arrow} data-step="-1" aria-label="Previous project" aria-controls="more-projects-list">
+      <span aria-hidden="true">←</span>
+    </button>
+    <span class="carousel-dots" aria-hidden="true">
+      <span></span>
+      <span data-current></span>
+      <span></span>
+    </span>
+    <button type="button" class={arrow} data-step="1" aria-label="Next project" aria-controls="more-projects-list">
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
 </section>
 
 <script>
+  import "../scripts/card-zoom";
   import "../scripts/project-carousel";
 </script>

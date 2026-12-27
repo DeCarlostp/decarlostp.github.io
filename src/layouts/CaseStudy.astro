@@ -7,7 +7,7 @@ import ProjectCarousel from "../components/ProjectCarousel.astro";
 import ScreenshotSlot from "../components/ScreenshotSlot.astro";
 import VideoSlot from "../components/VideoSlot.astro";
 import ZoomImage from "../components/ZoomImage.astro";
-import { nextProject, type Project } from "../data/projects";
+import type { Project } from "../data/projects";
 import { socialImage } from "../lib/social-image";
 
 interface Props {
@@ -16,7 +16,6 @@ interface Props {
 
 const { project } = Astro.props;
 const study = project.caseStudy!;
-const next = nextProject(project.slug);
 const preview = socialImage(project);
 // Photos live in src/assets/<slug>/. Each one needs an entry (with alt text) in
 // projects.ts, and each entry needs a file; the build fails otherwise. With no
@@ -53,15 +52,15 @@ const sectionLabel = "label m-0 font-normal min-[860px]:text-[14px]";
 const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] min-[860px]:gap-10";
 ---
 
-<Base title={project.title} description={project.summary} type="article" image={preview.path} imageAlt={preview.alt} accent={project.accent}>
+<Base router title={project.title} description={project.summary} type="article" image={preview.path} imageAlt={preview.alt} accent={project.accent}>
   <div class="mx-auto flex max-w-[1080px] flex-col gap-14 px-5 pt-7 pb-24 sm:px-8 min-[860px]:gap-[72px]">
-    <a href="/#work" class="self-start text-[15px] text-silver hover:text-text">
+    <a href="/#work" data-astro-reload class="self-start text-[15px] text-silver hover:text-text">
       <span aria-hidden="true">← </span>All work
     </a>
 
     <main id="main" class="flex flex-col gap-14 min-[860px]:gap-[72px]">
       <article class="contents">
-        <header class="-mt-6 flex flex-col gap-6 min-[860px]:-mt-8">
+        <header data-hero class="-mt-6 flex flex-col gap-6 min-[860px]:-mt-8">
           <p class="hero-label">{study.kicker}</p>
           <h1 class="m-0 text-balance text-[40px] leading-[1.05] font-normal tracking-[-0.035em] min-[860px]:text-[64px]">
             {project.title}
@@ -327,31 +326,6 @@ const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(
       </article>
 
       <ProjectCarousel current={project.slug} />
-
-      <nav aria-label="Next project">
-        {
-          next.links.caseStudy ? (
-            <a
-              href={next.links.caseStudy}
-              class="btn"
-            >
-              Next: {next.title} <span aria-hidden="true">→</span>
-            </a>
-          ) : (
-            <div class="flex flex-col items-start gap-3">
-              <p class="m-0 text-[15px] text-silver">
-                Next: {next.title}. Case study coming soon.
-              </p>
-              <a
-                href="/#work"
-                class="btn"
-              >
-                See all work <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          )
-        }
-      </nav>
     </main>
   </div>
 </Base>

@@ -6,18 +6,10 @@ const DURATION = 320;
 const EASING = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-const dialog = document.createElement("dialog");
-dialog.className = "zoom";
-dialog.innerHTML = `
-  <div class="zoom-dim"></div>
-  <img class="zoom-image" alt="" />
-  <button type="button" class="zoom-close" aria-label="Close image">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-  </button>`;
-document.body.append(dialog);
-const dim = dialog.querySelector<HTMLElement>(".zoom-dim")!;
-const image = dialog.querySelector<HTMLImageElement>(".zoom-image")!;
-const closeButton = dialog.querySelector<HTMLElement>(".zoom-close")!;
+let dialog: HTMLDialogElement;
+let dim: HTMLElement;
+let image: HTMLImageElement;
+let closeButton: HTMLElement;
 
 let trigger: HTMLButtonElement | undefined;
 let thumb: HTMLImageElement | undefined;
@@ -82,30 +74,55 @@ async function close() {
   dialog.close();
 }
 
-// Runs however the dialog closed, including when the browser closes it by itself.
-dialog.addEventListener("close", () => {
-  for (const part of [dim, image, closeButton]) part.getAnimations().forEach((animation) => animation.cancel());
-  document.documentElement.style.overflow = "";
-  document.documentElement.style.paddingRight = "";
-  if (thumb) thumb.style.visibility = "";
-  trigger?.focus({ preventScroll: true });
-  image.removeAttribute("src");
+/** The router swaps the body, dialog and all, so each page gets its own. */
+function setUp() {
+  const links = document.querySelectorAll<HTMLAnchorElement>("a[data-zoom]");
+  if (!links.length) return;
   trigger = thumb = undefined;
   closing = false;
-});
-dialog.addEventListener("cancel", (event) => {
-  event.preventDefault();
-  void close();
-});
-dialog.addEventListener("click", () => void close());
 
-for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-zoom]")) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = link.className;
-  button.setAttribute("aria-label", `Zoom in: ${link.dataset.zoom}`);
-  button.setAttribute("aria-haspopup", "dialog");
-  Object.assign(button.dataset, link.dataset, { full: link.href });
-  button.addEventListener("click", () => open(button));
-  link.replaceWith(button);
+  dialog = document.createElement("dialog");
+  dialog.className = "zoom";
+  dialog.innerHTML = `
+    <div class="zoom-dim"></div>
+    <img class="zoom-image" alt="" />
+    <button type="button" class="zoom-close" aria-label="Close image">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+    </button>`;
+  document.body.append(dialog);
+  dim = dialog.querySelector<HTMLElement>(".zoom-dim")!;
+  image = dialog.querySelector<HTMLImageElement>(".zoom-image")!;
+  closeButton = dialog.querySelector<HTMLElement>(".zoom-close")!;
+
+  // Runs however the dialog closed, including when the browser closes it by itself.
+  dialog.addEventListener("close", () => {
+    for (const part of [dim, image, closeButton]) part.getAnimations().forEach((animation) => animation.cancel());
+    document.documentElement.style.overflow = "";
+    document.documentElement.style.paddingRight = "";
+    if (thumb) thumb.style.visibility = "";
+    trigger?.focus({ preventScroll: true });
+    image.removeAttribute("src");
+    trigger = thumb = undefined;
+    closing = false;
+  });
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    void close();
+  });
+  dialog.addEventListener("click", () => void close());
+
+  for (const link of links) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = link.className;
+    button.setAttribute("aria-label", `Zoom in: ${link.dataset.zoom}`);
+    button.setAttribute("aria-haspopup", "dialog");
+    Object.assign(button.dataset, link.dataset, { full: link.href });
+    button.addEventListener("click", () => open(button));
+    link.replaceWith(button);
+  }
 }
+
+setUp();
+// A set-up page has buttons where the links were, so running twice does nothing.
+document.addEventListener("astro:page-load", setUp);

@@ -239,10 +239,42 @@
     container-type: inline-size;
   }
 
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 8px;
+  }
+
+  .carousel-controls[hidden] {
+    display: none;
+  }
+
+  .carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .carousel-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-label);
+  }
+
+  /* Bigger as well as gold, so it doesn't rest on colour alone. */
+  .carousel-dots span[data-current] {
+    width: 10px;
+    height: 10px;
+    background: var(--color-accent);
+  }
+
   .carousel-arrow {
     width: 44px;
     height: 44px;
-    border: 1px solid var(--color-outline);
+    border: 1px solid var(--color-silver);
     border-radius: var(--radius-card);
     background: transparent;
     color: var(--color-text);
@@ -250,29 +282,29 @@
   }
 
   .carousel-arrow:hover {
-    border-color: var(--color-silver);
+    background: var(--color-card);
   }
 
   .carousel-track {
-    --slide: 76cqi;
+    --slide: 82cqi;
     position: relative;
     display: flex;
-    gap: 16px;
+    gap: 2cqi;
     margin: 8px 0 0;
-    /* Room for the focus ring, which the scroll box would otherwise cut off. */
-    padding: 8px;
+    /* Centres the first and last cards, with the neighbour showing at the edge. */
+    padding: 8px 9cqi;
     list-style: none;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 8px;
   }
 
   .carousel-slide {
     position: relative;
     display: flex;
+    align-items: flex-start;
     flex: 0 0 var(--slide);
-    scroll-snap-align: start;
+    scroll-snap-align: center;
   }
 
   .carousel-card {
@@ -288,10 +320,21 @@
     height: auto;
   }
 
+  /* The image already shows the title, too small to read on a phone. So phones get a
+     caption to read, and the title is left for screen readers. */
   .carousel-title {
-    padding: 12px 16px 16px;
-    font-size: 17px;
-    line-height: 1.35;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .carousel-caption {
+    padding: 10px 12px 12px;
+    font-size: 14px;
+    line-height: 1.4;
   }
 
   a.carousel-card:hover {
@@ -302,20 +345,30 @@
     outline-color: var(--color-accent);
   }
 
+  /* Every slide in the same place; the script moves the card inside each one. */
   .is-cover .carousel-track {
+    display: grid;
+    justify-content: center;
+    align-items: start;
     gap: 0;
     padding: 16px 0;
-    /* Lets the first and last slides reach the middle. */
-    padding-inline: calc(50cqi - var(--slide) / 2);
-    scroll-padding-inline: 0;
-    scrollbar-width: none;
+    overflow: clip;
+    /* Sideways is the carousel's; up, down and pinching stay the page's. */
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .is-cover .carousel-slide {
-    scroll-snap-align: center;
+    grid-area: 1 / 1;
+    width: var(--slide);
+    pointer-events: none;
   }
 
-  /* The slide stays put for scroll-snap; only the card inside it is turned. */
+  .is-cover .carousel-card {
+    pointer-events: auto;
+  }
+
   .is-cover .carousel-card {
     transform: translateX(var(--x, 0px)) perspective(900px) rotateY(var(--turn, 0deg)) scale(var(--size, 1));
   }
@@ -329,9 +382,54 @@
     border-top-color: var(--color-silver);
   }
 
+  /* Phones: the track runs to the screen edges, past the page's 20px or 32px gutters. */
+  @media (max-width: 767.98px) {
+    .carousel {
+      margin-inline: -20px;
+    }
+
+    .carousel-heading {
+      padding-inline: 20px;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 767.98px) {
+    .carousel {
+      margin-inline: -32px;
+    }
+
+    .carousel-heading {
+      padding-inline: 32px;
+    }
+  }
+
   @media (min-width: 768px) {
     .carousel-track {
       --slide: min(420px, 52cqi);
+      gap: 16px;
+      padding-inline: 8px;
+      scroll-padding-inline: 8px;
+    }
+
+    .carousel-slide {
+      align-items: stretch;
+      scroll-snap-align: start;
+    }
+
+    .carousel-title {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+      padding: 12px 16px 16px;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    .carousel-caption {
+      display: none;
     }
   }
 
@@ -352,6 +450,74 @@
   }
 }
 
+/* Moving between case studies (scripts/card-zoom.ts). The page crossfades. From the front
+   card, its image also grows into the next page's header, like the image zoom: same time,
+   same easing. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The image keeps its shape as it grows to the header's width, then gives way to the header.
+   One has almost gone before the other arrives, so their words don't read on top of each other. */
+::view-transition-group(case-hero) {
+  animation-duration: 420ms;
+}
+
+::view-transition-old(case-hero) {
+  mix-blend-mode: normal;
+  animation: zoom-out-of 420ms linear both;
+}
+
+::view-transition-new(case-hero) {
+  mix-blend-mode: normal;
+  animation: zoom-into 420ms linear both;
+}
+
+@keyframes zoom-out-of {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes zoom-into {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Browsers without the API: Astro's router sets these around the swap. */
+html[data-astro-transition-fallback="old"] body {
+  animation: page-out 120ms ease-in both;
+}
+
+html[data-astro-transition-fallback="new"] body {
+  animation: page-in 160ms ease-out both;
+}
+
 /* CSS motion stops here. The image zoom is scripted and only fades (scripts/image-zoom.ts). */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -361,5 +527,18 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Pages still fade, and only fade. Astro's own rule would cut between them. */
+  html::view-transition-old(root) {
+    animation: page-out 160ms ease both !important;
+  }
+
+  html::view-transition-new(root) {
+    animation: page-in 160ms ease both !important;
+  }
+
+  html[data-astro-transition-fallback] body {
+    animation-duration: 120ms !important;
   }
 }
