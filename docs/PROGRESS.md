@@ -9,6 +9,7 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
   This file stays the record of each pull request.
 - Entries before today are written from the commits, pull requests and this file. Reasons the
   repo doesn't state are marked as inferred.
+- Today's entry includes the first draft of the plan for the remaining work.
 - No page, script or style changed.
 
 ## 27/12/2026 · Brief WEB-17: carousel fixes

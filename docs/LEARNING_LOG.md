@@ -38,6 +38,38 @@ already know terms like *ruleset* or *squash merge*. This log explains them.
   screenshots and "What I learned".
 - Not yet checked: Safari, Firefox, a real phone and a screen reader for the newest carousel.
 
+### The first plan
+
+**What changed.** The remaining work now has a plan: 32 open tasks in five phases, after a
+Phase 0 that holds the work already done. This is the first draft, and Carlos hasn't reviewed
+it yet.
+
+| Phase | Estimated hours |
+|---|---|
+| 1. Accurate and explainable | 48 |
+| 2. Videos | 34 |
+| 3. Complete case studies | 31 |
+| 4. Motion and polish | 37 |
+| 5. Keep it true | 18 |
+
+That's 168 hours, or about 202 with a 20% buffer. At 10 hours a week it finishes around
+20/05/2027. The hours are Claude's estimates and the pace is a placeholder, so the date will
+move once real hours are logged. See [[#Estimate and buffer]].
+
+**Why this order.** The site is already public, so making it accurate and being able to
+explain it come first. Videos are next because every case study has an empty video slot.
+
+**Decisions**
+
+- Each open question is a task of its own, placed before the work that needs it. Still open:
+  the finals photo, video format and hosting, what the private Kitchen project may show, which
+  ANZ design to show, how much motion to add, and how to keep figures current.
+- The two ANZ tasks are marked blocked, because they wait for the revised escrow design. They
+  still count in the forecast.
+- Dropped tasks will stay on the list, marked as dropped, so the history isn't lost.
+- Claude suggested three tasks that weren't in the brief: security hardening for both repos,
+  browser checks on every pull request, and a [[#Content security policy]].
+
 ---
 
 ## 27/12/2026: New look, preview images and a project carousel
@@ -274,6 +306,12 @@ Moving to another page by swapping the content, without the browser loading a wh
 It allows smooth transitions, but scripts that expected a fresh load must be told when a page
 arrives and leaves. The case studies do this with Astro's `<ClientRouter />`.
 
+### Content security policy
+
+A list a page gives the browser, saying where scripts, images and other content may come from.
+If an attacker slips in a script from somewhere else, the browser refuses to run it. Usually
+shortened to CSP. It's planned here, not in place yet. Related: [[#Supply chain]].
+
 ### Continuous deployment
 
 Every approved change is published automatically. Here a merge to `main` starts `deploy.yml`,
@@ -302,6 +340,12 @@ The Kitchen page explains the design of a private app without saying where it ru
 
 Named values for colours, fonts and spacing, such as `accent` for gold. Pages use the name, so
 changing the value once changes it everywhere. Related: [[#Single source of truth]].
+
+### Estimate and buffer
+
+An estimate is a guess at the work you can see. The buffer is extra time for what you can't.
+Comparing actual hours with estimates on finished tasks shows how far off the guesses run, and
+the forecast can then use that instead of the buffer.
 
 ### Git history
 
