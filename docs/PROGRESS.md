@@ -2,6 +2,15 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 30/12/2026 · Learning log
+
+- **`docs/LEARNING_LOG.md`** explains the project's history for study: what changed, why, what
+  was decided and what it taught, with a list of concepts. It's plain Markdown for Obsidian.
+  This file stays the record of each pull request.
+- Entries before today are written from the commits, pull requests and this file. Reasons the
+  repo doesn't state are marked as inferred.
+- No page, script or style changed.
+
 ## 27/12/2026 · Brief WEB-17: carousel fixes
 
 - **No "Next" button.** The cards under "More projects" are the way on. By keyboard, Tab
