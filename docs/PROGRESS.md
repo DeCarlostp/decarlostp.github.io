@@ -8,7 +8,8 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
   projects that prove it, the Databricks project, the route, credentials, About and contact.
 - **New Work page** at `/work`, with a list view at `/work/list`. The chart has five islands.
   Picking one opens its details and the boat sails over. The phone layout is one column.
-- **Headings** on these pages use Archivo, self-hosted and 90KB. Case studies haven't changed.
+- **Headings** on these pages use Archivo, self-hosted and 90KB. On the case studies, only
+  "All work" changed: it opens the chart.
 - **Copy checked against the case studies.** The canvas draft went further than they do in some
   places, so the site says less. deCarlos Kitchen isn't described as reading receipts with AI,
   and the settlement concept doesn't mention sealed records or a four-phase plan.
@@ -20,6 +21,16 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 - Not checked: Safari, Firefox, a real phone or a screen reader.
 - Still to do: the boat intro, the boat from the original logo file, the icons, the LinkedIn
   and GitHub banners, and the case study redesign.
+
+## 01/01/2027 · Brief WEB-18: contact on case studies, underlined source links
+
+The two P1 issues from the design review (`docs/reviews/impeccable-2027-01-01.md`, in #24).
+
+- **Name and contact on every case study.** A row above "← All work" has the name (to the
+  home page), Get in touch (to the contact card on the home page), LinkedIn and GitHub.
+- **Source links on the Databricks page.** "CC BY 4.0" and "SOURCES.md" are underlined, so
+  they no longer differ from the sentence around them by colour alone.
+- Not checked: Safari, Firefox, a real phone or a screen reader.
 
 ## 27/12/2026 · Brief WEB-17: carousel fixes
 
