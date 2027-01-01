@@ -100,8 +100,9 @@ export async function checkPreviews(dist) {
     if (!image) continue;
     const problem = await imageProblem(dist, image, accent);
     if (problem) report(problem);
-    // The 404 page shares the home image. Case studies can't share one with any page.
-    if (usedBy.has(image) && page.startsWith("work/")) report(`has the same og:image as ${usedBy.get(image)}`);
+    // The 404 page, the chart and the list share the home image. Case studies can't share one with any page.
+    const isCaseStudy = page.startsWith("work/") && !["work/index.html", "work/list/index.html"].includes(page);
+    if (usedBy.has(image) && isCaseStudy) report(`has the same og:image as ${usedBy.get(image)}`);
     usedBy.set(image, page);
   }
   return { pages: pages.length, problems };

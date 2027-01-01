@@ -22,6 +22,7 @@ const pairs = [
   ["bg", "accent"], // button
   ["bg", "accent-hover"],
   ["bg", "text"], // skip link
+  ["bg", "silver"], // the chosen view on the Work pages
   ["text", "line"], // chart tooltip
   ["silver", "line"],
   ["text", "outline"], // selected text
@@ -41,6 +42,12 @@ test("the size bands get darker step by step and stand out from the card", () =>
   const bands = [1, 2, 3, 4, 5].map((n) => token(`--color-band-${n}`));
   bands.slice(1).forEach((band, i) => assert.ok(contrast(bands[i], band) >= 1.3, `bands ${i + 1} and ${i + 2} are too close`));
   assert.ok(contrast(bands[4], token("--color-card")) >= 3);
+});
+
+test("the chart's marks stand out from the page and the islands", () => {
+  for (const n of [1, 2, 3, 4, 5]) {
+    for (const ground of ["bg", "card"]) assert.ok(contrast(token(`--color-mark-${n}`), token(`--color-${ground}`)) >= 3);
+  }
 });
 
 const files = (dir) =>

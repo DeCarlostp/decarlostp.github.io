@@ -1,13 +1,25 @@
 ---
 import { profile } from "../data/profile";
+import BoatMark from "./BoatMark.astro";
+
+interface Props {
+  /** The page this header is on. */
+  current?: "work";
+}
+const { current } = Astro.props;
 ---
 
-<nav aria-label="Main" class="flex flex-wrap items-center justify-between gap-4">
-  <a href="/" class="flex items-center gap-2.5 text-[17px] font-medium tracking-[-0.01em] text-text hover:text-accent">
-    <span aria-hidden="true" class="size-2.5 rounded-full bg-accent"></span>{profile.name}</a>
-  <ul class="m-0 flex list-none gap-7 p-0 text-[15px]">
-    <li><a href="/#work" class="text-silver hover:text-text">Work</a></li>
-    <li><a href="/#about" class="text-silver hover:text-text">About</a></li>
-    <li><a href="/#contact" class="text-silver hover:text-text">Contact</a></li>
-  </ul>
-</nav>
+<header class="border-b border-line">
+  <nav aria-label="Main" class="wrap flex items-center justify-between gap-3 py-4 min-[860px]:py-7">
+    <a href="/" class="flex items-center gap-2 text-[16px] font-medium text-text hover:text-accent sm:gap-3">
+      <BoatMark size={34} />{profile.name}</a>
+    <ul class="m-0 flex list-none items-center gap-4 p-0 text-[15px] sm:gap-8">
+      <li>
+        <a href="/work" aria-current={current === "work" ? "true" : undefined} class:list={["inline-block py-2 hover:text-text", current === "work" ? "text-text" : "text-silver"]}>Work</a>
+      </li>
+      {/* No room beside the button on a phone. The name links to the same page. */}
+      <li class="max-[479px]:hidden"><a href="/#about" class="inline-block py-2 text-silver hover:text-text">About</a></li>
+      <li><a href={`mailto:${profile.email}`} class="btn max-[479px]:px-3.5 max-[479px]:py-2.5 max-[479px]:text-[14px]">Get in touch</a></li>
+    </ul>
+  </nav>
+</header>

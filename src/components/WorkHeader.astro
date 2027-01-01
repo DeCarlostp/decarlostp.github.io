@@ -1,0 +1,49 @@
+---
+// The top of both Work pages: title, Chart/List switch and what the marks mean.
+import type { Mark as MarkName } from "../data/projects";
+import Mark from "./Mark.astro";
+
+interface Props {
+  view: "chart" | "list";
+  intro: string;
+}
+const { view, intro } = Astro.props;
+
+const views = [
+  { id: "chart", label: "Chart", href: "/work" },
+  { id: "list", label: "List", href: "/work/list" },
+];
+const legend: { mark: MarkName; label: string }[] = [
+  { mark: "built", label: "Built and running" },
+  { mark: "team", label: "Team project" },
+  { mark: "concept", label: "Concept" },
+];
+---
+
+<header class="wrap flex flex-wrap items-end justify-between gap-8 pt-12 pb-8 min-[860px]:flex-nowrap min-[860px]:pt-[72px] min-[860px]:pb-10">
+  <div class="flex max-w-[640px] flex-col gap-4">
+    <h1 class="display text-[40px] leading-none min-[860px]:text-[56px]">The work</h1>
+    <p class="m-0 text-[17px] leading-[1.55] text-silver min-[860px]:text-[18px]">{intro}</p>
+  </div>
+  <div class="flex flex-col gap-4 min-[860px]:shrink-0 min-[860px]:items-end">
+    <nav aria-label="View" class="flex gap-1 self-start rounded-card border border-outline p-1 min-[860px]:self-end">
+      {
+        views.map(({ id, label, href }) => (
+          <a
+            href={href}
+            aria-current={id === view ? "page" : undefined}
+            class:list={[
+              "inline-flex h-10 items-center rounded-[6px] px-[18px] text-[14px] font-medium",
+              id === view ? "bg-silver text-bg" : "text-silver hover:text-text",
+            ]}
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <ul aria-label="What the marks mean" class="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-[13px] text-label">
+      {legend.map(({ mark, label }) => <li class="inline-flex items-center gap-2"><Mark mark={mark} />{label}</li>)}
+    </ul>
+  </div>
+</header>

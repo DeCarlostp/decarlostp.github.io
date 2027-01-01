@@ -43,7 +43,9 @@ Fixed decisions, not open to redesign. `CLAUDE.md` ("Design rules") and the
 tokens in `src/styles/global.css` are the reference:
 
 - Carbon page, deep green cards with a silver edge, a gold accent used rarely.
-- Geist for text, Geist Mono for numbers and labels, headlines at regular weight.
+- Geist for text, Geist Mono for numbers and labels. Archivo at its widest for headings on
+  the home and Work pages; case studies keep Geist at regular weight.
+- The boat made of the initials C, T and P.
 - 8px radius.
 - Project pages may change only the accent token.
 

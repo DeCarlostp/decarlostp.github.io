@@ -1,0 +1,322 @@
+---
+// The chart: five islands down a dotted route. Each island is a button, followed by its details
+// card. Without JavaScript every card shows; src/scripts/chart.ts keeps one open at a time and
+// sails the boat to it. Below 1100px it's one column with a straight route.
+import { route } from "../data/projects";
+import { islands } from "../lib/islands";
+import BoatMark from "./BoatMark.astro";
+import Mark from "./Mark.astro";
+
+/** Distance between islands, and how far down the first one sits, on wide screens. */
+const gap = 350;
+const first = 230;
+const height = first * 2 + gap * (route.length - 1) - 60;
+const stops = route.map((stop, i) => ({
+  ...stop,
+  outline: islands[i % islands.length],
+  left: i % 2 === 0,
+  y: first + gap * i,
+}));
+
+// The route passes each island on its inner side, in an 1136-wide box.
+const line = stops.reduce((d, { left, y }, i) => {
+  const x = left ? 505 : 640;
+  return i === 0 ? `M568 0C568 110 ${x} 130 ${x} ${y}` : `${d}S${x} ${y - gap / 2} ${x} ${y}`;
+}, "");
+const depths = [
+  { x: "15.5%", y: 80, text: "29" },
+  { x: "80%", y: 217, text: "25" },
+  { x: "33%", y: 590, text: "23" },
+  { x: "80%", y: 1500, text: "22" },
+];
+---
+
+<script is:inline>
+  // Before the cards are drawn, so they don't flash open.
+  document.documentElement.classList.add("js");
+</script>
+
+<section aria-label="Chart of projects" class="wrap overflow-x-clip pb-16 min-[860px]:pb-20">
+  <div class="chart" data-chart style={`--height:${height}px;--boat-x:${stops[0].left ? "42.2%" : "54%"};--boat-y:${stops[0].y}px`}>
+    <svg class="chart-route" viewBox={`0 0 1136 ${height}`} preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d={`${line}S568 ${height - 60} 568 ${height}`} vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <div class="chart-depths" aria-hidden="true">
+      {depths.map(({ x, y, text }) => <span style={`left:${x};top:${y}px`}>{text}</span>)}
+    </div>
+
+    <ol>
+      {
+        stops.map((stop, i) => (
+          <li data-stop class:list={[stop.left ? "is-left" : "is-right"]} style={`--y:${stop.y}px`}>
+            <button type="button" class="island" data-island aria-controls={`island-${stop.slug}`}>
+              <svg class="island-shape" viewBox="-180 -115 360 230" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path class="contour-far" d={stop.outline} transform="scale(1.42)" vector-effect="non-scaling-stroke" />
+                <path class="contour-near" d={stop.outline} transform="scale(1.2)" vector-effect="non-scaling-stroke" />
+                <path class="contour" d={stop.outline} vector-effect="non-scaling-stroke" />
+              </svg>
+              <span class="island-number"><Mark mark={stop.mark} color={stop.color} />{stop.number}</span>
+              <span class="island-name">{stop.name}</span>
+              <span class="island-result">{stop.result}</span>
+            </button>
+
+            <article id={`island-${stop.slug}`} class="card details" data-details data-open={i === 0 ? "" : undefined}>
+              <p class="label m-0 flex flex-wrap items-center justify-between gap-x-3 text-[12px]">
+                <span>Island {stop.number} of {String(stops.length).padStart(2, "0")}</span>
+                <span class="inline-flex items-center gap-2"><Mark mark={stop.mark} color={stop.color} />{stop.status}</span>
+              </p>
+              <h2 class="display text-[22px] leading-[1.15] text-balance">{stop.title}</h2>
+              <p class="m-0 text-[15px] leading-[1.55] text-silver">{stop.text}</p>
+              <dl class="m-0 grid grid-cols-3 gap-3 border-y border-line py-3.5 font-mono">
+                {stop.facts.map(({ value, label }) => (
+                  <div class="flex min-w-0 flex-col-reverse justify-end gap-1">
+                    <dt class="text-[12px] leading-[1.35] text-label">{label}</dt>
+                    <dd class="m-0 text-[16px] tracking-[-0.03em]">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="label m-0 text-[12px]">{stop.tech}</p>
+              {stop.note && <p class="m-0 text-[13px] text-silver">{stop.note}</p>}
+              <a href={stop.href} class="btn btn-outline self-start">
+                Read the case study<span class="sr-only">: {stop.name}</span> <span aria-hidden="true" class="text-accent">→</span>
+              </a>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+
+    <span class="chart-boat"><BoatMark size={44} /></span>
+  </div>
+</section>
+
+<script>
+  import "../scripts/chart";
+</script>
+
+<style>
+  .chart {
+    position: relative;
+    isolation: isolate;
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: 0;
+    padding: 0 0 0 60px;
+    list-style: none;
+  }
+
+  /* One column: a straight route down the left, with the boat on it. */
+  .chart::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 21px;
+    width: 2px;
+    background: radial-gradient(circle, var(--color-label) 1px, transparent 1.2px) 0 0 / 2px 11px;
+  }
+
+  .chart-route,
+  .chart-depths {
+    display: none;
+  }
+
+  .chart-boat {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 52px;
+    pointer-events: none;
+    /* Covers the route behind it. */
+    background: var(--color-bg);
+    transform: translateY(calc(var(--boat-column-y, 75px) - 50%));
+    transition: transform 0.9s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  .island {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 180px;
+    padding: 20px 28px;
+    border: 0;
+    border-radius: 48px;
+    background: transparent;
+    color: var(--color-text);
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .island-shape {
+    position: absolute;
+    z-index: -1;
+    inset: 8px 0;
+    width: 100%;
+    height: calc(100% - 16px);
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .contour {
+    fill: var(--color-card);
+    stroke: var(--color-label);
+    stroke-opacity: 0.6;
+    stroke-width: 1.2;
+    transition: stroke-opacity 0.2s ease;
+  }
+
+  .contour-near {
+    stroke: var(--color-line);
+  }
+
+  .contour-far {
+    stroke: var(--color-line);
+    stroke-opacity: 0.6;
+  }
+
+  .island:hover .contour,
+  .island[aria-expanded="true"] .contour {
+    stroke: var(--color-silver);
+    stroke-opacity: 1;
+  }
+
+  .island-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-label);
+  }
+
+  .island-name {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .island-result {
+    max-width: 200px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-label);
+  }
+
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 20px;
+  }
+
+  :global(.js) .details:not([data-open]) {
+    display: none;
+  }
+
+  @media (min-width: 1100px) {
+    .chart {
+      height: var(--height);
+    }
+
+    .chart::before {
+      display: none;
+    }
+
+    ol {
+      display: block;
+      padding: 0;
+    }
+
+    .chart-route {
+      display: block;
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .chart-route path {
+      stroke: var(--color-silver);
+      stroke-opacity: 0.45;
+      stroke-width: 1.5;
+      stroke-dasharray: 2 9;
+      stroke-linecap: round;
+    }
+
+    .chart-depths {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-outline);
+    }
+
+    .chart-depths span {
+      position: absolute;
+    }
+
+    .island {
+      position: absolute;
+      top: var(--y);
+      left: 25.5%;
+      width: 300px;
+      height: 170px;
+      min-height: 0;
+      padding: 0 16px;
+      transform: translate(-50%, -50%);
+    }
+
+    .island-result {
+      max-width: none;
+    }
+
+    .is-right .island {
+      left: 74.8%;
+    }
+
+    .island-shape {
+      inset: 50% auto auto 50%;
+      width: 360px;
+      height: 230px;
+      overflow: visible;
+      transform: translate(-50%, -50%);
+    }
+
+    .details {
+      position: absolute;
+      z-index: 1;
+      top: calc(var(--y) - 200px);
+      right: 0;
+      width: 41%;
+      margin: 0;
+      padding: 24px;
+      box-shadow: 0 24px 60px color-mix(in srgb, var(--color-bg) 70%, transparent);
+    }
+
+    .is-right .details {
+      right: auto;
+      left: 0;
+    }
+
+    .chart-boat {
+      top: var(--boat-y);
+      left: var(--boat-x);
+      background: none;
+      transform: translateY(-50%);
+      transition:
+        left 0.9s cubic-bezier(0.45, 0, 0.2, 1),
+        top 0.9s cubic-bezier(0.45, 0, 0.2, 1);
+    }
+  }
+</style>

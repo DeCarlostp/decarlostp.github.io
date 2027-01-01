@@ -2,6 +2,26 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 01/01/2027 · Brief WEB-19: the boat home page and the chart
+
+- **New home page**, from the boat pathway canvas: name, boat button, what I bring with the
+  projects that prove it, the Databricks project, the route, credentials, About and contact.
+- **New Work page** at `/work`, with a list view at `/work/list`. The chart has five islands.
+  Picking one opens its details and the boat sails over. The phone layout is one column.
+- **Headings** on these pages use Archivo, self-hosted and 90KB. On the case studies, only
+  "All work" changed: it opens the chart.
+- **Copy checked against the case studies.** The canvas draft went further than they do in some
+  places, so the site says less. deCarlos Kitchen isn't described as reading receipts with AI,
+  and the settlement concept doesn't mention sealed records or a four-phase plan.
+- **A few canvas lines are left out** until I confirm them for the public site.
+- **The photo** is a crop of the finals photo already on the Credit Dragon page.
+- **The home page's preview image** has the new line. The icons are still the gold dot.
+- Checked in headless Chromium from 320 to 1280px: no sideways scrolling, the chart by
+  keyboard and tap, reduced motion, and JavaScript off.
+- Not checked: Safari, Firefox, a real phone or a screen reader.
+- Still to do: the boat intro, the boat from the original logo file, the icons, the LinkedIn
+  and GitHub banners, and the case study redesign.
+
 ## 01/01/2027 · Brief WEB-18: contact on case studies, underlined source links
 
 The two P1 issues from the design review (`docs/reviews/impeccable-2027-01-01.md`, in #24).
@@ -420,6 +440,10 @@ The two P1 issues from the design review (`docs/reviews/impeccable-2027-01-01.md
   case study.
 
 ## Lessons
+
+- **WEB-19: closing one card moves the next.** On a phone each island's card opens in the page,
+  so closing the one above pulled the tapped island off screen. The script measures the island
+  before and after, and scrolls by the difference.
 
 - **WEB-17: two owners of one position will fight.** The old loop let the browser animate the
   scroll while the script moved the scroll to re-centre the cards. A quick second press

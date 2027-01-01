@@ -3,17 +3,19 @@
 Mockups for the portfolio site, made on a design canvas. They are the
 reference for the build, not production code.
 
-The colours, type and corners changed in WEB-15. `screens/web-15-home.png` and
-`screens/web-15-case-study.png` show the current look. The older mockups below are
+The home page and the Work pages changed in WEB-19. Their source is the boat pathway
+canvas, and `screens/web-19-*.png` show the build. Case studies still have the WEB-15 look
+(`screens/web-15-case-study.png`) until their redesign. The older mockups below are
 still the reference for layout and copy, but not for colour, weight or radius.
 
 ## What to build
 
-- **Home page: direction B, bento** (`screens/home-b-bento.png`,
-  `source/home-b-bento.dc.html`). A headline, then project tiles that each
-  show something real (the reconciliation lines, the bronze/silver/gold
-  bars, the five-stage flow), a row of real figures, an About tile with the
-  degree progress bar, and a contact card.
+- **Home page** (`screens/web-19-home.png`, `web-19-home-phone.png`). The name in three
+  lines beside the boat button and quick facts, then What I bring, the featured project, the
+  route, credentials, About and the contact block.
+- **The work** (`screens/web-19-chart.png`, `web-19-chart-phone.png`, `web-19-list.png`).
+  Five islands down a dotted route, or the same five as rows.
+- The bento home page (`home-b-bento.*`, `web-15-home.png`) is the old one.
 - **Project pages: the case-study layout** (`screens/project-page-part-1.png`,
   `screens/project-page-part-2.png`, `source/project-page.dc.html`).
   Header and facts, a video slot near the top, then The problem, How it
@@ -40,22 +42,35 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 | `accent` (gold) | `#C9A54C`, hover `#E2C36F` | main button, links, one highlight per section |
 | `line` | `#2A2E2B` | dividers, the other three sides of a card, chart tooltip |
 | `outline` | `#3A3F3C` | outlined buttons, badges, progress track |
-| `medal-bronze`, `medal-gold` | `#A8621C`, `#C9A54C` | Databricks tile bars only, with `silver` |
+| `mark-1` to `mark-5` | `#E0885A` `#6FB3A8` `#D0705E` `#8FA8DE` `#93BF74` | one per project, in route order, on small marks only |
 | `band-1` to `band-5` | `#E3EFE7` `#B4D1BE` `#86B097` `#619273` `#497758` | contract size in charts, smallest to largest |
 
 - **Accent per project.** `accent` in `projects.ts` changes `--accent` on that case study
   and its preview image. The hover shade follows from it. No project sets one yet.
-- **Hero.** Gold dot before the name, a 13px uppercase mono label in gold, the headline,
+- **Case study hero.** A 13px uppercase mono label in gold, the headline,
   silver intro text, a gold main button and an outlined second one. Case studies use
   their kicker as the label.
 - **Stat cards.** Card with the silver edge and a mono number. One per section is gold.
-- Type: **Geist** for text, **Geist Mono** for labels, numbers and stats. Headings are
+- Home and Work headings: **Archivo** at width 125, weight 500. Name 80px / 0.96 (56px on a
+  phone), page title 56px, section headings 36px (28px on a phone).
+- Type: **Geist** for text, **Geist Mono** for labels, numbers and stats. Case study headings are
   weight 400: headline 64px / 1.05 / -0.035em, h2 22-28px. Body 15-20px / 1.5-1.6.
   Text inside diagrams stays in Geist, because the boxes are measured for it.
 - Radius: 8px for every box, button and badge. Dots and flow stages are circles, and a
   bar's ends are 4px.
-- Content width 1240px (home), 1080px (project pages); 32px gutters.
+- Content width 1280px with 72px gutters (home and Work), 1080px with 32px (project pages).
 - Dark theme only. Text contrast at least 4.5:1.
+
+## The chart
+
+- An island is a button: its mark and number, name and one-line result, always visible. The
+  contour lines and depth numbers are decoration.
+- Marks differ by shape as well as colour: dot for built and running, diamond for a team
+  project, ring for a concept.
+- Picking an island opens its details card beside it and moves the boat there in 0.9s. Under
+  `prefers-reduced-motion` the boat is just there. Without JavaScript all five cards show.
+- Below 1100px: one column, a straight route on the left, and the card opens under its island.
+  The island stays under the finger when another card closes.
 
 ## Charts
 
@@ -129,6 +144,7 @@ colour is written in another file under `src/`, or if a pair below drops under 4
   screen, or just its content for text. Still to come: the walkthrough and demo
   videos, the ANZ escrow architecture diagram, the deCarlos Kitchen screenshots and its
   "What I learned".
+- The boat intro is still to come, and so is a boat drawn from the original logo.
 - Every home page figure names its project and links to its page, and the page shows
   the same figure.
 - The ANZ escrow page is a concept design, so it has a status in place of a
