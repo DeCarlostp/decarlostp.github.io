@@ -2,6 +2,16 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 01/01/2027 · Brief WEB-18: contact on case studies, underlined source links
+
+The two P1 issues from the design review (`docs/reviews/impeccable-2027-01-01.md`, in #24).
+
+- **Name and contact on every case study.** A row above "← All work" has the name (to the
+  home page), Get in touch (to the contact card on the home page), LinkedIn and GitHub.
+- **Source links on the Databricks page.** "CC BY 4.0" and "SOURCES.md" are underlined, so
+  they no longer differ from the sentence around them by colour alone.
+- Not checked: Safari, Firefox, a real phone or a screen reader.
+
 ## 27/12/2026 · Brief WEB-17: carousel fixes
 
 - **No "Next" button.** The cards under "More projects" are the way on. By keyboard, Tab
