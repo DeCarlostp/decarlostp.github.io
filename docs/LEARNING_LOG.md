@@ -74,6 +74,61 @@ Steps 1 to 3 are about 31 estimated hours.
   27 hours off, leaving 208.5, or about 250 with the 20% buffer.
 - The plan has no target dates. The tasks get done in order, at whatever pace suits.
 
+### The boat design goes live (WEB-18 and WEB-19)
+
+The new home page and the chart went live the same evening. Pull request [#25](https://github.com/DeCarlostp/decarlostp.github.io/pull/25)
+fixed the two serious issues from the review. [#26](https://github.com/DeCarlostp/decarlostp.github.io/pull/26)
+replaced the home page and added the Work page, which shows the five projects on a chart or in
+a list. Case studies keep their old design for now.
+
+**Decisions**
+
+- Each island on the chart is a real button with its name always showing, so you can use the
+  chart with a keyboard or a touch screen. Nothing depends on hovering with a mouse.
+- The chart and the list are two separate pages, so each has its own link. If JavaScript is
+  off, the chart shows the details of all five projects. See [[#Progressive enhancement]].
+- Each project has its own colour, and its marker also has a shape: a dot for something built,
+  a diamond for a team project and a ring for a concept. You don't need to tell the colours
+  apart to read the chart.
+- Some of the text in the drawing claimed more than the case studies do, so the site says less.
+
+**What we learned**
+
+- On a phone, closing one project's details moved everything below it up, and the island you'd
+  just tapped slid off the screen. The script now measures where the island was and scrolls by
+  the difference.
+- Four pull requests were open at once, and some of them added a note to the same spot in
+  PROGRESS.md. Git can't tell which note should come first, so it stops and asks. We moved one
+  note lower down and the clash went away. See [[#Merge conflict]].
+
+We haven't tried the new pages in Safari or Firefox, on a real phone, or with a screen reader.
+
+### The real logo and the moving boat (WEB-20 and WEB-21)
+
+The boat on the site is now traced from Carlos's original logo, and it's on the browser tab too.
+That's live, from pull request [#27](https://github.com/DeCarlostp/decarlostp.github.io/pull/27).
+
+[#29](https://github.com/DeCarlostp/decarlostp.github.io/pull/29) makes the boat move. It
+was built but not merged when this was written. The initials C, T and P turn into the boat,
+which sails over to the "Navigate my work" button. On the chart, the boat follows the dotted
+route as you scroll, and each project opens when the boat reaches it.
+
+**Decisions**
+
+- The home page headline says what Carlos does, in place of the name. The name stays at the top
+  beside the logo.
+- We had planned to compare two animation libraries, GSAP and Motion, and chose neither. The
+  opening only has to blend one set of points into another, so a small script of our own does
+  it. That's less for visitors to download and one less thing to keep updated. *(Inferred: the
+  repo gives the first reason, not the last two.)* See [[#Supply chain]].
+- Clicking an island still works, for anyone who doesn't want to scroll through the whole chart.
+- The row of projects at the foot of each case study will get a new design in its own pull
+  request. Carlos hasn't picked one yet. It adds 6 hours to the plan, which now has 197.5 left.
+
+**What we learned.** If something opens as you scroll and makes the page longer, everything
+below it moves and the boat loses its place. Each project's details now keep their space from
+the start and fade in. The phone problem above had the same cause.
+
 ---
 
 ## 30/12/2026: Starting this log
@@ -430,6 +485,12 @@ has it. Cancel it and make a new one first, then clean up the history.
 Giving each person or program only the access it needs, so a mistake or a break-in does less
 damage. Here, the job that checks pull requests can only read the repo. The deploy job can also
 publish to GitHub Pages, and that's all.
+
+### Merge conflict
+
+What happens when two branches change the same lines of a file. Git won't guess which version
+you want, so it asks you to choose. You'll get fewer of them if pull requests are small and
+merged soon after they're opened.
 
 ### Open Graph tags
 
