@@ -46,13 +46,33 @@ takes the whole plan from 168 hours to 235.5. See [[#Estimate and buffer]].
   opens it.
 - If a visitor has asked their device for less motion, the opening animation is skipped and
   they see the finished picture. See [[#Progressive enhancement]].
-- The redesign comes before the older phases. Claude chose that order and Carlos hasn't
-  confirmed it. *(Inferred: it avoids polishing or filming pages that are about to change.)*
-- Carlos decided to skip the reference sites for now. The goal is a working version, on the
-  real site, of the design that's already drawn.
+- Still open: the exact headline, the heading font and a new look for the project pages.
+
+### The plan, reordered the same day
+
+Carlos set a clearer goal: get a working version of the drawn design onto the real site. Claude
+then reordered the plan around it.
+
+1. Fix the two serious issues from the review, merge the open pull requests and delete old
+   branches.
+2. Add the new shared styles and the boat logo, and design the phone layout.
+3. Build the home page, then the page that shows the work as a chart or a list.
+4. After that come security hardening, the boat animation, the project pages, checks, videos
+   and the remaining case studies.
+
+Steps 1 to 3 are about 31 estimated hours.
+
+**Decisions**
+
+- The headline, font and boat go live as they're drawn, and Carlos confirms them after seeing
+  them on the real site. Seeing them in place makes the choice easier, and the
+  [[#Design tokens]] keep a later font change small. *(Inferred: the plan records the order,
+  not these reasons.)*
+- Collecting reference sites moves to the end of the list. This goes against the designer's
+  advice to start with them, so the design may need another pass later.
+- Four older tasks were dropped, mostly because the redesign covers the same work. That takes
+  27 hours off, leaving 208.5, or about 250 with the 20% buffer.
 - The plan has no target dates. The tasks get done in order, at whatever pace suits.
-- Still open: the exact headline, the heading font, a new look for the project pages, and
-  whether to drop three older tasks that the redesign covers.
 
 ---
 

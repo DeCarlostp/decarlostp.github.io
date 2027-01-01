@@ -4,8 +4,8 @@ Newest entry at the top. Every PR adds one. What the PRs taught is under [Lesson
 
 ## 01/01/2027 · Learning log: the redesign plan
 
-- `docs/LEARNING_LOG.md` has an entry for the redesign: why it was added and what was
-  decided. It also explains severity levels.
+- `docs/LEARNING_LOG.md` has an entry for the redesign: why it was added, what was
+  decided and the new order of work. It also explains severity levels.
 
 ## 30/12/2026 · Learning log
 
