@@ -2,6 +2,11 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 01/01/2027 · Learning log: the redesign plan
+
+- `docs/LEARNING_LOG.md` has an entry for the redesign: why it was added, what was decided and
+  how it moves the forecast. It also explains severity levels.
+
 ## 30/12/2026 · Learning log
 
 - **`docs/LEARNING_LOG.md`** explains the project's history for study: what changed, why, what

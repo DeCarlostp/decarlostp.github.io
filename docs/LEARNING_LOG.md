@@ -16,6 +16,56 @@ For the technical record of each pull request, see [PROGRESS.md](PROGRESS.md).
 
 ---
 
+## 01/01/2027: A redesign joins the plan
+
+We added a redesign of the site to the plan. That's 20 tasks in five new phases, numbered 6 to
+10: make the design decisions, try them as prototypes, set up the shared styles, build the
+pages, then check the quality. Two are already done, because Carlos has chosen the opening
+animation and the direction for the home page.
+
+The idea is a sea chart. Carlos's initials turn into a boat, and the boat sails between five
+islands, one for each project. Anyone in a hurry can switch to a plain list.
+
+**Why**
+
+- The current design looks too much like other portfolios, with a centred headline, a row of
+  stat cards and grids of matching cards.
+- A design review on the same day found 28 issues, two of them serious. Case studies didn't
+  show a name or a way to get in touch, and two links on the Databricks page could only be told
+  apart from the text by their colour. See [[#Severity levels]].
+- An experienced web designer told Carlos to start from one or two reference sites, and to
+  settle the style, colours, fonts and structure before building anything.
+
+**What it does to the finish date**
+
+| | Before | Now |
+|---|---|---|
+| Hours left | 168 | 235.5 |
+| Forecast finish | about 20/05/2027 | about 17/07/2027 |
+
+The redesign adds 67.5 hours, taking the middle of each estimated range. That accounts for
+nearly all of the move. The other two days are there because the forecast counts from today,
+and the first one was made on 30/12/2026. Both dates still use the placeholder of 10 hours a
+week and the 20% buffer. The redesign on its own should finish around 26/02/2027. See
+[[#Estimate and buffer]].
+
+**Decisions**
+
+- The two serious issues get fixed first, without waiting for the redesign.
+- The chart is optional. The home page has to make sense straight away to someone who never
+  opens it.
+- If a visitor has asked their device for less motion, the opening animation is skipped and
+  they see the finished picture. See [[#Progressive enhancement]].
+- The redesign comes before the older phases. Claude chose that order and Carlos hasn't
+  confirmed it. *(Inferred: it avoids polishing or filming pages that are about to change.)*
+- Still open: the reference sites, the exact headline, the heading font, a new look for the
+  project pages, and whether to drop three older tasks that the redesign covers.
+
+**What we learned.** Adding work to a plan has a price, and recalculating the forecast shows it
+straight away. Here it's about eight weeks.
+
+---
+
 ## 30/12/2026: Starting this log
 
 We started this log and filled in the project's history so far. PROGRESS.md already says what
@@ -412,6 +462,13 @@ pressed the arrows quickly.
 
 Checking that two sets of numbers agree and explaining every difference. Banks do this with
 their accounts. Our chart check does it with the contract totals, down to the cent.
+
+### Severity levels
+
+Labels that say how serious a problem is, so you know what to fix first. Our design review used
+P0 for something that stops a person completing a task, P1 for serious difficulty, P2 for an
+annoyance you can work around, and P3 for polish. Security teams rank weaknesses in a similar
+way, from critical to low.
 
 ### Single source of truth
 
