@@ -2,6 +2,24 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 01/01/2027 · Brief WEB-21: the boat moves
+
+- **Home page intro.** C, T and P draw themselves, turn into the boat and sail to "Navigate my
+  work", leaving a wake that fades. It plays on arrival or reload, for about 4.5 seconds.
+- **New headline.** "I build systems that handle money carefully, and I show the working."
+  replaces my name. The name stays beside the logo in the header.
+- **Header logo.** The boat rocks on a wave on hover or keyboard focus.
+- **The chart follows the scroll.** The boat sails along the dotted route and each project opens
+  as it arrives. Picking an island still works. On a phone, opened projects stay open.
+- **Tab icon.** Only the boat, with no dark square. The home screen icon keeps its background.
+- **No animation library.** The intro only blends one set of points into another, so a small
+  script does it.
+- Reduced motion turns all of this off, and the pages read fully without JavaScript.
+- Checked in headless Chromium from 320 to 1440px: the intro, the chart by scroll and
+  keyboard, sideways scrolling and the carousel checks.
+- Not checked: Safari, Firefox, a real phone or a screen reader.
+- Still to do: the boat on the link preview images and on the LinkedIn and GitHub banners.
+
 ## 01/01/2027 · Brief WEB-20: the original boat logo and the signature
 
 - **The boat is now drawn from my original logo**, in place of the canvas sketch: header, boat
@@ -468,6 +486,10 @@ The two P1 issues from the design review (`docs/reviews/impeccable-2027-01-01.md
   case study.
 
 ## Lessons
+
+- **WEB-21: content that opens on scroll must not change the page's height.** If a card takes up
+  space only once it opens, the page grows while it's being scrolled and the boat's position
+  jumps. Each card now keeps its space and only fades in.
 
 - **WEB-19: closing one card moves the next.** On a phone each island's card opens in the page,
   so closing the one above pulled the tapped island off screen. The script measures the island

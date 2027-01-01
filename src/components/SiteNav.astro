@@ -11,8 +11,8 @@ const { current } = Astro.props;
 
 <header class="border-b border-line">
   <nav aria-label="Main" class="wrap flex items-center justify-between gap-3 py-4 min-[860px]:py-7">
-    <a href="/" class="flex items-center gap-2 text-[16px] font-medium text-text hover:text-accent sm:gap-3">
-      <BoatMark size={34} />{profile.name}</a>
+    <a href="/" class="logo-link flex items-center gap-2 text-[16px] font-medium text-text hover:text-accent sm:gap-3">
+      <BoatMark size={34} water />{profile.name}</a>
     <ul class="m-0 flex list-none items-center gap-4 p-0 text-[15px] sm:gap-8">
       <li>
         <a href="/work" aria-current={current === "work" ? "true" : undefined} class:list={["inline-block py-2 hover:text-text", current === "work" ? "text-text" : "text-silver"]}>Work</a>

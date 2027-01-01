@@ -1,4 +1,4 @@
-// Makes every icon from one SVG, public/favicon.svg: the gold boat on carbon, in the colours of
+// Makes every icon from one SVG, public/favicon.svg: the gold boat on its own, in the colours of
 // src/styles/global.css. Run with "npm run social-images" after changing the colours, then
 // raise the ?v= on the icon links (Base.astro and the manifest below) so browsers fetch them.
 import { writeFile } from "node:fs/promises";
@@ -9,18 +9,22 @@ import { boat } from "../src/lib/boat.mjs";
 import { token } from "../src/lib/design-tokens.mjs";
 
 const out = (name) => fileURLToPath(new URL(`../public/${name}`, import.meta.url));
-const version = "?v=3";
+const version = "?v=4";
 const [bg, accent] = ["--color-bg", "--accent"].map(token);
 
-// Heavier than the logo, so it still shows at 16px.
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${bg}"/><svg x="2.5" y="2.5" width="27" height="27" viewBox="${boat.viewBox}" fill="none" stroke="${accent}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="${boat.hull}${boat.deck}${boat.flag}"/></svg></svg>\n`;
+// Heavier than the logo, so it still shows at 16px, and as big as the tab allows.
+const mark = (x, size) =>
+  `<svg x="${x}" y="${x}" width="${size}" height="${size}" viewBox="110 46 284 284" fill="none" stroke="${accent}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="${boat.hull}${boat.deck}${boat.flag}"/></svg>`;
+const icon = (content) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${content}</svg>\n`;
+const svg = icon(mark(0, 32));
 await writeFile(out("favicon.svg"), svg);
 
 // sharp writes no metadata unless asked to. 72dpi draws the SVG at 32px, so scale that up.
-const draw = (size) => sharp(Buffer.from(svg), { density: (72 * size) / 32 }).resize(size, size);
-// Home screens cut their own corners and show transparency as black, so these fill the square.
+const draw = (size, source = svg) => sharp(Buffer.from(source), { density: (72 * size) / 32 }).resize(size, size);
+// Home screens cut their own corners and show transparency as black, so these keep the carbon
+// background and leave the boat some room.
 for (const [name, size] of [["apple-touch-icon.png", 180], ["icon-192.png", 192], ["icon-512.png", 512]]) {
-  await writeFile(out(name), await draw(size).flatten({ background: bg }).png().toBuffer());
+  await writeFile(out(name), await draw(size, icon(mark(4, 24))).flatten({ background: bg }).png().toBuffer());
 }
 
 // favicon.ico holding a 16px and a 32px PNG (ICO files may embed PNG data as-is).

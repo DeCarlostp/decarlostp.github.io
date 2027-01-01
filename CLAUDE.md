@@ -20,10 +20,16 @@ truth for look, copy and spacing.
 - `src/pages/work/index.astro` and `list.astro`: the Chart and List views, two plain pages
   with a switch between them (`WorkHeader.astro`).
 - `src/components/Chart.astro`: the chart, one column below 1100px. Without JavaScript every
-  card shows; `src/scripts/chart.ts` keeps one open and moves the boat.
+  card shows. `src/scripts/chart.ts` sails the boat along the route as the page scrolls and opens
+  each card as the boat reaches it. Picking an island scrolls there. Cards keep their space
+  while hidden, so the page never changes height.
 - `src/lib/boat.mjs`: the boat's lines, traced from the original logo
-  (`design/source/boat-logo.svg`), in three parts (hull, deck, flag) so the planned intro can
+  (`design/source/boat-logo.svg`), in three parts (hull, deck, flag) so the intro can
   move them. `src/components/BoatMark.astro` and the icons draw from it.
+- `src/scripts/boat-intro.ts`: the home page's opening, on a canvas. C, T and P turn into the
+  boat, which sails to the "Navigate my work" button. It plays on arrival and reload only. No
+  animation library: it only blends two sets of points, so a library would add weight for nothing.
+- `.logo-link` in `global.css`: the boat in the header rocks on a wave on hover and focus.
 - `src/components/SiteFooter.astro`: the deCarlos signature under the contact block.
 - `src/components/SiteNav.astro`, `ContactBlock.astro`, `Mark.astro`: the header, the contact
   block and the dot, diamond or ring that says what a project is.
@@ -65,7 +71,8 @@ truth for look, copy and spacing.
   Every page uses it, so every page gets them.
 - `scripts/make-social-images.mjs`: makes `public/og.png` (1200x630) from the headline.
 - `scripts/make-icons.mjs`: makes `favicon.svg` from the boat, and from it `favicon.ico`,
-  `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `site.webmanifest`. Rerun both
+  `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `site.webmanifest`. The tab icons are
+  transparent; the home screen ones keep the carbon background. Rerun both
   (`npm run social-images`) whenever the headline or the colours change.
 - `src/pages/og/[slug].png.ts` and `src/lib/social-image.ts`: draw each case study's preview
   image at build time from its title and `preview` in `projects.ts`. `preview.line` only
