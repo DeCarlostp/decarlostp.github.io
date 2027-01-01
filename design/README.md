@@ -72,6 +72,12 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 - Below 1100px: one column, a straight route on the left, and the card opens under its island.
   The island stays under the finger when another card closes.
 
+## The boat and the signature
+
+- The boat is the original logo (`source/boat-logo.svg`) as single gold lines: no gradient and
+  no fills. 13 wide on the logo's own scale, 16 under 40px, 22 in the icons.
+- The deCarlos signature, 240px wide in silver, closes the home and Work pages.
+
 ## Charts
 
 - One measure per chart. Single-series bars are silver; size bands use the
@@ -123,9 +129,9 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 
 ## Icons
 
-- A gold dot on carbon. `npm run social-images` makes `favicon.svg` from the tokens, and
+- The gold boat on carbon, drawn heavier than the logo so it shows at 16px. `npm run social-images` makes `favicon.svg` from the tokens, and
   every other icon and `site.webmanifest` from that SVG (`scripts/make-icons.mjs`).
-- Home screen and manifest icons fill their square. Icon links carry `?v=2`: raise it when
+- Home screen and manifest icons fill their square. Icon links carry `?v=3`: raise it when
   an icon changes.
 
 ## Link preview images
@@ -144,7 +150,7 @@ colour is written in another file under `src/`, or if a pair below drops under 4
   screen, or just its content for text. Still to come: the walkthrough and demo
   videos, the ANZ escrow architecture diagram, the deCarlos Kitchen screenshots and its
   "What I learned".
-- The boat intro is still to come, and so is a boat drawn from the original logo.
+- The boat intro is still to come.
 - Every home page figure names its project and links to its page, and the page shows
   the same figure.
 - The ANZ escrow page is a concept design, so it has a status in place of a

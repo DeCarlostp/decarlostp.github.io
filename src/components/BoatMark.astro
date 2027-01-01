@@ -1,26 +1,30 @@
 ---
-// The boat: the initials C (hull), T (deck and mast) and P (flag). Each is its own path so the
-// planned intro can move them. Redraw it here once the original logo file is in the repo.
+// The boat: the initials C (hull), T (deck and mast) and P (flag), from src/lib/boat.mjs.
+// Each is its own path so the planned intro can move them.
+import { boat } from "../lib/boat.mjs";
+
 interface Props {
   size: number;
   class?: string;
 }
 const { size, class: className } = Astro.props;
+// The logo's own weight, a little heavier when it's small.
+const weight = size < 40 ? 16 : 13;
 ---
 
 <svg
   width={size}
   height={size}
-  viewBox="0 0 48 48"
+  viewBox={boat.viewBox}
   fill="none"
   stroke="currentColor"
-  stroke-width="2.4"
+  stroke-width={weight}
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"
   class:list={["shrink-0 text-accent", className]}
 >
-  <path data-part="hull" d="M10 30A14 12 0 0 0 38 30"></path>
-  <path data-part="deck" d="M6 30H42M24 30V8"></path>
-  <path data-part="flag" d="M24 8H28A6 6 0 0 1 28 20H24"></path>
+  <path data-part="hull" d={boat.hull}></path>
+  <path data-part="deck" d={boat.deck}></path>
+  <path data-part="flag" d={boat.flag}></path>
 </svg>
