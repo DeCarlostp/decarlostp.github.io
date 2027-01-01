@@ -76,8 +76,7 @@ Steps 1 to 3 are about 31 estimated hours.
 
 ### The boat design goes live (WEB-18 and WEB-19)
 
-By the end of the day steps 1 to 3 were on the real site, apart from the original logo file and
-clearing out old branches. Pull request [#25](https://github.com/DeCarlostp/decarlostp.github.io/pull/25)
+The new home page and the chart went live the same evening. Pull request [#25](https://github.com/DeCarlostp/decarlostp.github.io/pull/25)
 fixed the two serious issues from the review. [#26](https://github.com/DeCarlostp/decarlostp.github.io/pull/26)
 replaced the home page and added the Work page, which shows the five projects on a chart or in
 a list. Case studies keep their old design for now.
@@ -103,6 +102,32 @@ a list. Case studies keep their old design for now.
   note lower down and the clash went away. See [[#Merge conflict]].
 
 We haven't tried the new pages in Safari or Firefox, on a real phone, or with a screen reader.
+
+### The real logo and the moving boat (WEB-20 and WEB-21)
+
+The boat on the site is now traced from Carlos's original logo, and it's on the browser tab too.
+That's live, from pull request [#27](https://github.com/DeCarlostp/decarlostp.github.io/pull/27).
+
+[#29](https://github.com/DeCarlostp/decarlostp.github.io/pull/29) makes the boat move. It
+was built but not merged when this was written. The initials C, T and P turn into the boat,
+which sails over to the "Navigate my work" button. On the chart, the boat follows the dotted
+route as you scroll, and each project opens when the boat reaches it.
+
+**Decisions**
+
+- The home page headline says what Carlos does, in place of the name. The name stays at the top
+  beside the logo.
+- We had planned to compare two animation libraries, GSAP and Motion, and chose neither. The
+  opening only has to blend one set of points into another, so a small script of our own does
+  it. That's less for visitors to download and one less thing to keep updated. *(Inferred: the
+  repo gives the first reason, not the last two.)* See [[#Supply chain]].
+- Clicking an island still works, for anyone who doesn't want to scroll through the whole chart.
+- The row of projects at the foot of each case study will get a new design in its own pull
+  request. Carlos hasn't picked one yet. It adds 6 hours to the plan, which now has 197.5 left.
+
+**What we learned.** If something opens as you scroll and makes the page longer, everything
+below it moves and the boat loses its place. Each project's details now keep their space from
+the start and fade in. The phone problem above had the same cause.
 
 ---
 
