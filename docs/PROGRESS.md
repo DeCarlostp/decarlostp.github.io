@@ -32,6 +32,22 @@ The two P1 issues from the design review (`docs/reviews/impeccable-2027-01-01.md
   they no longer differ from the sentence around them by colour alone.
 - Not checked: Safari, Firefox, a real phone or a screen reader.
 
+## 01/01/2027 · Learning log: the redesign plan
+
+- `docs/LEARNING_LOG.md` has an entry for the redesign: why it was added, what was
+  decided and the new order of work. It also explains severity levels.
+
+## 30/12/2026 · Learning log
+
+- **`docs/LEARNING_LOG.md`** explains the project's history for study: what changed, why, what
+  was decided and what it taught, with a list of concepts. It's plain Markdown for Obsidian.
+  This file stays the record of each pull request.
+- Entries before today are written from the commits, pull requests and this file. Reasons the
+  repo doesn't state are marked as inferred.
+- Today's entry includes the first draft of the plan for the remaining work.
+- The log goes through the Humanizer skill, and rule 8 in `CLAUDE.md` now says so.
+- No page, script or style changed.
+
 ## 27/12/2026 · Brief WEB-17: carousel fixes
 
 - **No "Next" button.** The cards under "More projects" are the way on. By keyboard, Tab
