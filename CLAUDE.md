@@ -21,8 +21,10 @@ truth for look, copy and spacing.
   with a switch between them (`WorkHeader.astro`).
 - `src/components/Chart.astro`: the chart, one column below 1100px. Without JavaScript every
   card shows; `src/scripts/chart.ts` keeps one open and moves the boat.
-- `src/components/BoatMark.astro`: the boat, in three parts (hull, deck, flag) so the planned
-  intro can move them. It's the canvas drawing until the original logo is in the repo.
+- `src/lib/boat.mjs`: the boat's lines, traced from the original logo
+  (`design/source/boat-logo.svg`), in three parts (hull, deck, flag) so the planned intro can
+  move them. `src/components/BoatMark.astro` and the icons draw from it.
+- `src/components/SiteFooter.astro`: the deCarlos signature under the contact block.
 - `src/components/SiteNav.astro`, `ContactBlock.astro`, `Mark.astro`: the header, the contact
   block and the dot, diamond or ring that says what a project is.
 - `src/layouts/CaseStudy.astro`: the case-study page. A new case study is a
@@ -62,7 +64,7 @@ truth for look, copy and spacing.
 - `src/layouts/Base.astro`: head tags, including Open Graph and Twitter card tags.
   Every page uses it, so every page gets them.
 - `scripts/make-social-images.mjs`: makes `public/og.png` (1200x630) from the headline.
-- `scripts/make-icons.mjs`: makes `favicon.svg`, and from it `favicon.ico`,
+- `scripts/make-icons.mjs`: makes `favicon.svg` from the boat, and from it `favicon.ico`,
   `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `site.webmanifest`. Rerun both
   (`npm run social-images`) whenever the headline or the colours change.
 - `src/pages/og/[slug].png.ts` and `src/lib/social-image.ts`: draw each case study's preview

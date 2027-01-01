@@ -4,6 +4,7 @@ import portrait from "../assets/about/carlos-presenting.jpg";
 import Base from "../layouts/Base.astro";
 import BoatMark from "../components/BoatMark.astro";
 import ContactBlock from "../components/ContactBlock.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import SiteNav from "../components/SiteNav.astro";
 import { profile } from "../data/profile";
 import { getProject, route } from "../data/projects";
@@ -215,4 +216,5 @@ const heading = "display text-[28px] min-[860px]:text-[36px]";
 
     <ContactBlock heading="Let's talk" />
   </main>
+  <SiteFooter />
 </Base>

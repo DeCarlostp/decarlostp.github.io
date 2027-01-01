@@ -1,17 +1,19 @@
-// Makes every icon from one SVG, public/favicon.svg: a gold dot on carbon, in the colours of
+// Makes every icon from one SVG, public/favicon.svg: the gold boat on carbon, in the colours of
 // src/styles/global.css. Run with "npm run social-images" after changing the colours, then
 // raise the ?v= on the icon links (Base.astro and the manifest below) so browsers fetch them.
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { profile } from "../src/data/profile.ts";
+import { boat } from "../src/lib/boat.mjs";
 import { token } from "../src/lib/design-tokens.mjs";
 
 const out = (name) => fileURLToPath(new URL(`../public/${name}`, import.meta.url));
-const version = "?v=2";
+const version = "?v=3";
 const [bg, accent] = ["--color-bg", "--accent"].map(token);
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${bg}"/><circle cx="16" cy="16" r="7" fill="${accent}"/></svg>\n`;
+// Heavier than the logo, so it still shows at 16px.
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${bg}"/><svg x="2.5" y="2.5" width="27" height="27" viewBox="${boat.viewBox}" fill="none" stroke="${accent}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="${boat.hull}${boat.deck}${boat.flag}"/></svg></svg>\n`;
 await writeFile(out("favicon.svg"), svg);
 
 // sharp writes no metadata unless asked to. 72dpi draws the SVG at 32px, so scale that up.

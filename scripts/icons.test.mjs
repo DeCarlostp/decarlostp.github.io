@@ -13,8 +13,13 @@ async function check(input, size) {
   const meta = await sharp(input).metadata();
   assert.deepEqual([meta.format, meta.width, meta.height, hasMetadata(meta)], ["png", size, size, false]);
   const { data, info } = await sharp(input).raw().toBuffer({ resolveWithObject: true });
-  const middle = (size / 2) * (size + 1) * info.channels;
-  assert.deepEqual([...data.subarray(middle, middle + 3)], rgb(token("--accent")), "no gold dot in the middle");
+  // A 16px boat is mostly soft edges, so look for pixels near gold, in each half of the icon.
+  const gold = rgb(token("--accent"));
+  const isGold = (i) => gold.every((c, j) => Math.abs(data[i + j] - c) < 60);
+  const half = data.length / 2;
+  const count = [0, 0];
+  for (let i = 0; i < data.length; i += info.channels) if (isGold(i)) count[i < half ? 0 : 1]++;
+  for (const n of count) assert.ok(n > size * size * 0.01, "no boat on the icon");
   return meta;
 }
 

@@ -2,6 +2,18 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 01/01/2027 · Brief WEB-20: the original boat logo and the signature
+
+- **The boat is now drawn from my original logo**, in place of the canvas sketch: header, boat
+  button, chart and contact block. Its shape and line weight match the file. The flag's pink
+  and blue gradient became plain gold, to stay in the palette.
+- **Icons.** The browser tab and home screen icons are the boat instead of a gold dot.
+- **Case studies** have the boat beside the name too.
+- **Signature.** The home and Work pages end with my deCarlos signature, the compact version.
+- Checked in headless Chromium at 390 and 1280px.
+- Not checked: the new icon in Safari or on a phone's home screen.
+- Still gold dots: the link preview images. The LinkedIn and GitHub banners also need the boat.
+
 ## 01/01/2027 · Brief WEB-19: the boat home page and the chart
 
 - **New home page**, from the boat pathway canvas: name, boat button, what I bring with the
