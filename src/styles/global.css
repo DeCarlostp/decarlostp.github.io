@@ -154,16 +154,16 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .logo-link:is(:hover, :focus-visible) [data-part="water"] {
+    .logo-link:not([data-paused]):is(:hover, :focus-visible, :has(:focus-visible)) [data-part="water"] {
       opacity: 1;
       animation: water-pass 0.9s linear infinite;
     }
 
-    .logo-link:is(:hover, :focus-visible) [data-part="boat"] {
+    .logo-link:not([data-paused]):is(:hover, :focus-visible, :has(:focus-visible)) [data-part="boat"] {
       animation: boat-rock 1.8s ease-in-out infinite;
     }
 
-    .logo-link:is(:hover, :focus-visible) [data-part="flag"] {
+    .logo-link:not([data-paused]):is(:hover, :focus-visible, :has(:focus-visible)) [data-part="flag"] {
       animation: flag-flutter 0.6s ease-in-out infinite alternate;
     }
   }
@@ -353,253 +353,6 @@
     border-color: var(--color-silver);
   }
 
-  /* "More projects" (ProjectCarousel.astro): a plain row that scrolls, until
-     scripts/project-carousel.ts adds .is-cover. */
-  .carousel {
-    container-type: inline-size;
-  }
-
-  .carousel-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 12px;
-  }
-
-  .carousel-controls[hidden] {
-    display: none;
-  }
-
-  /* The route under the cards (drawRoute in project-carousel.ts). Only with the cover flow:
-     a plain row has no front project for the boat to be at. */
-  .carousel-route {
-    display: none;
-  }
-
-  .is-cover .carousel-route {
-    display: block;
-    position: relative;
-    flex: 0 1 380px;
-    min-width: 0;
-    height: 60px;
-    overflow: hidden;
-  }
-
-  .carousel-route svg:not([viewBox]) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    stroke: var(--color-silver);
-    stroke-linecap: round;
-    stroke-width: 1.5;
-    mask-image: linear-gradient(to right, transparent, black 15% 85%, transparent);
-  }
-
-  .carousel-route [data-line] {
-    stroke-opacity: 0.55;
-    stroke-dasharray: 2 9;
-  }
-
-  .carousel-route [data-wake] {
-    stroke-opacity: 0.5;
-  }
-
-  .carousel-stop,
-  .carousel-boat {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: grid;
-  }
-
-  /* Covers the dots behind a ring. */
-  .carousel-stop {
-    padding: 4px;
-    border-radius: 50%;
-    background: var(--color-bg);
-  }
-
-  .carousel-arrow {
-    flex: none;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--color-silver);
-    border-radius: var(--radius-card);
-    background: transparent;
-    color: var(--color-text);
-    cursor: pointer;
-  }
-
-  .carousel-arrow:hover {
-    background: var(--color-card);
-  }
-
-  .carousel-track {
-    --slide: 82cqi;
-    position: relative;
-    display: flex;
-    gap: 2cqi;
-    margin: 8px 0 0;
-    /* Centres the first and last cards, with the neighbour showing at the edge. */
-    padding: 8px 9cqi;
-    list-style: none;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-  }
-
-  .carousel-slide {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    flex: 0 0 var(--slide);
-    scroll-snap-align: center;
-  }
-
-  .carousel-card {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .carousel-card img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* The image already shows the title, too small to read on a phone. So phones get a
-     caption to read, and the title is left for screen readers. */
-  .carousel-title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  /* The same line as on the chart's cards. */
-  .carousel-island {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0 12px;
-    padding: 12px 14px 0;
-    font-size: 12px;
-  }
-
-  .carousel-caption {
-    padding: 4px 14px 14px;
-    font-size: 14px;
-    line-height: 1.4;
-  }
-
-  a.carousel-card:hover {
-    border-color: var(--color-silver);
-  }
-
-  .carousel :focus-visible {
-    outline-color: var(--color-accent);
-  }
-
-  /* Every slide in the same place; the script moves the card inside each one. */
-  .is-cover .carousel-track {
-    display: grid;
-    justify-content: center;
-    align-items: start;
-    gap: 0;
-    padding: 16px 0;
-    overflow: clip;
-    /* Sideways is the carousel's; up, down and pinching stay the page's. */
-    touch-action: pan-y pinch-zoom;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  .is-cover .carousel-slide {
-    grid-area: 1 / 1;
-    width: var(--slide);
-    pointer-events: none;
-  }
-
-  .is-cover .carousel-card {
-    pointer-events: auto;
-  }
-
-  .is-cover .carousel-card {
-    transform: translateX(var(--x, 0px)) perspective(900px) rotateY(var(--turn, 0deg)) scale(var(--size, 1));
-  }
-
-  .is-cover .carousel-card > * {
-    opacity: var(--fade, 1);
-  }
-
-  .is-cover .carousel-card[data-front] {
-    border-color: var(--color-accent);
-    border-top-color: var(--color-silver);
-  }
-
-  /* Phones: the track runs to the screen edges, past the page's 20px or 32px gutters. */
-  @media (max-width: 767.98px) {
-    .carousel {
-      margin-inline: -20px;
-    }
-
-    .carousel-heading,
-    .carousel-controls {
-      padding-inline: 20px;
-    }
-  }
-
-  @media (min-width: 640px) and (max-width: 767.98px) {
-    .carousel {
-      margin-inline: -32px;
-    }
-
-    .carousel-heading {
-      padding-inline: 32px;
-    }
-  }
-
-  @media (min-width: 768px) {
-    .carousel-track {
-      --slide: min(420px, 52cqi);
-      gap: 16px;
-      padding-inline: 8px;
-      scroll-padding-inline: 8px;
-    }
-
-    .carousel-slide {
-      align-items: stretch;
-      scroll-snap-align: start;
-    }
-
-    .carousel-title {
-      position: static;
-      width: auto;
-      height: auto;
-      overflow: visible;
-      clip-path: none;
-      white-space: normal;
-      padding: 6px 16px 18px;
-      font-size: 17px;
-      line-height: 1.35;
-    }
-
-    .carousel-island {
-      padding: 14px 16px 0;
-    }
-
-    .carousel-caption {
-      display: none;
-    }
-  }
-
   .skip-link {
     position: absolute;
     left: 16px;
@@ -617,9 +370,9 @@
   }
 }
 
-/* Moving between case studies (scripts/card-zoom.ts). The page crossfades. From the front
-   card, its image also grows into the next page's header, like the image zoom: same time,
-   same easing. */
+/* Moving between case studies (scripts/card-zoom.ts). The page crossfades. From a card in
+   the mini chart, the card also grows into the next page's header, like the image zoom: same
+   time, same easing. */
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
@@ -627,7 +380,7 @@
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* The image keeps its shape as it grows to the header's width, then gives way to the header.
+/* The card grows to the header's width, then gives way to the header.
    One has almost gone before the other arrives, so their words don't read on top of each other. */
 ::view-transition-group(case-hero) {
   animation-duration: 420ms;

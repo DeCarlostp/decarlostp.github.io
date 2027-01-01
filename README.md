@@ -19,9 +19,9 @@ Needs Node 22.23.4 or later.
 npm ci
 npm run dev        # http://localhost:4321
 npm run check      # type-check
-npm test           # colours, chart data, link previews, metadata, icons and carousel
+npm test           # colours, chart data, link previews, metadata, icons and mini chart
 npm run build      # checks the chart data, builds dist/, then checks the link previews
-npm run check-carousel  # after a build: the carousel in a real browser (needs Playwright)
+npm run check-mini-chart  # after a build: the mini chart in a real browser (needs Playwright)
 ```
 
 ## Where the content lives

@@ -35,7 +35,7 @@ const heading = "display text-[28px] min-[860px]:text-[36px]";
   <SiteNav current="home" />
 
   <main id="main">
-    <div data-hero class="wrap grid grid-cols-1 gap-8 pt-[76px] min-[960px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] min-[960px]:gap-12 min-[960px]:pt-[132px]">
+    <div data-hero class="wrap grid grid-cols-1 gap-8 pt-[68px] min-[960px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] min-[960px]:gap-12 min-[960px]:pt-[120px]">
       <div class="flex flex-col gap-7">
         <h1 class="display text-[34px] leading-[1.08] tracking-[-0.02em] text-balance min-[420px]:text-[38px] min-[1100px]:text-[50px]">
           {profile.headline}
@@ -174,7 +174,6 @@ const heading = "display text-[28px] min-[860px]:text-[36px]";
                 <a href={stop.href} class="group grid grid-cols-[20px_minmax(0,1fr)] gap-x-4 min-[860px]:grid-cols-1 min-[860px]:gap-y-2.5 min-[860px]:pt-2.5">
                   <span aria-hidden="true" class="size-5 rounded-full border-2 bg-bg" style={`border-color:${stop.color}`}></span>
                   <span class="flex flex-col gap-1.5 min-[860px]:gap-2.5">
-                    <span class="label text-[12px]">{stop.number}</span>
                     <span class="text-[17px] leading-[1.3] font-medium underline-offset-4 group-hover:underline">{stop.name}</span>
                     <span class="text-[14px] leading-normal text-label">{stop.result}</span>
                   </span>
@@ -263,6 +262,24 @@ const heading = "display text-[28px] min-[860px]:text-[36px]";
   /* So a boat at z-index -1 is still in front of the page's background. */
   body {
     isolation: isolate;
+  }
+
+  /* The logo is the boat: its place is empty until the boat has dropped in and left again. */
+  [data-header] svg {
+    transition: opacity 0.5s ease;
+  }
+
+  [data-header][data-out] svg {
+    opacity: 0;
+    transition-duration: 0.15s;
+  }
+
+  [data-header][data-paused] svg {
+    opacity: 0.5;
+  }
+
+  .intro [data-header]:not([data-ready]) svg {
+    animation: wait-for-boat 8s step-end both;
   }
 
   /* Behind the text and the cards, except while the letters leave the name. */

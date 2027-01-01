@@ -27,27 +27,27 @@ truth for look, copy and spacing.
 - `src/lib/boat.mjs`: the boat's lines, traced from the original logo
   (`design/source/boat-logo.svg`), in three parts (hull, deck, flag) so the intro can
   move them. `src/components/BoatMark.astro` and the icons draw from it.
-- `src/scripts/home-boat.ts`: the home page's boats. On arrival the initials in the header's name
-  become the boat, which sails to "Navigate my work", and that button appears as it slows. Then
-  about every 30 seconds another boat cruises past. `src/lib/boat-drawing.ts` draws them on a
-  canvas behind the text. The header's pause button stops them (WCAG 2.2.2), so keep it. No
+- `src/scripts/home-boat.ts`: the home page's boats. The initials in the name at the top jump left,
+  become the boat and land with a splash. The first one sails to "Navigate my work", and that button
+  appears as it slows. Later ones go round the page and back into the name from the right.
+  `src/lib/boat-drawing.ts` draws them on a canvas behind the text. Pressing the name pauses and
+  plays them (WCAG 2.2.2). Carlos didn't want a visible pause button, so keep that one. No
   animation library: it only blends two sets of points.
 - `.logo-link` in `global.css`: the boat in the header rocks on a wave on hover and focus.
 - `src/components/SiteFooter.astro`: the deCarlos signature under the contact block.
-- `src/components/SiteNav.astro`, `ContactBlock.astro`, `Mark.astro`: the header, the contact
-  block and the dot, diamond or ring that says what a project is.
+- `src/components/SiteNav.astro`, `ContactBlock.astro`, `Mark.astro`: the centred logo and name at
+  the top (no menu, by Carlos's choice), the contact block and the dot, diamond or ring that says what a project is.
 - `src/layouts/CaseStudy.astro`: the case-study page. A new case study is a
   `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
-- `src/components/ProjectCarousel.astro`: "More projects" at the foot of every case study,
-  from `projects.ts`. A plain scrolling row, which `src/scripts/project-carousel.ts` turns
-  into a cover flow unless reduced motion is on, with the boat and the route under it where the
-  dots were. Its position and looping are in
-  `src/lib/carousel-loop.ts`.
-- `src/scripts/card-zoom.ts`: the front card's image grows into the next page's header.
+- `src/components/MiniChart.astro`: "More projects" at the foot of every case study, from
+  `projects.ts`. A small chart: `src/scripts/mini-chart.ts` sails the boat to where it's dragged,
+  tapped or steered with the arrow keys (a hidden range input), and the nearest island's card opens.
+  Without JavaScript it's a list of cards. Its numbers are in `src/lib/mini-route.ts`.
+- `src/scripts/card-zoom.ts`: the mini chart's open card grows into the next page's header.
   Case studies use Astro's `<ClientRouter />`, so their scripts must also set up again on
   `astro:page-load` and `astro:after-swap`, and clean up on `astro:before-swap`.
-- `scripts/check-carousel.mjs`: `npm run check-carousel` drives the carousel in a browser.
-  Needs Playwright, so CI doesn't run it. Run it after changing the carousel or router.
+- `scripts/check-mini-chart.mjs`: `npm run check-mini-chart` drives the mini chart in a browser.
+  Needs Playwright, so CI doesn't run it. Run it after changing the mini chart or router.
 - `src/components/VideoSlot.astro`: shows a "Coming soon" card until `video.src` is set.
 - `src/components/ScreenshotSlot.astro`: the same idea for a screenshot. Set
   `screenshot.file` and `screenshot.alt` in `projects.ts`.

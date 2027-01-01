@@ -899,7 +899,6 @@ export const route = ["databricks-pipeline", "reconciliation", "credit-dragon", 
       slug,
       title: project.title,
       href: project.links.caseStudy,
-      number: String(i + 1).padStart(2, "0"),
       /** Its colour on the chart, from global.css. */
       color: `var(--color-mark-${i + 1})`,
     };
