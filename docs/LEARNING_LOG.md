@@ -36,18 +36,8 @@ islands, one for each project. Anyone in a hurry can switch to a plain list.
 - An experienced web designer told Carlos to start from one or two reference sites, and to
   settle the style, colours, fonts and structure before building anything.
 
-**What it does to the finish date**
-
-| | Before | Now |
-|---|---|---|
-| Hours left | 168 | 235.5 |
-| Forecast finish | about 20/05/2027 | about 17/07/2027 |
-
-The redesign adds 67.5 hours, taking the middle of each estimated range. That accounts for
-nearly all of the move. The other two days are there because the forecast counts from today,
-and the first one was made on 30/12/2026. Both dates still use the placeholder of 10 hours a
-week and the 20% buffer. The redesign on its own should finish around 26/02/2027. See
-[[#Estimate and buffer]].
+**What it adds.** About 67.5 hours of work, taking the middle of each estimated range. That
+takes the whole plan from 168 hours to 235.5. See [[#Estimate and buffer]].
 
 **Decisions**
 
@@ -58,11 +48,11 @@ week and the 20% buffer. The redesign on its own should finish around 26/02/2027
   they see the finished picture. See [[#Progressive enhancement]].
 - The redesign comes before the older phases. Claude chose that order and Carlos hasn't
   confirmed it. *(Inferred: it avoids polishing or filming pages that are about to change.)*
-- Still open: the reference sites, the exact headline, the heading font, a new look for the
-  project pages, and whether to drop three older tasks that the redesign covers.
-
-**What we learned.** Adding work to a plan has a price, and recalculating the forecast shows it
-straight away. Here it's about eight weeks.
+- Carlos decided to skip the reference sites for now. The goal is a working version, on the
+  real site, of the design that's already drawn.
+- The plan has no target dates. The tasks get done in order, at whatever pace suits.
+- Still open: the exact headline, the heading font, a new look for the project pages, and
+  whether to drop three older tasks that the redesign covers.
 
 ---
 
@@ -101,13 +91,11 @@ everything already finished. This is a first draft that Carlos hasn't reviewed y
 | 4. Motion and polish | 37 |
 | 5. Keep it true | 18 |
 
-That adds up to 168 hours, or about 202 with a 20% buffer. At 10 hours a week, we'd finish
-around 20/05/2027. Claude estimated the hours and the weekly pace is a placeholder, so expect
-the date to move once there are real hours to go on. See [[#Estimate and buffer]].
+That adds up to 168 hours, or about 202 with a 20% buffer for surprises. Claude estimated the
+hours, so expect the real ones to differ. See [[#Estimate and buffer]].
 
 **Why this order.** People can already visit the site, so the first job is to make sure it's
-accurate and that Carlos can explain how it works. Videos come next because every case study
-has an empty space for one.
+accurate. Videos come next because every case study has an empty space for one.
 
 **Decisions**
 
@@ -116,7 +104,7 @@ has an empty space for one.
   Kitchen project may show, which ANZ design to show, how much motion to add, and how to keep
   the figures up to date.
 - Two ANZ tasks are blocked until the revised escrow design is ready. Their hours still count
-  in the forecast.
+  in the total.
 - If we drop a task, it stays on the list marked as dropped, so we can see what changed.
 - Claude suggested three tasks that weren't in the brief: security hardening for both repos,
   browser checks on every pull request, and a [[#Content security policy]].
@@ -409,7 +397,7 @@ change the value once and it changes everywhere. Related: [[#Single source of tr
 
 An estimate is your best guess at how long the work will take. The buffer is extra time for
 the surprises. Once some tasks are finished, you can compare the real hours with the estimates
-and use the difference to forecast the rest.
+and use the difference to improve the remaining ones.
 
 ### Git history
 
