@@ -10,8 +10,8 @@ still the reference for layout and copy, but not for colour, weight or radius.
 
 ## What to build
 
-- **Home page** (`screens/web-19-home.png`, `web-19-home-phone.png`). The name in three
-  lines beside the boat button and quick facts, then What I bring, the featured project, the
+- **Home page** (`screens/web-19-home.png`, `web-19-home-phone.png`). The headline
+  beside the boat button and quick facts, then What I bring, the featured project, the
   route, credentials, About and the contact block.
 - **The work** (`screens/web-19-chart.png`, `web-19-chart-phone.png`, `web-19-list.png`).
   Five islands down a dotted route, or the same five as rows.
@@ -51,7 +51,7 @@ colour is written in another file under `src/`, or if a pair below drops under 4
   silver intro text, a gold main button and an outlined second one. Case studies use
   their kicker as the label.
 - **Stat cards.** Card with the silver edge and a mono number. One per section is gold.
-- Home and Work headings: **Archivo** at width 125, weight 500. Name 80px / 0.96 (56px on a
+- Home and Work headings: **Archivo** at width 125, weight 500. Home headline 50px / 1.08 (34-38px on a
   phone), page title 56px, section headings 36px (28px on a phone).
 - Type: **Geist** for text, **Geist Mono** for labels, numbers and stats. Case study headings are
   weight 400: headline 64px / 1.05 / -0.035em, h2 22-28px. Body 15-20px / 1.5-1.6.
@@ -67,13 +67,21 @@ colour is written in another file under `src/`, or if a pair below drops under 4
   contour lines and depth numbers are decoration.
 - Marks differ by shape as well as colour: dot for built and running, diamond for a team
   project, ring for a concept.
-- Picking an island opens its details card beside it and moves the boat there in 0.9s. Under
-  `prefers-reduced-motion` the boat is just there. Without JavaScript all five cards show.
-- Below 1100px: one column, a straight route on the left, and the card opens under its island.
-  The island stays under the finger when another card closes.
+- The boat follows the dotted route as the page scrolls, with a wake that fades behind it. The
+  nearest island's details card opens beside it, one at a time. Picking an island scrolls
+  the page there, and the boat sails along the route to it.
+- Under `prefers-reduced-motion` the boat is only ever at an island, with no wake. Without
+  JavaScript all five cards show.
+- Below 1100px: one column, a straight route on the left, and the card opens under its island
+  as the boat arrives. Opened cards stay open. With reduced motion all five show.
 
 ## The boat and the signature
 
+- **Intro** (home page, about 4.5s): C, T and P draw themselves, turn into the hull, the deck
+  and mast, and the flag, then the boat sails to "Navigate my work" and its wake fades. The
+  text can be read and clicked throughout. It plays on arrival or reload, not on Back, not
+  from another page of the site and not under `prefers-reduced-motion`.
+- **Header logo:** on hover or focus the boat rocks, a wave passes under it and the flag moves.
 - The boat is the original logo (`source/boat-logo.svg`) as single gold lines: no gradient and
   no fills. 13 wide on the logo's own scale, 16 under 40px, 22 in the icons.
 - The deCarlos signature, 240px wide in silver, closes the home and Work pages.
@@ -129,9 +137,10 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 
 ## Icons
 
-- The gold boat on carbon, drawn heavier than the logo so it shows at 16px. `npm run social-images` makes `favicon.svg` from the tokens, and
+- The gold boat, drawn heavier than the logo so it shows at 16px. `npm run social-images` makes `favicon.svg` from the tokens, and
   every other icon and `site.webmanifest` from that SVG (`scripts/make-icons.mjs`).
-- Home screen and manifest icons fill their square. Icon links carry `?v=3`: raise it when
+- Tab icons have no background. Home screen and manifest icons keep the carbon square,
+  because iPhones fill a transparent icon with black. Icon links carry `?v=4`: raise it when
   an icon changes.
 
 ## Link preview images
@@ -150,7 +159,6 @@ colour is written in another file under `src/`, or if a pair below drops under 4
   screen, or just its content for text. Still to come: the walkthrough and demo
   videos, the ANZ escrow architecture diagram, the deCarlos Kitchen screenshots and its
   "What I learned".
-- The boat intro is still to come.
 - Every home page figure names its project and links to its page, and the page shows
   the same figure.
 - The ANZ escrow page is a concept design, so it has a status in place of a

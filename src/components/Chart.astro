@@ -1,7 +1,7 @@
 ---
 // The chart: five islands down a dotted route. Each island is a button, followed by its details
-// card. Without JavaScript every card shows; src/scripts/chart.ts keeps one open at a time and
-// sails the boat to it. Below 1100px it's one column with a straight route.
+// card. Without JavaScript every card shows; src/scripts/chart.ts sails the boat along the route as the page scrolls and opens
+// each card when it gets there. Below 1100px it's one column with a straight route.
 import { route } from "../data/projects";
 import { islands } from "../lib/islands";
 import BoatMark from "./BoatMark.astro";
@@ -39,7 +39,15 @@ const depths = [
 <section aria-label="Chart of projects" class="wrap overflow-x-clip pb-16 min-[860px]:pb-20">
   <div class="chart" data-chart style={`--height:${height}px;--boat-x:${stops[0].left ? "42.2%" : "54%"};--boat-y:${stops[0].y}px`}>
     <svg class="chart-route" viewBox={`0 0 1136 ${height}`} preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <path d={`${line}S568 ${height - 60} 568 ${height}`} vector-effect="non-scaling-stroke"></path>
+      <path data-route d={`${line}S568 ${height - 60} 568 ${height}`} vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <svg class="chart-wake" data-wake fill="none" aria-hidden="true">
+      <linearGradient id="wake-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="var(--color-silver)" stop-opacity="0.9"></stop>
+        <stop offset="1" stop-color="var(--color-silver)" stop-opacity="0"></stop>
+      </linearGradient>
+      <path stroke="url(#wake-fade)"></path>
+      <path stroke="url(#wake-fade)"></path>
     </svg>
     <div class="chart-depths" aria-hidden="true">
       {depths.map(({ x, y, text }) => <span style={`left:${x};top:${y}px`}>{text}</span>)}
@@ -86,7 +94,7 @@ const depths = [
       }
     </ol>
 
-    <span class="chart-boat"><BoatMark size={44} /></span>
+    <span class="chart-boat" data-boat><BoatMark size={44} /></span>
   </div>
 </section>
 
@@ -135,8 +143,32 @@ const depths = [
     pointer-events: none;
     /* Covers the route behind it. */
     background: var(--color-bg);
-    transform: translateY(calc(var(--boat-column-y, 75px) - 50%));
-    transition: transform 0.9s cubic-bezier(0.45, 0, 0.2, 1);
+    transform: translateY(calc(90px - 50%));
+  }
+
+  /* Placed by the script from here on, by its middle. */
+  .chart.is-live .chart-boat {
+    top: 0;
+    left: 0;
+    transform: translate(22px, 75px) translate(-50%, -50%);
+  }
+
+  .chart-wake {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .chart-wake[data-moving] {
+    opacity: 1;
   }
 
   .island {
@@ -185,7 +217,7 @@ const depths = [
   }
 
   .island:hover .contour,
-  .island[aria-expanded="true"] .contour {
+  .island[data-here] .contour {
     stroke: var(--color-silver);
     stroke-opacity: 1;
   }
@@ -220,8 +252,22 @@ const depths = [
     padding: 20px;
   }
 
+  :global(.js) .details {
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      visibility 0s;
+  }
+
+  /* Hidden, but it keeps its space, so a card opening never moves the page. */
   :global(.js) .details:not([data-open]) {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0s 0.2s;
   }
 
   @media (min-width: 1100px) {
@@ -314,9 +360,6 @@ const depths = [
       left: var(--boat-x);
       background: none;
       transform: translateY(-50%);
-      transition:
-        left 0.9s cubic-bezier(0.45, 0, 0.2, 1),
-        top 0.9s cubic-bezier(0.45, 0, 0.2, 1);
     }
   }
 </style>

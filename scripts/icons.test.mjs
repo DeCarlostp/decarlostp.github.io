@@ -32,13 +32,17 @@ for (const [name, size] of [["apple-touch-icon.png", 180], ["icon-192.png", 192]
   });
 }
 
-test("favicon.ico holds a 16px and a 32px image", async () => {
+test("the tab icons are only the boat, with no background", async () => {
   const ico = readFileSync("public/favicon.ico");
   assert.equal(ico.readUInt16LE(4), 2);
+  assert.doesNotMatch(readFileSync("public/favicon.svg", "utf8"), /<rect/);
   for (const [i, size] of [16, 32].entries()) {
     const entry = 6 + 16 * i;
     const start = ico.readUInt32LE(entry + 12);
-    await check(ico.subarray(start, start + ico.readUInt32LE(entry + 8)), size);
+    const png = ico.subarray(start, start + ico.readUInt32LE(entry + 8));
+    await check(png, size);
+    const corner = await sharp(png).extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
+    assert.equal(corner[3], 0);
   }
 });
 

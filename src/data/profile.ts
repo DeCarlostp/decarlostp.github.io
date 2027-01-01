@@ -3,8 +3,6 @@
 
 export interface Profile {
   name: string;
-  /** The headline on the home page, one line each. */
-  nameLines: string[];
   email: string;
   linkedin: {
     label: string;
@@ -13,7 +11,7 @@ export interface Profile {
   github: { handle: string; url: string };
   /** After the name in the home page's title. */
   label: string;
-  /** Under the name on the home page, and on its preview image. */
+  /** The home page's headline, also on its preview image. */
   headline: string;
   intro: string;
   lookingFor: string;
@@ -28,7 +26,6 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Carlos Torres",
-  nameLines: ["Carlos", "Torres", "Palop"],
   email: "decarlostp@gmail.com",
   linkedin: {
     label: "carlos-tp",

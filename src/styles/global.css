@@ -139,6 +139,63 @@
     color: var(--color-accent-hover);
   }
 
+  /* The header's logo: on hover the boat rocks on a passing wave and its flag catches the wind. */
+  .logo-link [data-part="water"] {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .logo-link [data-part="boat"] {
+    transform-origin: 252px 290px;
+  }
+
+  .logo-link [data-part="flag"] {
+    transform-origin: 252px 121px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-link:is(:hover, :focus-visible) [data-part="water"] {
+      opacity: 1;
+      animation: water-pass 0.9s linear infinite;
+    }
+
+    .logo-link:is(:hover, :focus-visible) [data-part="boat"] {
+      animation: boat-rock 1.8s ease-in-out infinite;
+    }
+
+    .logo-link:is(:hover, :focus-visible) [data-part="flag"] {
+      animation: flag-flutter 0.6s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes water-pass {
+    to {
+      transform: translateX(-80px);
+    }
+  }
+
+  @keyframes boat-rock {
+    0%,
+    100% {
+      transform: none;
+    }
+    25% {
+      transform: translateY(-8px) rotate(-8deg);
+    }
+    75% {
+      transform: translateY(4px) rotate(8deg);
+    }
+  }
+
+  @keyframes flag-flutter {
+    from {
+      transform: none;
+    }
+    to {
+      transform: scaleX(0.8) skewY(-7deg);
+    }
+  }
+
   .icon-btn {
     display: inline-flex;
     align-items: center;

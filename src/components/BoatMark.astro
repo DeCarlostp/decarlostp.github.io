@@ -5,9 +5,11 @@ import { boat } from "../lib/boat.mjs";
 
 interface Props {
   size: number;
+  /** Adds the water that shows when the header's logo is hovered (.logo-link in global.css). */
+  water?: boolean;
   class?: string;
 }
-const { size, class: className } = Astro.props;
+const { size, water, class: className } = Astro.props;
 // The logo's own weight, a little heavier when it's small.
 const weight = size < 40 ? 16 : 13;
 ---
@@ -24,7 +26,11 @@ const weight = size < 40 ? 16 : 13;
   aria-hidden="true"
   class:list={["shrink-0 text-accent", className]}
 >
-  <path data-part="hull" d={boat.hull}></path>
-  <path data-part="deck" d={boat.deck}></path>
-  <path data-part="flag" d={boat.flag}></path>
+  {/* Longer than the boat, so it can slide along by one wave (80) and repeat. */}
+  {water && <path data-part="water" d="M87 322q20 -16 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"></path>}
+  <g data-part="boat">
+    <path data-part="hull" d={boat.hull}></path>
+    <path data-part="deck" d={boat.deck}></path>
+    <path data-part="flag" d={boat.flag}></path>
+  </g>
 </svg>
