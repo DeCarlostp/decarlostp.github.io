@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import Chart from "../../components/Chart.astro";
+import ContactBlock from "../../components/ContactBlock.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import WorkHeader from "../../components/WorkHeader.astro";
+---
+
+<Base displayFont title="The work" description="Five projects in cloud, data and security on one chart, each with its results and a case study.">
+  <SiteNav current="work" />
+  <main id="main">
+    <WorkHeader view="chart" intro="Five projects, in the order I'd walk you through them. Pick an island to see what it is, or switch to the list." />
+    <Chart />
+    <ContactBlock heading="End of the route. Let's talk." />
+  </main>
+</Base>

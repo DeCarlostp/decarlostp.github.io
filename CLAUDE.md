@@ -14,9 +14,17 @@ truth for look, copy and spacing.
 
 ## Layout
 
-- `src/data/profile.ts`: name, contact, degree, about text.
-- `src/data/projects.ts`: one entry per project, its tile and, when it has one,
-  its case study. Pages are built from these files; don't hard-code copy in pages.
+- `src/data/profile.ts`: name, contact and the home page's text.
+- `src/data/projects.ts`: one entry per project, its island on the chart (`chart`) and its
+  case study. `route` at the end sets the order on the chart, the list and the home page. Pages are built from these files; don't hard-code copy in pages.
+- `src/pages/work/index.astro` and `list.astro`: the Chart and List views, two plain pages
+  with a switch between them (`WorkHeader.astro`).
+- `src/components/Chart.astro`: the chart, one column below 1100px. Without JavaScript every
+  card shows; `src/scripts/chart.ts` keeps one open and moves the boat.
+- `src/components/BoatMark.astro`: the boat, in three parts (hull, deck, flag) so the planned
+  intro can move them. It's the canvas drawing until the original logo is in the repo.
+- `src/components/SiteNav.astro`, `ContactBlock.astro`, `Mark.astro`: the header, the contact
+  block and the dot, diamond or ring that says what a project is.
 - `src/layouts/CaseStudy.astro`: the case-study page. A new case study is a
   `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
 - `src/components/ProjectCarousel.astro`: "More projects" at the foot of every case study,
@@ -31,7 +39,7 @@ truth for look, copy and spacing.
 - `src/components/VideoSlot.astro`: shows a "Coming soon" card until `video.src` is set.
 - `src/components/ScreenshotSlot.astro`: the same idea for a screenshot. Set
   `screenshot.file` and `screenshot.alt` in `projects.ts`.
-- `src/components/ZoomImage.astro`: every screenshot and photo. Clicking one zooms it over
+- `src/components/ZoomImage.astro`: every screenshot and photo in a case study. Clicking one zooms it over
   the page (`src/scripts/image-zoom.ts`, a native `<dialog>`). With JavaScript off it's a
   link to the original file.
 - `src/components/ArchitectureDiagram.astro`: draws a `diagram` from `projects.ts` as inline
@@ -94,12 +102,16 @@ truth for look, copy and spacing.
 
 - Use the tokens in `global.css`; never hard-code colours.
 - Keep gold rare: the main button, links and at most one highlight per section, plus the
-  dot and small label in a page's hero. Never for headings, borders or icons generally.
+  boat, and the dot and small label in a case study's hero. Never for headings, borders or icons generally.
 - Deep green cards must stand apart through the silver edge or a border, never through
   the green alone.
 - Charts: colours must also differ in lightness, not just hue (colour-blind safe), and
   keep data labels on marks.
-- Headlines regular weight; numbers and labels in Geist Mono; 8px radius everywhere.
+- Home and Work headings use Archivo at its widest, weight 500 (`.display`). Case studies
+  keep Geist at regular weight until their redesign. Numbers and labels in Geist Mono; 8px
+  radius everywhere.
+- The five `mark` colours are for small marks on the chart, the list and the route, always
+  beside the project's name. Never for text.
 - Project pages may change only the accent token (`accent` in `projects.ts`) to suit
   their project; everything else stays shared.
 - When the palette changes, flag that the LinkedIn banner, GitHub profile banner and

@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+import ContactBlock from "../../components/ContactBlock.astro";
+import Mark from "../../components/Mark.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import WorkHeader from "../../components/WorkHeader.astro";
+import { route } from "../../data/projects";
+---
+
+<Base displayFont title="The work, as a list" description="Five projects in cloud, data and security as a list: what each one is, its result and what it's built with.">
+  <SiteNav current="work" />
+  <main id="main">
+    <WorkHeader view="list" intro="Five projects, in the order I'd walk you through them. Each row opens its case study." />
+    <section aria-label="List of projects" class="wrap pb-16 min-[860px]:pb-24">
+      <ol class="m-0 list-none border-t border-line p-0">
+        {
+          route.map((stop) => (
+            <li class="border-b border-line">
+              <a
+                href={stop.href}
+                class="grid grid-cols-[44px_minmax(0,1fr)_20px] items-baseline gap-x-3 gap-y-2 py-6 text-text hover:bg-card min-[860px]:grid-cols-[56px_minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)_40px] min-[860px]:items-center min-[860px]:gap-x-6 min-[860px]:px-3"
+              >
+                <span class="label inline-flex items-center gap-2"><Mark mark={stop.mark} color={stop.color} />{stop.number}</span>
+                <span class="flex flex-col gap-1">
+                  <span class="text-[20px] leading-[1.25] font-medium">{stop.name}</span>
+                  <span class="text-[13px] text-label">{stop.status}</span>
+                </span>
+                <span class="text-[15px] leading-normal text-silver max-[859px]:col-start-2 max-[859px]:row-start-2">
+                  {stop.result}
+                  {stop.note && <span class="mt-1 block text-[13px] text-label">{stop.note}</span>}
+                </span>
+                <span class="label max-[859px]:col-start-2 max-[859px]:row-start-3">{stop.tech}</span>
+                <span aria-hidden="true" class="text-right text-accent max-[859px]:col-start-3 max-[859px]:row-start-1">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+    <ContactBlock heading="End of the route. Let's talk." />
+  </main>
+</Base>

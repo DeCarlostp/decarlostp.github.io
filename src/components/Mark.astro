@@ -1,0 +1,16 @@
+---
+// What a project is, by shape: a dot (built), a diamond (team) or a ring (concept).
+// Always next to words that say the same.
+import type { Mark } from "../data/projects";
+
+interface Props {
+  mark: Mark;
+  color?: string;
+}
+const { mark, color = "var(--color-silver)" } = Astro.props;
+---
+
+<span
+  aria-hidden="true"
+  class:list={["inline-block shrink-0", mark === "team" ? "size-2 rotate-45" : "size-[9px] rounded-full", mark === "concept" && "border-[1.5px]"]}
+  style={mark === "concept" ? `border-color:${color}` : `background:${color}`}></span>

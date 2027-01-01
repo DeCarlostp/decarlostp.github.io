@@ -3,56 +3,76 @@
 
 export interface Profile {
   name: string;
+  /** The headline on the home page, one line each. */
+  nameLines: string[];
   email: string;
   linkedin: {
     label: string;
     url: string | null;
-    /** Shown on the site's own LinkedIn card. Nothing is loaded from linkedin.com. */
-    headline: string;
-    organisation: string;
   };
   github: { handle: string; url: string };
-  /** Small line above the headline. */
+  /** After the name in the home page's title. */
   label: string;
+  /** Under the name on the home page, and on its preview image. */
   headline: string;
   intro: string;
   lookingFor: string;
-  degree: {
-    title: string;
-    university: string;
-    creditPoints: { earned: number; total: number };
-    graduation: string;
-  };
-  /** Awards and qualifications, newest first. Shown as a list in the About tile. */
-  achievements: string[];
+  /** The short list beside the name. */
+  quickFacts: { label: string; text: string }[];
+  /** What I can do, each with the projects that prove it (slugs in projects.ts). */
+  strengths: { title: string; text: string; proof: string[] }[];
+  credentials: { label: string; text: string }[];
+  principles: { title: string; text: string }[];
   about: string;
 }
 
 export const profile: Profile = {
   name: "Carlos Torres",
+  nameLines: ["Carlos", "Torres", "Palop"],
   email: "decarlostp@gmail.com",
   linkedin: {
     label: "carlos-tp",
     url: "https://www.linkedin.com/in/carlos-tp",
-    headline: "IT student · Networks and Cybersecurity",
-    organisation: "Griffith University",
   },
   github: { handle: "DeCarlostp", url: "https://github.com/DeCarlostp" },
   label: "Cloud, data and security",
-  headline: "I build cloud data systems that finance teams can trust.",
+  headline: "I build systems that handle money carefully, and I show the working.",
   intro:
     "IT student at Griffith University, majoring in Networks and Cybersecurity. Pipelines, reconciliation and security architecture, with the tests and decision records to back them.",
   lookingFor: "Looking for internships in cloud, data and security.",
-  degree: {
-    title: "Bachelor of Information Technology (Networks and Cybersecurity)",
-    university: "Griffith University, Gold Coast",
-    creditPoints: { earned: 120, total: 240 },
-    graduation: "June 2028",
-  },
-  achievements: [
-    "International Academic Merit Scholarship, Griffith University (2026)",
-    "Finalist, Westpac Innovation & Coding Competition 2026 (presented at the finals, 20 Nov 2026)",
-    "Diploma of Information Technology (Business Analysis), Mindroom Innovation, 2026, which gave 80 credit points of advanced standing",
+  quickFacts: [
+    { label: "Studying", text: "IT, Networks and Cybersecurity · Griffith" },
+    { label: "Focus", text: "Data pipelines, cloud, secure design" },
+    { label: "Recent", text: "Westpac Innovation & Coding 2026 finalist" },
+    { label: "Graduating", text: "June 2028" },
+  ],
+  strengths: [
+    {
+      title: "Data you can trust",
+      text: "I bring messy files into one schema and check every row. Rows that fail a rule are kept with a plain-English reason.",
+      proof: ["databricks-pipeline", "reconciliation"],
+    },
+    {
+      title: "Cloud, deployed properly",
+      text: "My apps deploy from GitHub to Google Cloud Run and Cloudflare Workers. The Cloud Run one signs in with short-lived identity, so there are no stored keys, and it costs $0 when idle.",
+      proof: ["reconciliation", "decarlos-kitchen"],
+    },
+    {
+      title: "Security by design",
+      text: "I start from what an attacker would try. That leads to bank details kept out of email, passkeys for consent, and an API that refuses everything if a security setting is missing.",
+      proof: ["anz-escrow", "decarlos-kitchen"],
+    },
+  ],
+  credentials: [
+    { label: "Competition", text: "Finalist, Westpac Innovation & Coding Competition 2026" },
+    { label: "Scholarship", text: "International Academic Merit Scholarship, Griffith University" },
+    { label: "Diploma", text: "Diploma of IT (Business Analysis), Mindroom Innovation" },
+    { label: "Degree", text: "Bachelor of IT, 120 of 240 credit points done" },
+  ],
+  principles: [
+    { title: "Show the working", text: "Every figure on this site comes from the project's own repo." },
+    { title: "Check before trusting", text: "Data goes through quality rules, and code goes through automated tests." },
+    { title: "Secure by default", text: "Least access, no secrets in code, and checks that refuse when something is missing." },
   ],
   // The owner's own words. Don't reword.
   about:

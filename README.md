@@ -2,9 +2,10 @@
 
 My portfolio site: https://decarlostp.github.io
 
-It shows the projects I've built in cloud, data and security. Each tile on the
-home page shows a real result from the project, and the bigger projects get a
-case-study page with the problem, the decisions and what I learned. Every
+It shows the projects I've built in cloud, data and security. The home
+page says what I do, and `/work` puts the five projects on a chart, with a list view for
+anyone in a hurry. Each project has a case-study page with the problem, the decisions and
+what I learned. Every
 figure comes from the project's own repo.
 
 The site is static pages on GitHub Pages, built with Astro and Tailwind. It has
@@ -25,9 +26,9 @@ npm run check-carousel  # after a build: the carousel in a real browser (needs P
 
 ## Where the content lives
 
-- `src/data/profile.ts`: name, email, links, degree, credit points and the About text.
-- `src/data/projects.ts`: one entry per project. The home tiles and the case-study
-  pages are built from it.
+- `src/data/profile.ts`: name, email, links and the home page's text.
+- `src/data/projects.ts`: one entry per project. The chart, the list, the home page's
+  route and the case-study pages are built from it.
 - `src/data/databricks-gold.json`: the numbers behind the charts on the Databricks
   page, exported from the pipeline's gold tables. The build stops if they don't add up.
 

@@ -1,0 +1,26 @@
+---
+import { profile } from "../data/profile";
+import BoatMark from "./BoatMark.astro";
+
+interface Props {
+  heading: string;
+}
+---
+
+<section id="contact" aria-labelledby="contact-heading" class="wrap pb-12 min-[860px]:pb-[72px]">
+  <div class="card flex flex-wrap items-center justify-between gap-8 p-6 min-[860px]:p-12">
+    <div class="flex flex-wrap items-center gap-6">
+      <BoatMark size={56} />
+      <div class="min-w-0">
+        <h2 id="contact-heading" class="display text-[26px] min-[860px]:text-[32px]">{Astro.props.heading}</h2>
+        <p class="m-0 mt-2.5 max-w-[520px] text-[16px] leading-normal text-silver">{profile.lookingFor}</p>
+        <p class="m-0 mt-1 text-[16px]"><a href={`mailto:${profile.email}`} class="link">{profile.email}</a></p>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href={profile.github.url} rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+      {profile.linkedin.url && <a href={profile.linkedin.url} rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>}
+      <a href={`mailto:${profile.email}`} class="btn">Get in touch</a>
+    </div>
+  </div>
+</section>

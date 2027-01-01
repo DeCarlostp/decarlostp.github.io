@@ -18,12 +18,6 @@ export interface ProjectLinks {
   code?: string;
 }
 
-export type TileVisual =
-  | { kind: "recon"; lines: { label: string; value: string }[]; result: { label: string; value: string } }
-  | { kind: "medallion"; layers: { label: string; value: string; color: "bronze" | "silver" | "gold"; width: number }[] }
-  | { kind: "flow"; stages: number }
-  | { kind: "none" };
-
 export interface Spotlight {
   title: string;
   text: string;
@@ -166,27 +160,34 @@ export interface CaseStudy {
   learned: string[] | ComingSoonCard;
 }
 
+/** What the project is, shown as a shape as well as a colour. */
+export type Mark = "built" | "team" | "concept";
+
+/** The project on the chart, in the list and in the home page's route. */
+export interface ChartEntry {
+  /** Short name on the island. */
+  name: string;
+  /** One line under the name. */
+  result: string;
+  mark: Mark;
+  /** Shown beside the mark. Never say more than the case study does. */
+  status: string;
+  text: string;
+  facts: [Figure, Figure, Figure];
+  tech: string;
+  /** Who the project isn't affiliated with, for example. */
+  note?: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
   summary: string;
-  /** Small label above the tile title. */
-  eyebrow: string;
   category: string;
   stack: string[];
   status: string;
-  /** Shows the status on the tile when true. */
-  live?: boolean;
-  /** Short label in the tile's top corner, e.g. "Finalist". */
-  badge?: string;
-  team?: boolean;
   links: ProjectLinks;
-  /** Note at the bottom of a tile, e.g. "Case study coming soon". */
-  tileNote?: string;
-  /** Columns the tile spans on the 12-column home grid (wide screens). */
-  span: 3 | 4 | 5 | 7;
-  tileText?: string;
-  visual: TileVisual;
+  chart: ChartEntry;
   figures: Figure[];
   /**
    * The project's own accent, a #rrggbb colour, for its page and preview image. Leave out
@@ -221,26 +222,26 @@ export const projects: Project[] = [
     title: "Bank reconciliation that closes to the cent",
     summary:
       "A tool that checks a general ledger against the bank before anyone reports from it, and explains every dollar of difference in plain English.",
-    eyebrow: "Data quality · Python · DuckDB · Cloud Run",
     category: "Data quality",
     stack: ["Python", "pandas", "DuckDB", "Streamlit"],
     status: "Live",
-    live: true,
     links: {
       caseStudy: "/work/reconciliation",
       live: "https://data-quality-recon-acd3agxipa-ts.a.run.app",
       code: "https://github.com/DeCarlostp/data-quality-recon",
     },
-    span: 7,
-    visual: {
-      kind: "recon",
-      // From `dq-recon data/sample` on the synthetic sample data.
-      lines: [
-        { label: "Opening balance", value: "$2,500,000.00" },
-        { label: "Ledger movements", value: "−$71,515.70" },
-        { label: "Items explained", value: "+$25,427.15" },
+    chart: {
+      name: "Bank reconciliation tool",
+      result: "Ledger against bank, $0.00 unexplained",
+      mark: "built",
+      status: "Built and running",
+      text: "Checks a messy ledger and bank file against plain-English rules, reconciles them in SQL, and writes an exceptions report anyone in finance can act on.",
+      facts: [
+        { value: "$0.00", label: "unexplained in the sample" },
+        { value: "112", label: "automated tests" },
+        { value: "Live", label: "demo on Cloud Run" },
       ],
-      result: { label: "Unexplained difference", value: "$0.00" },
+      tech: "Python · DuckDB · Streamlit · Cloud Run",
     },
     figures: reconFigures,
     caseStudy: {
@@ -344,7 +345,6 @@ export const projects: Project[] = [
     title: "Four departments, one clean table",
     summary:
       "Queensland Government contract data from four departments, loaded as published, conformed to one checked schema, then shaped for reporting.",
-    eyebrow: "Data engineering · Databricks · PySpark",
     category: "Data engineering",
     stack: ["Databricks", "PySpark", "Delta", "Unity Catalog", "Databricks SQL"],
     status: "Pipeline and dashboard done, job scheduled weekly",
@@ -352,15 +352,18 @@ export const projects: Project[] = [
       caseStudy: "/work/databricks-pipeline",
       code: "https://github.com/DeCarlostp/databricks-finance-pipeline",
     },
-    tileNote: "Pipeline and dashboard done, job scheduled weekly",
-    span: 5,
-    visual: {
-      kind: "medallion",
-      layers: [
-        { label: "Bronze · as published", value: `${number(gold.pipeline.bronze_rows)} rows`, color: "bronze", width: 100 },
-        { label: "Silver · one schema, checked", value: `${number(gold.pipeline.silver_rows)} rows`, color: "silver", width: 95 },
-        { label: "Gold · ready to report", value: "4 tables", color: "gold", width: 40 },
+    chart: {
+      name: "Databricks finance pipeline",
+      result: "Four departments, one clean table",
+      mark: "built",
+      status: "Built and running",
+      text: "Queensland Government contract data, published in four different layouts, turned into checked reporting tables. Every rejected row is kept with a reason.",
+      facts: [
+        { value: number(gold.pipeline.bronze_rows), label: "rows loaded" },
+        { value: "$0.00", label: "gold against silver" },
+        { value: "Weekly", label: "scheduled job" },
       ],
+      tech: "Databricks · PySpark · Unity Catalog",
     },
     figures: goldFigures,
     // Facts from the repo's README, DECISIONS, DASHBOARD and PROGRESS (PR #4 branch).
@@ -505,17 +508,25 @@ export const projects: Project[] = [
     title: "A settlement flow designed to stop payment redirection",
     summary:
       "A concept design for property settlements that takes bank details off email. The bank verifies them, and the conveyancer never holds the raw data.",
-    eyebrow: "Security architecture · ANZ hackathon",
     category: "Security architecture",
     // Nothing is built, so there's no stack: the page shows the status instead.
     stack: [],
     status: "Concept design, in progress",
     links: { caseStudy: "/work/anz-escrow" },
-    tileNote: "Concept design, in progress",
-    span: 5,
-    tileText:
-      "A five-stage concept that takes bank details off email, so the bank verifies them before it pays. Not affiliated with or endorsed by ANZ.",
-    visual: { kind: "flow", stages: 5 },
+    chart: {
+      name: "Secure settlement",
+      result: "Designed to stop payment redirection",
+      mark: "concept",
+      status: "Concept, not built",
+      text: "A way to settle a property sale without bank details in email. The buyer and seller enter their own on a page the bank hosts, and the bank verifies them before it pays.",
+      facts: [
+        { value: "5", label: "stages, start to pay" },
+        { value: "Passkeys", label: "for consent" },
+        { value: "0", label: "bank details by email" },
+      ],
+      tech: "Security architecture · Hackathon scenario",
+      note: "Not affiliated with or endorsed by ANZ.",
+    },
     figures: [],
     // Facts from the owner's brief (WEB-10). It's a proposed design: never describe it
     // as built, say "designed to stop", and don't name internal ANZ products.
@@ -621,20 +632,26 @@ export const projects: Project[] = [
     title: "Credit Dragon",
     summary:
       "A credit coach inside the Westpac app. It reads the customer's own transactions, explains what moves their credit score, and grows a dragon as their habits improve.",
-    eyebrow: "Team project · Westpac competition",
     category: "Team project",
     stack: ["HTML", "Westpac GEL design system", "Native iOS (AR)"],
     status: "Finalist",
-    badge: "Finalist",
-    team: true,
     links: {
       caseStudy: "/work/credit-dragon",
       code: "https://github.com/Saushhy/westpack-hackathon",
     },
-    span: 4,
-    tileText:
-      "A credit coach inside the Westpac app, with a dragon that grows as habits improve. Team project: I designed the architecture and came up with the dragon.",
-    visual: { kind: "none" },
+    chart: {
+      name: "Credit Dragon",
+      result: "Westpac 2026 finalist, team project",
+      mark: "team",
+      status: "Team project",
+      text: "A credit coach with a dragon that grows as your habits improve. I designed the architecture, the Equifax integration and the Fair Price Check. My teammates built the AR dragon and the rest.",
+      facts: [
+        { value: "Finalist", label: "Westpac 2026" },
+        { value: "Design", label: "my part" },
+        { value: "252", label: "automated checks" },
+      ],
+      tech: "Team NCKS Solutions · HTML · Native iOS (AR)",
+    },
     figures: [],
     // Facts from the team's judges' guide for the Westpac Innovation & Coding
     // Competition 2026. The team was a finalist; there was no prize.
@@ -746,15 +763,23 @@ export const projects: Project[] = [
     title: "deCarlos Kitchen",
     summary:
       "A personal meal, stock and grocery planner, built as a learning project. Stock and the shopping list work today; meal planning is next.",
-    eyebrow: "Personal app · Cloudflare Workers · D1",
     category: "Personal app",
     stack: ["Cloudflare Workers", "D1", "Svelte", "Tailwind CSS"],
     status: "Private app: stock and shopping list working, cookbook and receipt scanning in progress",
     links: { caseStudy: "/work/decarlos-kitchen" },
-    tileNote: "Private app. Stock and shopping list work, cookbook and receipt scanning in progress",
-    span: 3,
-    tileText: "A meal, stock and grocery planner for my phone, on Cloudflare Workers and D1.",
-    visual: { kind: "none" },
+    chart: {
+      name: "deCarlos Kitchen",
+      result: "Private app: stock and shopping list",
+      mark: "built",
+      status: "Running, more on the way",
+      text: "My private kitchen app. Stock and the shopping list run on real data today. The cookbook and receipt scanning are still being built.",
+      facts: [
+        { value: "Private", label: "app for one person" },
+        { value: "51", label: "automated tests" },
+        { value: "Free", label: "tier on Cloudflare" },
+      ],
+      tech: "Cloudflare Workers · D1 · Svelte",
+    },
     figures: [],
     // Facts from the private decarlos-kitchen repo, main at 2b95d6a (step 7). Only what's
     // on main counts as built: the cookbook branch isn't merged. No app URL, worker,
@@ -858,26 +883,27 @@ export const projects: Project[] = [
   },
 ];
 
-/** A home page figure. Each label names its project and links to its page. */
-export interface Highlight {
-  value: string;
-  label: (string | { text: string; project: string })[];
-  tone?: "highlight";
-}
-
-const recon = { text: "reconciliation tool", project: "reconciliation" };
-const pipeline = { text: "Databricks pipeline", project: "databricks-pipeline" };
-
-/** The row of figures on the home page. Each one is also on the page it links to. */
-export const highlights: Highlight[] = [
-  { value: "112", label: ["automated tests: ", recon] },
-  { value: number(gold.pipeline.bronze_rows), label: ["contract rows: ", pipeline] },
-  { value: "0", label: ["stored cloud keys: ", recon, " deploys with federated identity"] },
-  { value: "$0", label: ["idle cost: ", recon, " and ", pipeline, " both scale to zero"], tone: "highlight" },
-];
-
 export function getProject(slug: string): Project {
   const project = projects.find((p) => p.slug === slug);
   if (!project) throw new Error(`No project with slug "${slug}"`);
   return project;
 }
+
+/** The order of the islands on the chart, the rows in the list and the home page's route. */
+export const route = ["databricks-pipeline", "reconciliation", "credit-dragon", "anz-escrow", "decarlos-kitchen"].map(
+  (slug, i) => {
+    const project = getProject(slug);
+    if (!project.links.caseStudy) throw new Error(`${slug} is on the route but has no page`);
+    return {
+      ...project.chart,
+      slug,
+      title: project.title,
+      href: project.links.caseStudy,
+      number: String(i + 1).padStart(2, "0"),
+      /** Its colour on the chart, from global.css. */
+      color: `var(--color-mark-${i + 1})`,
+    };
+  },
+);
+
+export type Stop = (typeof route)[number];

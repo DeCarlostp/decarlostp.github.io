@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import displayFontUrl from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import { ClientRouter } from "astro:transitions";
 import { token } from "../lib/design-tokens.mjs";
 import { profile, isPlaceholder } from "../data/profile";
@@ -16,6 +17,8 @@ interface Props {
   accent?: string;
   /** Loads Astro's router, so moving between two pages that have it is a view transition. */
   router?: boolean;
+  /** Preloads the heading font, on pages whose headings use .display. */
+  displayFont?: boolean;
 }
 
 const siteName = isPlaceholder(profile.name) ? "Portfolio" : profile.name;
@@ -27,10 +30,11 @@ const {
   imageAlt = `“${profile.headline}” in white on a dark background.`,
   accent,
   router = false,
+  displayFont = false,
 } = Astro.props;
 // The accent is the only token a page can change. Its hover shade follows from it.
 const accentStyle = accent && `--accent:${accent};--accent-hover:color-mix(in srgb, ${accent} 75%, var(--color-text))`;
-const pageTitle = title ? `${title} · ${siteName}` : `${siteName} · ${profile.headline}`;
+const pageTitle = title ? `${title} · ${siteName}` : `${siteName} · ${profile.label}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Social sites need absolute image URLs.
 const imageUrl = new URL(image, Astro.site);
@@ -43,6 +47,7 @@ const imageUrl = new URL(image, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content={token("--color-bg")} />
+    {displayFont && <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin />}
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

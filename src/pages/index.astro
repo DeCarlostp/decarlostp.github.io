@@ -1,153 +1,218 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../assets/about/carlos-presenting.jpg";
 import Base from "../layouts/Base.astro";
+import BoatMark from "../components/BoatMark.astro";
+import ContactBlock from "../components/ContactBlock.astro";
 import SiteNav from "../components/SiteNav.astro";
-import ProjectTile from "../components/ProjectTile.astro";
-import LinkedInCard from "../components/LinkedInCard.astro";
-import { profile, isPlaceholder } from "../data/profile";
-import { getProject, projects, highlights } from "../data/projects";
+import { profile } from "../data/profile";
+import { getProject, route } from "../data/projects";
 
-const { degree } = profile;
-const progress = Math.round((degree.creditPoints.earned / degree.creditPoints.total) * 100);
-const emailIsSet = !isPlaceholder(profile.email);
+const featured = route[0];
+const layers = [
+  { label: "Raw", name: "Bronze", text: "The CSVs as published, append only." },
+  { label: "Clean", name: "Silver", text: "One typed schema, with nine quality rules." },
+  { label: "Report", name: "Gold", text: "Four tables, ready for the dashboard." },
+];
+const section = "wrap pt-20 min-[860px]:pt-28";
+const heading = "display text-[28px] min-[860px]:text-[36px]";
 ---
 
-<Base>
-  <div class="mx-auto flex max-w-[1240px] flex-col gap-12 px-5 pt-7 pb-16 sm:px-8 min-[860px]:gap-14">
-    <SiteNav />
+<Base displayFont>
+  <SiteNav />
 
-    <main id="main" class="flex flex-col gap-12 min-[860px]:gap-14">
-      <header class="flex max-w-[920px] flex-col gap-5">
-        <p class="hero-label">{profile.label}</p>
-        <h1 class="m-0 text-balance text-[44px] leading-[1.05] font-normal tracking-[-0.035em] min-[860px]:text-[64px]">
-          {profile.headline}
+  <main id="main">
+    <div class="wrap grid grid-cols-1 gap-12 pt-12 min-[960px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] min-[960px]:pt-[88px]">
+      <div class="flex flex-col gap-7">
+        <h1 class="display text-[56px] leading-[0.96] tracking-[-0.02em] min-[860px]:text-[80px]">
+          {profile.nameLines.map((line) => <span class="block">{line} </span>)}
         </h1>
-        <p class="m-0 max-w-[680px] text-[17px] leading-normal text-silver min-[860px]:text-[19px]">
-          {profile.intro}
+        <p class="m-0 max-w-[560px] text-[19px] leading-[1.45] font-light min-[860px]:text-[22px]">
+          {profile.label}. {profile.headline}
         </p>
-        <div class="mt-1 flex flex-wrap gap-2.5">
-          <a
-            href="#work"
-            class="btn"
-          >
-            See the work
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href={`mailto:${profile.email}`} class="btn mr-1.5">Get in touch</a>
+          <a href={profile.github.url} rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path></svg>
           </a>
-          <a
-            href="#contact"
-            class="btn btn-outline"
-          >
-            Get in touch
+          {
+            profile.linkedin.url && (
+              <a href={profile.linkedin.url} rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" /></svg>
+              </a>
+            )
+          }
+          <a href={`mailto:${profile.email}`} class="icon-btn" aria-label="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="M3 6l9 7 9-7"></path></svg>
           </a>
         </div>
-      </header>
+      </div>
 
-      <section id="work" aria-labelledby="work-heading" class="grid grid-cols-1 gap-4 min-[860px]:grid-cols-12">
-        <h2 id="work-heading" class="sr-only">Work</h2>
-
-        {projects.map((project) => <ProjectTile project={project} />)}
-
-        <div class="col-span-full grid grid-cols-2 gap-4 min-[860px]:grid-cols-4">
-          <h2 class="sr-only">In numbers</h2>
+      <div class="flex flex-col justify-between gap-10">
+        <a href="/work" class="flex items-center gap-[18px] self-start rounded-card border border-outline px-[21px] py-[15px] hover:border-accent">
+          <BoatMark size={56} />
+          <span class="flex flex-col gap-1">
+            <span class="text-[18px] font-medium">Navigate my work <span aria-hidden="true" class="text-accent">→</span></span>
+            <span class="text-[13px] text-label">{route.length} projects on one chart</span>
+          </span>
+        </a>
+        <dl class="m-0 flex flex-col text-[15px]">
           {
-            highlights.map(({ value, label, tone }) => (
-              <div class="card relative p-4 sm:p-5">
-                <p class:list={["stat min-[860px]:text-[40px]", tone && "text-accent"]}>{value}</p>
-                <p class="m-0 mt-1 text-[14px] text-silver">
-                  {label.map((part) =>
-                    typeof part === "string" ? (
-                      part
-                    ) : (
-                      <a
-                        href={getProject(part.project).links.caseStudy}
-                        class:list={[
-                          "text-accent underline-offset-4 hover:text-accent-hover hover:underline",
-                          // With one link, the whole figure is the target.
-                          label.filter((p) => typeof p !== "string").length === 1 && "after:absolute after:inset-0 after:content-['']",
-                        ]}
-                      >
-                        {part.text}
-                      </a>
-                    ),
-                  )}
-                </p>
+            profile.quickFacts.map(({ label, text }) => (
+              <div class="flex justify-between gap-4 border-b border-line py-3 last:border-b-0">
+                <dt class="text-label">{label}</dt>
+                <dd class="m-0 text-right">{text}</dd>
               </div>
             ))
           }
-        </div>
+        </dl>
+      </div>
+    </div>
 
-        <section id="about" aria-labelledby="about-heading" class="card tile gap-[18px] min-[860px]:col-span-7">
-          <p class="label m-0">About</p>
-          <h2 id="about-heading" class="m-0 text-[22px] leading-[1.25] font-normal tracking-[-0.02em] min-[860px]:text-[24px]">
-            {degree.title} · {degree.university}
-          </h2>
-          <div>
-            <div class="flex flex-wrap justify-between gap-x-4 font-mono text-[13px] text-silver">
-              <span>{degree.creditPoints.earned} of {degree.creditPoints.total} credit points</span>
-              <span>Graduating {degree.graduation}</span>
+    <section aria-labelledby="strengths-heading" class={`${section} flex flex-col gap-8`}>
+      <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+        <h2 id="strengths-heading" class={heading}>What I bring</h2>
+        <p class="m-0 text-[15px] text-label">Each one backed by a project.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-6 min-[860px]:grid-cols-3">
+        {
+          profile.strengths.map(({ title, text, proof }, i) => (
+            <div class="card tile gap-3.5">
+              <p class="label m-0 text-[12px]" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+              <h3 class="m-0 text-[21px] font-medium">{title}</h3>
+              <p class="m-0 text-[15px] leading-[1.6] text-silver">{text}</p>
+              <div class="mt-auto border-t border-line pt-3.5">
+                <p class="label m-0 text-[12px]">Proof</p>
+                <ul class="m-0 list-none p-0 text-[14px]">
+                  {proof.map((slug) => {
+                    const { chart, links } = getProject(slug);
+                    return (
+                      <li>
+                        <a href={links.caseStudy} class="link inline-block py-1">
+                          {chart.name}{chart.mark === "concept" && " (concept)"} <span aria-hidden="true">→</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             </div>
-            <div
-              role="progressbar"
-              aria-label="Degree progress, credit points"
-              aria-valuemin="0"
-              aria-valuemax={degree.creditPoints.total}
-              aria-valuenow={degree.creditPoints.earned}
-              class="mt-2 h-2.5 rounded-card bg-outline"
-            >
-              <div class="h-2.5 rounded-card bg-accent" style={`width:${progress}%`}></div>
-            </div>
-          </div>
-          <ul class="m-0 flex list-none flex-col gap-3 p-0 text-[15px] leading-[1.5]">
-            {
-              profile.achievements.map((item) => (
-                <li class="border-t border-line pt-3">{item}</li>
-              ))
-            }
-          </ul>
-          <p class="m-0 text-[15px] leading-[1.6] text-silver">{profile.about}</p>
-        </section>
+          ))
+        }
+      </div>
+    </section>
 
-        <div class="flex flex-col gap-4 min-[860px]:col-span-5">
-        <section
-          id="contact"
-          aria-labelledby="contact-heading"
-          class="card tile flex-1 justify-between gap-6"
-        >
-          <h2 id="contact-heading" class="m-0 text-[24px] leading-[1.15] font-normal tracking-[-0.02em] min-[860px]:text-[28px]">
-            {profile.lookingFor}
-          </h2>
-          <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[15px]">
-            <li>
-              {
-                emailIsSet ? (
-                  <a href={`mailto:${profile.email}`} class="text-accent underline-offset-4 hover:text-accent-hover hover:underline">
-                    {profile.email}
-                  </a>
-                ) : (
-                  profile.email
-                )
-              }
-            </li>
-            <li>
-              {
-                profile.linkedin.url ? (
-                  <a href={profile.linkedin.url} rel="noopener noreferrer" class="text-accent underline-offset-4 hover:text-accent-hover hover:underline">
-                    LinkedIn · {profile.linkedin.label}
-                  </a>
-                ) : (
-                  <>LinkedIn · {profile.linkedin.label}</>
-                )
-              }
-            </li>
-            <li>
-              <a href={profile.github.url} class="text-accent underline-offset-4 hover:text-accent-hover hover:underline">
-                GitHub · {profile.github.handle}
-              </a>
-            </li>
-          </ul>
-        </section>
-
-        <LinkedInCard />
+    <section aria-labelledby="featured-heading" class={`${section} grid grid-cols-1 items-center gap-10 min-[960px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[960px]:gap-14`}>
+      <div class="flex flex-col gap-5">
+        <p class="label m-0">Featured project</p>
+        <h2 id="featured-heading" class={heading}>{featured.title}</h2>
+        <p class="m-0 text-[17px] leading-[1.6] text-silver">{featured.text}</p>
+        <dl class="m-0 grid grid-cols-3 gap-4 border-y border-line py-4 font-mono">
+          {
+            featured.facts.map(({ value, label }) => (
+              <div class="flex flex-col-reverse justify-end gap-1">
+                <dt class="text-[12px] leading-[1.4] text-label">{label}</dt>
+                <dd class="m-0 text-[20px] tracking-[-0.03em] sm:text-[24px]">{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a href={featured.href} class="link self-start text-[15px] font-medium">Read the case study <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <ol class="m-0 flex list-none flex-col items-stretch gap-2.5 p-0 sm:flex-row">
+          {
+            layers.map(({ label, name, text }, i) => (
+              <>
+                {i > 0 && (
+                  <li aria-hidden="true" class="self-center text-label max-sm:rotate-90">
+                    <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7H20M15 2L20 7L15 12" /></svg>
+                  </li>
+                )}
+                <li class="card flex min-w-0 flex-1 flex-col gap-2 p-5">
+                  <p class="label m-0 text-[12px]">{label}</p>
+                  <p class="m-0 text-[18px] font-medium">{name}</p>
+                  <p class="m-0 text-[14px] leading-normal text-silver">{text}</p>
+                </li>
+              </>
+            ))
+          }
+        </ol>
+        <div class="flex flex-col gap-x-3 gap-y-1 rounded-card border border-dashed border-outline px-5 py-4 text-[14px] leading-normal text-silver sm:flex-row sm:items-center">
+          <span class="label shrink-0 text-[12px]">Quarantine</span>
+          <span>Rows that fail a rule are set aside with the rule's name, a plain-English reason and the original row.</span>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+
+    {/* "All work" on the case studies links to #work. */}
+    <section id="work" aria-labelledby="route-heading" class={`${section} flex flex-col gap-7`}>
+      <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+        <h2 id="route-heading" class={heading}>The route</h2>
+        <a href="/work" class="link text-[15px] font-medium">Open the chart <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="relative">
+        <svg class="absolute top-0 left-0 hidden min-[860px]:block" width="100%" height="40" viewBox="0 0 1136 40" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path d="M0 20C80 4 150 36 227 20S380 4 454 20 607 36 681 20 834 4 908 20 1060 36 1136 20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke" class="text-label"></path>
+        </svg>
+        <div aria-hidden="true" class="absolute top-5 bottom-5 left-[9px] border-l-2 border-dotted border-outline min-[860px]:hidden"></div>
+        <ol class="relative m-0 grid list-none grid-cols-1 gap-6 p-0 min-[860px]:grid-cols-5 min-[860px]:gap-5">
+          {
+            route.map((stop) => (
+              <li>
+                <a href={stop.href} class="group grid grid-cols-[20px_minmax(0,1fr)] gap-x-4 min-[860px]:grid-cols-1 min-[860px]:gap-y-2.5 min-[860px]:pt-2.5">
+                  <span aria-hidden="true" class="size-5 rounded-full border-2 bg-bg" style={`border-color:${stop.color}`}></span>
+                  <span class="flex flex-col gap-1.5 min-[860px]:gap-2.5">
+                    <span class="label text-[12px]">{stop.number}</span>
+                    <span class="text-[17px] leading-[1.3] font-medium underline-offset-4 group-hover:underline">{stop.name}</span>
+                    <span class="text-[14px] leading-normal text-label">{stop.result}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="credentials-heading" class={section}>
+      <h2 id="credentials-heading" class="sr-only">Credentials</h2>
+      <dl class="m-0 grid grid-cols-1 gap-6 border-t border-line pt-7 min-[480px]:grid-cols-2 min-[960px]:grid-cols-4">
+        {
+          profile.credentials.map(({ label, text }) => (
+            <div class="flex flex-col gap-2">
+              <dt class="label text-[12px]">{label}</dt>
+              <dd class="m-0 text-[17px] leading-[1.4]">{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading" class={`${section} grid grid-cols-1 items-start gap-10 pb-20 min-[860px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[860px]:gap-14 min-[860px]:pb-28`}>
+      <Image
+        src={portrait}
+        alt="Carlos Torres speaking into a microphone at the finals of the Westpac Innovation & Coding Competition 2026"
+        widths={[360, 560, 806]}
+        sizes="(min-width: 1280px) 450px, (min-width: 860px) 38vw, 90vw"
+        class="h-auto w-full max-w-[420px] rounded-card border-t-2 border-silver min-[860px]:max-w-none"
+      />
+      <div class="flex flex-col gap-7">
+        <h2 id="about-heading" class={heading}>About</h2>
+        <p class="m-0 text-[17px] leading-[1.6] font-light min-[860px]:text-[19px]">{profile.about}</p>
+        <dl class="m-0 border-t border-line">
+          {
+            profile.principles.map(({ title, text }) => (
+              <div class="grid grid-cols-1 gap-x-6 gap-y-1 border-b border-line py-[18px] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                <dt class="text-[16px] font-medium">{title}</dt>
+                <dd class="m-0 text-[15px] leading-[1.55] text-silver">{text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <ContactBlock heading="Let's talk" />
+  </main>
 </Base>
