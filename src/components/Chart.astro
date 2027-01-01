@@ -1,14 +1,15 @@
 ---
 // The chart: five islands down a dotted route. Each island is a button, followed by its details
-// card. Without JavaScript every card shows; src/scripts/chart.ts sails the boat along the route as the page scrolls and opens
-// each card when it gets there. Below 1100px it's one column with a straight route.
+// card. Without JavaScript every card shows; src/scripts/chart.ts sails the boat along the route
+// as the page scrolls and opens each card when it gets there. The route and its wake are for wide
+// screens. Below 1100px it's one column with a straight route.
 import { route } from "../data/projects";
 import { islands } from "../lib/islands";
 import BoatMark from "./BoatMark.astro";
 import Mark from "./Mark.astro";
 
 /** Distance between islands, and how far down the first one sits, on wide screens. */
-const gap = 350;
+const gap = 560;
 const first = 230;
 const height = first * 2 + gap * (route.length - 1) - 60;
 const stops = route.map((stop, i) => ({
@@ -23,12 +24,6 @@ const line = stops.reduce((d, { left, y }, i) => {
   const x = left ? 505 : 640;
   return i === 0 ? `M568 0C568 110 ${x} 130 ${x} ${y}` : `${d}S${x} ${y - gap / 2} ${x} ${y}`;
 }, "");
-const depths = [
-  { x: "15.5%", y: 80, text: "29" },
-  { x: "80%", y: 217, text: "25" },
-  { x: "33%", y: 590, text: "23" },
-  { x: "80%", y: 1500, text: "22" },
-];
 ---
 
 <script is:inline>
@@ -41,6 +36,10 @@ const depths = [
     <svg class="chart-route" viewBox={`0 0 1136 ${height}`} preserveAspectRatio="none" fill="none" aria-hidden="true">
       <path data-route d={`${line}S568 ${height - 60} 568 ${height}`} vector-effect="non-scaling-stroke"></path>
     </svg>
+    {/* The part already sailed, drawn solid. The script uncovers it behind the boat. */}
+    <svg class="chart-route chart-sailed" data-sailed viewBox={`0 0 1136 ${height}`} preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d={`${line}S568 ${height - 60} 568 ${height}`} vector-effect="non-scaling-stroke"></path>
+    </svg>
     <svg class="chart-wake" data-wake fill="none" aria-hidden="true">
       <linearGradient id="wake-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1">
         <stop offset="0" stop-color="var(--color-silver)" stop-opacity="0.9"></stop>
@@ -49,10 +48,6 @@ const depths = [
       <path stroke="url(#wake-fade)"></path>
       <path stroke="url(#wake-fade)"></path>
     </svg>
-    <div class="chart-depths" aria-hidden="true">
-      {depths.map(({ x, y, text }) => <span style={`left:${x};top:${y}px`}>{text}</span>)}
-    </div>
-
     <ol>
       {
         stops.map((stop, i) => (
@@ -94,7 +89,13 @@ const depths = [
       }
     </ol>
 
-    <span class="chart-boat" data-boat><BoatMark size={44} /></span>
+    {/* One column: the rail is as tall as the chart, and the boat sticks to the screen inside it. */}
+    <div class="chart-rail" aria-hidden="true">
+      <div class="chart-boat" data-boat>
+        <svg class="rail-wake" viewBox="0 0 44 90" fill="none"><path d="M17 90C17 60 13 30 5 0M27 90C27 60 31 30 39 0"></path></svg>
+        <BoatMark size={44} />
+      </div>
+    </div>
   </div>
 </section>
 
@@ -128,29 +129,60 @@ const depths = [
   }
 
   .chart-route,
-  .chart-depths {
+  .chart-wake {
     display: none;
   }
 
-  .chart-boat {
+  .chart-rail {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0 auto 0 0;
+    width: 44px;
+    padding: 50px 0 20px;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .chart-boat {
+    position: sticky;
+    /* Its middle 42% down the screen, as in chart.ts. svh: the address bar sliding away
+       must not move it. */
+    top: calc(42svh - 26px);
     display: grid;
     place-items: center;
     width: 44px;
     height: 52px;
-    pointer-events: none;
     /* Covers the route behind it. */
     background: var(--color-bg);
-    transform: translateY(calc(90px - 50%));
   }
 
-  /* Placed by the script from here on, by its middle. */
-  .chart.is-live .chart-boat {
-    top: 0;
+  /* The part already sailed, solid, from the boat back to the start. */
+  .chart-boat::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 21px;
+    width: 2px;
+    height: 6000px;
+    background: var(--color-outline);
+  }
+
+  .chart-boat > :global(svg:last-child) {
+    transform: rotate(var(--lean, 0deg));
+  }
+
+  /* Behind the boat, whichever way it's going. --pull is how hard, from -1 to 1. */
+  .rail-wake {
+    position: absolute;
     left: 0;
-    transform: translate(22px, 75px) translate(-50%, -50%);
+    bottom: 50%;
+    width: 44px;
+    height: 90px;
+    stroke: var(--color-silver);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    opacity: min(0.7, max(var(--pull, 0), var(--pull, 0) * -1));
+    transform: scaleY(var(--pull, 0));
+    transform-origin: 50% 100%;
   }
 
   .chart-wake {
@@ -252,22 +284,20 @@ const depths = [
     padding: 20px;
   }
 
+  /* It grows out of its island as the boat comes in. Hidden, it keeps its space, so a card
+     opening never moves the page. On a wide screen it opens at the pace of the boat (--open
+     changes a little at a time); in one column it opens once, in its own time. */
   :global(.js) .details {
     transition:
-      opacity 0.3s ease,
-      transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2),
-      visibility 0s;
+      opacity 0.45s ease-out,
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+    opacity: var(--open, 1);
+    transform: translateY(calc((1 - var(--open, 1)) * -28px)) scale(calc(0.94 + 0.06 * var(--open, 1)));
+    transform-origin: 50% 0;
   }
 
-  /* Hidden, but it keeps its space, so a card opening never moves the page. */
   :global(.js) .details:not([data-open]) {
     visibility: hidden;
-    opacity: 0;
-    transform: translateY(16px) scale(0.96);
-    transition:
-      opacity 0.2s ease,
-      transform 0.2s ease,
-      visibility 0s 0.2s;
   }
 
   @media (min-width: 1100px) {
@@ -275,8 +305,21 @@ const depths = [
       height: var(--height);
     }
 
-    .chart::before {
+    .chart::before,
+    .chart-boat::before,
+    .rail-wake {
       display: none;
+    }
+
+    .chart-wake {
+      display: block;
+    }
+
+    .chart-rail {
+      position: static;
+      width: auto;
+      padding: 0;
+      overflow: visible;
     }
 
     ol {
@@ -301,15 +344,10 @@ const depths = [
       stroke-linecap: round;
     }
 
-    .chart-depths {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--color-outline);
-    }
-
-    .chart-depths span {
-      position: absolute;
+    .chart-sailed path {
+      stroke: var(--color-label);
+      stroke-opacity: 0.8;
+      stroke-dasharray: none;
     }
 
     .island {
@@ -350,16 +388,34 @@ const depths = [
       box-shadow: 0 24px 60px color-mix(in srgb, var(--color-bg) 70%, transparent);
     }
 
+    :global(.js) .details {
+      transition: none;
+      transform: translateX(calc((1 - var(--open, 1)) * -56px)) scale(calc(0.94 + 0.06 * var(--open, 1)));
+      transform-origin: 0 50%;
+    }
+
+    :global(.js) .is-right .details {
+      transform: translateX(calc((1 - var(--open, 1)) * 56px)) scale(calc(0.94 + 0.06 * var(--open, 1)));
+      transform-origin: 100% 50%;
+    }
+
     .is-right .details {
       right: auto;
       left: 0;
     }
 
     .chart-boat {
+      position: absolute;
       top: var(--boat-y);
       left: var(--boat-x);
       background: none;
       transform: translateY(-50%);
+    }
+
+    /* Placed by the script from here on, by its middle. */
+    .chart.is-live .chart-boat {
+      top: 0;
+      left: 0;
     }
   }
 </style>
