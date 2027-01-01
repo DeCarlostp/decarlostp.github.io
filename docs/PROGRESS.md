@@ -36,6 +36,7 @@ The two P1 issues from the design review (`docs/reviews/impeccable-2027-01-01.md
 
 - `docs/LEARNING_LOG.md` has an entry for the redesign: why it was added, what was
   decided and the new order of work. It also explains severity levels.
+- It also covers the boat design going live (WEB-18 and WEB-19) and explains merge conflicts.
 
 ## 30/12/2026 · Learning log
 
