@@ -21,14 +21,17 @@ truth for look, copy and spacing.
   with a switch between them (`WorkHeader.astro`).
 - `src/components/Chart.astro`: the chart, one column below 1100px. Without JavaScript every
   card shows. `src/scripts/chart.ts` sails the boat along the route as the page scrolls and opens
-  each card as the boat reaches it. Picking an island scrolls there. Cards keep their space
-  while hidden, so the page never changes height.
+  each card as the boat reaches it. In one column the boat is held on the screen by CSS
+  (`position: sticky`), so a fast scroll can't leave it behind, and opened cards stay open. Cards
+  keep their space while hidden, so the page never changes height.
 - `src/lib/boat.mjs`: the boat's lines, traced from the original logo
   (`design/source/boat-logo.svg`), in three parts (hull, deck, flag) so the intro can
   move them. `src/components/BoatMark.astro` and the icons draw from it.
-- `src/scripts/boat-intro.ts`: the home page's opening, on a canvas. C, T and P turn into the
-  boat, which sails to the "Navigate my work" button. It plays on arrival and reload only. No
-  animation library: it only blends two sets of points, so a library would add weight for nothing.
+- `src/scripts/home-boat.ts`: the home page's boats. On arrival the initials in the header's name
+  become the boat, which sails to "Navigate my work", and that button appears as it slows. Then
+  about every 30 seconds another boat cruises past. `src/lib/boat-drawing.ts` draws them on a
+  canvas behind the text. The header's pause button stops them (WCAG 2.2.2), so keep it. No
+  animation library: it only blends two sets of points.
 - `.logo-link` in `global.css`: the boat in the header rocks on a wave on hover and focus.
 - `src/components/SiteFooter.astro`: the deCarlos signature under the contact block.
 - `src/components/SiteNav.astro`, `ContactBlock.astro`, `Mark.astro`: the header, the contact
@@ -37,7 +40,8 @@ truth for look, copy and spacing.
   `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
 - `src/components/ProjectCarousel.astro`: "More projects" at the foot of every case study,
   from `projects.ts`. A plain scrolling row, which `src/scripts/project-carousel.ts` turns
-  into a cover flow unless reduced motion is on. Its position and looping are in
+  into a cover flow unless reduced motion is on, with the boat and the route under it where the
+  dots were. Its position and looping are in
   `src/lib/carousel-loop.ts`.
 - `src/scripts/card-zoom.ts`: the front card's image grows into the next page's header.
   Case studies use Astro's `<ClientRouter />`, so their scripts must also set up again on
@@ -96,7 +100,8 @@ truth for look, copy and spacing.
    meaningful image, `alt=""` on decorative ones. Visible focus styles.
 5. **Motion off under `prefers-reduced-motion`.** Every effect added later must
    stop there, and the page must read fully with JavaScript off. Nothing is
-   hidden until an animation shows it.
+   hidden until an animation shows it, except the home page's "Navigate my work" button, which
+   Carlos asked for: it shows by itself after 8 seconds or on keyboard focus.
 6. **$0 hosting.** Static files on GitHub Pages. No servers, functions,
    databases or paid services.
 7. **Every PR updates `docs/PROGRESS.md`**, with a Lessons entry when the PR

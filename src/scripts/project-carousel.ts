@@ -17,6 +17,13 @@ function setUp(root: HTMLElement) {
   const cards = slides.map((slide) => slide.querySelector<HTMLElement>(".carousel-card")!);
   const controls = root.querySelector<HTMLElement>("[data-carousel-controls]")!;
   const count = slides.length;
+  const water = root.querySelector<HTMLElement>("[data-carousel-route]")!;
+  const line = water.querySelector<SVGPathElement>("[data-line]")!;
+  const wakes = [...water.querySelectorAll<SVGPathElement>("[data-wake]")];
+  const marks = [...water.querySelectorAll<HTMLElement>("[data-stop]")];
+  const boat = water.querySelector<HTMLElement>("[data-boat]")!;
+  /** The end of the wake, which follows the position and catches up. */
+  let tail = 0;
   // Gone with the page: the router swaps the body without reloading.
   const gone = new AbortController();
   const { signal } = gone;
@@ -49,20 +56,65 @@ function setUp(root: HTMLElement) {
       slide.style.zIndex = String(100 - Math.round(far * 10));
       card.toggleAttribute("data-front", i === front());
     });
+    drawRoute();
+  }
+
+  /**
+   * The route slides under the boat, so it can go round for ever, like the cards. One wave is
+   * one project, and every project sits in the same place on its wave.
+   */
+  function drawRoute() {
+    const width = water.clientWidth;
+    if (!width) return;
+    const middle = width / 2;
+    const gap = Math.min(110, width / 2.4);
+    const wave = (x: number) => 36 - 5 * Math.cos(((x - middle) / gap + loop.position) * 2 * Math.PI);
+    const trace = (from: number, to: number, shift = (_: number) => 0) => {
+      let d = "";
+      for (let n = 0; n <= 48; n++) {
+        const x = from + ((to - from) * n) / 48;
+        d += `${n ? "L" : "M"}${x.toFixed(1)} ${(wave(x) + shift(n / 48)).toFixed(1)}`;
+      }
+      return d;
+    };
+    line.setAttribute("d", trace(0, width));
+    marks.forEach((mark, i) => {
+      const d = offset(i, loop.position, count);
+      const x = middle + d * gap;
+      mark.style.transform = `translate(${x}px, ${wave(x)}px) translate(-50%, -50%)`;
+      // Under the boat, and out at the ends, a mark fades away.
+      mark.style.opacity = String(Math.min(1, Math.max(0, (Math.abs(d) - 0.2) * 4), Math.max(0, (middle - Math.abs(d) * gap) / 24)));
+    });
+    const trail = Math.max(-1.1, Math.min(1.1, tail - loop.position)) * gap;
+    wakes.forEach((wake, i) => {
+      wake.setAttribute("d", Math.abs(trail) < 4 ? "" : trace(middle, middle + trail, (t) => 9 + (i ? 1 : -1) * (2 + 7 * t)));
+    });
+    const lean = Math.max(-10, Math.min(10, trail * 0.12));
+    boat.style.transform = `translate(${middle}px, ${wave(middle) - 8}px) translate(-50%, -50%) rotate(${lean}deg)`;
   }
 
   /** Runs until the position reaches the target. More input only moves the target. */
   function run() {
+    root.setAttribute("data-moving", "");
     if (frame) return;
     before = performance.now();
     const next = (now: number) => {
-      const moving = loop.tick(Math.max(0, now - before) / 1000);
+      const step = Math.min(0.05, Math.max(0, now - before) / 1000);
+      const moving = loop.tick(step);
       before = now;
+      tail += (loop.position - tail) * (1 - Math.exp(-step * 5));
       draw();
+      // The cards have arrived; the wake still has to fade.
+      const settling = Math.abs(loop.position - tail) > 0.03;
+      if (!moving && settling) {
+        frame = requestAnimationFrame(next);
+        root.removeAttribute("data-moving");
+        return;
+      }
+      if (!settling) tail = loop.position;
       frame = moving ? requestAnimationFrame(next) : 0;
       root.toggleAttribute("data-moving", moving);
     };
-    root.setAttribute("data-moving", "");
     frame = requestAnimationFrame(next);
   }
 
@@ -221,6 +273,7 @@ function setUp(root: HTMLElement) {
     cover = !reduceMotion.matches;
     root.classList.toggle("is-cover", cover);
     loop = createLoop(count);
+    tail = 0;
     slides.forEach((slide, i) => {
       slide.style.cssText = "";
       cards[i].style.cssText = "";

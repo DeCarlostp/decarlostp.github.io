@@ -1,6 +1,6 @@
 // The boat, from Carlos's original logo (design/source/boat-logo.svg). The logo's letters are
 // filled outlines; these are the lines down their middle, so the mark can be drawn in one
-// colour at any weight, and the planned intro can move each letter. Same coordinates as the
+// colour at any weight, and the home page can move each letter. Same coordinates as the
 // original, where the lines are 13 wide.
 export const boat = {
   viewBox: "107 43 290 290",

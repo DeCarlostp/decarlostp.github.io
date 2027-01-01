@@ -6,6 +6,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { profile } from "../src/data/profile.ts";
+import { boat } from "../src/lib/boat.mjs";
 import { token } from "../src/lib/design-tokens.mjs";
 
 // require() so a globally installed Playwright (NODE_PATH) also works.
@@ -31,7 +32,7 @@ body { font-family: Geist, sans-serif; color: ${text}; -webkit-font-smoothing: a
 
 const og = page(
   `<div style="box-sizing:border-box;width:1200px;height:630px;padding:80px 88px;display:flex;flex-direction:column;justify-content:space-between;">
-    <div style="display:flex;align-items:center;gap:18px;font-family:'Geist Mono';font-size:22px;color:${accent};letter-spacing:0.08em;text-transform:uppercase;"><span style="width:14px;height:14px;border-radius:7px;background:${accent};"></span>Portfolio · Work and case studies</div>
+    <div style="display:flex;align-items:center;gap:18px;font-family:'Geist Mono';font-size:22px;color:${accent};letter-spacing:0.08em;text-transform:uppercase;"><svg width="44" height="44" viewBox="${boat.viewBox}" fill="none" stroke="${accent}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="${boat.hull}${boat.deck}${boat.flag}"/></svg>Portfolio · Work and case studies</div>
     <div style="font-size:72px;line-height:1.08;font-weight:400;letter-spacing:-0.035em;">${headline}</div>
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:24px;letter-spacing:-0.01em;color:${silver};">
       <span>${tagline}</span>

@@ -2,6 +2,26 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 01/01/2027 · Brief WEB-22: full name in the header, a boat that keeps sailing
+
+- **Header.** My full name sits beside the logo on every page. The home page has one "Get in
+  touch", beside the headline.
+- **Home page arrival.** The boat now comes out of the initials in my name, from right to left.
+  "Navigate my work" appears as the boat slows down in front of it.
+- **Loop.** About every 30 seconds another boat forms from left to right and cruises past, behind
+  the text. A pause button in the header stops it.
+- **Chart on a computer.** The islands are further apart, and the boat stays near the middle of
+  the screen and eases after the scroll. Cards open at the boat's pace.
+- **Chart on a phone.** The browser itself now holds the boat in place, so it can't lag or jump.
+  Opened projects stay open when scrolling back up.
+- **The faint numbers on the chart are gone.** They were depth readings, as on a sea chart.
+- **Project carousel.** Same cards, arrows and swiping. The boat on its route replaces the dots.
+- **Preview images** have the boat instead of the gold dot.
+- Checked in headless Chromium from 320 to 1440px: both animations frame by frame, pausing,
+  resizing, fast scrolling both ways, reduced motion, JavaScript off and the carousel checks.
+- Not checked: Safari, Firefox, a real phone or a screen reader.
+- Still to do: the boat on the LinkedIn and GitHub banners, and the case study redesign.
+
 ## 01/01/2027 · Brief WEB-21: the boat moves
 
 - **Home page intro.** C, T and P draw themselves, turn into the boat and sail to "Navigate my
@@ -488,6 +508,11 @@ The two P1 issues from the design review (`docs/reviews/impeccable-2027-01-01.md
   case study.
 
 ## Lessons
+
+- **WEB-22: on a phone, let the browser hold what should stay on the screen.** A phone scrolls
+  the page without waiting for JavaScript, so a boat moved by a script was always catching up. It
+  also jumped whenever the address bar slid away, because that counts as a resize. With
+  `position: sticky` there's nothing to catch up.
 
 - **WEB-21: content that opens on scroll must not change the page's height.** If a card takes up
   space only once it opens, the page grows while it's being scrolled and the boat's position

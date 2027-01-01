@@ -3,6 +3,8 @@
 
 export interface Profile {
   name: string;
+  /** Beside the logo in every header. C, T and P are the letters the boat is made from. */
+  fullName: string;
   email: string;
   linkedin: {
     label: string;
@@ -26,6 +28,7 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Carlos Torres",
+  fullName: "Carlos Torres Palop",
   email: "decarlostp@gmail.com",
   linkedin: {
     label: "carlos-tp",

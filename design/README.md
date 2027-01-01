@@ -64,23 +64,37 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 ## The chart
 
 - An island is a button: its mark and number, name and one-line result, always visible. The
-  contour lines and depth numbers are decoration.
+  contour lines are decoration.
 - Marks differ by shape as well as colour: dot for built and running, diamond for a team
   project, ring for a concept.
-- The boat follows the dotted route as the page scrolls, with a wake that fades behind it. The
-  nearest island's details card opens beside it, one at a time. Picking an island scrolls
-  the page there, and the boat sails along the route to it.
+- The boat follows the dotted route as the page scrolls, close to the middle of the screen, with
+  a wake behind it. The part already sailed is a solid line. Islands are 560px apart, so each
+  project gets its own stretch of scrolling.
+- A details card opens beside its island at the pace of the boat, one at a time. Picking an
+  island scrolls the page there.
 - Under `prefers-reduced-motion` the boat is only ever at an island, with no wake. Without
   JavaScript all five cards show.
-- Below 1100px: one column, a straight route on the left, and the card opens under its island
-  as the boat arrives. Opened cards stay open. With reduced motion all five show.
+- Below 1100px: one column, a straight route on the left and the boat held 42% down the screen.
+  A card opens under its island as it comes up, and stays open. With reduced motion all five show.
+
+## "More projects" on the case studies
+
+- The cards, arrows and swiping work as before. Each card also has the chart's line: island
+  number, mark and status.
+- Under the cards, the dotted route slides past the boat, which stays with the project in front.
 
 ## The boat and the signature
 
-- **Intro** (home page, about 4.5s): C, T and P draw themselves, turn into the hull, the deck
-  and mast, and the flag, then the boat sails to "Navigate my work" and its wake fades. The
-  text can be read and clicked throughout. It plays on arrival or reload, not on Back, not
-  from another page of the site and not under `prefers-reduced-motion`.
+- **Header:** the logo and the full name, in Archivo. On the home page it has no gold button,
+  because the hero has one.
+- **Arrival** (home page, about 6s): P, T and C light up in the header's name, drop into the open
+  space under it and turn into the boat, from right to left. It sails to "Navigate my work",
+  which appears as the boat slows down and then glows. It plays on a visit or a reload, not on
+  Back or from another page of the site.
+- **Loop:** about every 30 seconds another boat forms, from left to right, and cruises round the
+  hero. Further down the page it crosses the nearest gap between two sections. Boats stay behind
+  the text, leave a wake that fades, and stop with the pause button in the header.
+- None of this runs under `prefers-reduced-motion`.
 - **Header logo:** on hover or focus the boat rocks, a wave passes under it and the flag moves.
 - The boat is the original logo (`source/boat-logo.svg`) as single gold lines: no gradient and
   no fills. 13 wide on the logo's own scale, 16 under 40px, 22 in the icons.
@@ -146,7 +160,7 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 ## Link preview images
 
 - 1200x630, on `bg` with 80px and 88px padding (`screens/social-previews.png`).
-- A gold dot and a 22px uppercase mono label at the top, the title at 72px / 1.08 / 400 in
+- The gold boat and a 22px uppercase mono label at the top, the title at 72px / 1.08 / 400 in
   `text`, then a 24px silver line beside a 140px bar half filled with the accent.
 - Text only: no logos and no screenshots.
 

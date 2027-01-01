@@ -6,6 +6,7 @@ import { join } from "node:path";
 import satori from "satori";
 import sharp from "sharp";
 import type { Project } from "../data/projects";
+import { boat } from "./boat.mjs";
 import { token } from "./design-tokens.mjs";
 
 export const size = { width: 1200, height: 630 };
@@ -31,6 +32,9 @@ const fonts = await Promise.all(
 type Node = Parameters<typeof satori>[0];
 const box = (style: Record<string, string | number>, children?: string | Node[]) =>
   ({ type: "div", props: { style: { display: "flex", ...style }, children } }) as Node;
+
+const boatImage = (accent: string) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${boat.viewBox}" fill="none" stroke="${accent}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="${boat.hull}${boat.deck}${boat.flag}"/></svg>`)}`;
 
 /** The text on a project's image. */
 export function previewText(project: Project) {
@@ -61,7 +65,7 @@ export async function drawSocialImage(project: Project): Promise<Buffer> {
       },
       [
         box({ alignItems: "center", gap: 18, fontFamily: "Geist Mono", fontSize: 22, letterSpacing: "0.08em", textTransform: "uppercase", color: accent }, [
-          box({ width: 14, height: 14, borderRadius: 7, backgroundColor: accent }),
+          { type: "img", props: { src: boatImage(accent), width: 44, height: 44 } } as Node,
           box({}, label),
         ]),
         box(

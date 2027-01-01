@@ -4,22 +4,75 @@ import BoatMark from "./BoatMark.astro";
 
 interface Props {
   /** The page this header is on. */
-  current?: "work";
+  current: "home" | "work";
 }
 const { current } = Astro.props;
+const home = current === "home";
 ---
 
 <header class="border-b border-line">
   <nav aria-label="Main" class="wrap flex items-center justify-between gap-3 py-4 min-[860px]:py-7">
-    <a href="/" class="logo-link flex items-center gap-2 text-[16px] font-medium text-text hover:text-accent sm:gap-3">
-      <BoatMark size={34} water />{profile.name}</a>
-    <ul class="m-0 flex list-none items-center gap-4 p-0 text-[15px] sm:gap-8">
+    <a href="/" aria-label={profile.fullName} data-header={home ? "" : undefined} class="logo-link flex items-center gap-2 text-text hover:text-accent sm:gap-3.5">
+      <BoatMark size={34} water />
+      {/* On the home page the boat is made from these initials (src/scripts/home-boat.ts). */}
+      <span class="display text-[15px] leading-tight sm:text-[20px] min-[860px]:text-[22px]">
+        {profile.fullName.split(" ").map((word, i) => <Fragment>{i > 0 && " "}<span data-initial>{word[0]}</span>{word.slice(1)}</Fragment>)}
+      </span>
+    </a>
+    <ul class="m-0 flex list-none items-center gap-3.5 p-0 text-[15px] sm:gap-8">
       <li>
         <a href="/work" aria-current={current === "work" ? "true" : undefined} class:list={["inline-block py-2 hover:text-text", current === "work" ? "text-text" : "text-silver"]}>Work</a>
       </li>
-      {/* No room beside the button on a phone. The name links to the same page. */}
-      <li class="max-[479px]:hidden"><a href="/#about" class="inline-block py-2 text-silver hover:text-text">About</a></li>
-      <li><a href={`mailto:${profile.email}`} class="btn max-[479px]:px-3.5 max-[479px]:py-2.5 max-[479px]:text-[14px]">Get in touch</a></li>
+      {/* On a phone the home page needs the room for the pause button. */}
+      <li class:list={[home && "max-[479px]:hidden"]}><a href="/#about" class="inline-block py-2 text-silver hover:text-text">About</a></li>
+      {
+        home ? (
+          // Moving things need a way to stop them. Shown only when they can move (.sails).
+          <li class="boat-toggle">
+            <button type="button" data-boat-toggle aria-label="Pause the boat animation">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path class="when-sailing" d="M4 3h2.5v10H4zM9.5 3H12v10H9.5z" />
+                <path class="when-paused" d="M4.5 2.5v11l8.5-5.5z" />
+              </svg>
+            </button>
+          </li>
+        ) : (
+          // The home page has this button beside the headline instead.
+          <li class="max-sm:hidden"><a href={`mailto:${profile.email}`} class="btn">Get in touch</a></li>
+        )
+      }
     </ul>
   </nav>
 </header>
+
+<style>
+  .boat-toggle {
+    display: none;
+  }
+
+  :global(.sails) .boat-toggle {
+    display: block;
+  }
+
+  .boat-toggle button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-card);
+    background: transparent;
+    color: var(--color-silver);
+    cursor: pointer;
+  }
+
+  .boat-toggle button:hover {
+    border-color: var(--color-silver);
+    color: var(--color-text);
+  }
+
+  .boat-toggle button[data-paused] .when-sailing,
+  .boat-toggle button:not([data-paused]) .when-paused {
+    display: none;
+  }
+</style>

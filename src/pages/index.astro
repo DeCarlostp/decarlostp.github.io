@@ -21,19 +21,21 @@ const heading = "display text-[28px] min-[860px]:text-[36px]";
 
 <Base displayFont>
   <script is:inline>
-    // Play the boat intro on arrival or reload, not on Back or from another page here.
-    // Runs early so the button's boat doesn't show, vanish and come back.
+    // .sails: the boats may sail. .intro: play the arrival, on a visit or a reload, not on
+    // Back or from another page here. Runs early so nothing shows, vanishes and comes back.
     (() => {
       const type = performance.getEntriesByType("navigation")[0]?.type;
       const fromHere = document.referrer.startsWith(location.origin + "/");
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!calm && !location.hash && (type === "reload" || (type === "navigate" && !fromHere))) document.documentElement.classList.add("intro");
+      if (calm) return;
+      document.documentElement.classList.add("sails");
+      if (!location.hash && (type === "reload" || (type === "navigate" && !fromHere))) document.documentElement.classList.add("intro");
     })();
   </script>
-  <SiteNav />
+  <SiteNav current="home" />
 
   <main id="main">
-    <div data-hero class="wrap relative grid grid-cols-1 gap-8 pt-12 min-[960px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] min-[960px]:gap-12 min-[960px]:pt-[132px]">
+    <div data-hero class="wrap grid grid-cols-1 gap-8 pt-[76px] min-[960px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] min-[960px]:gap-12 min-[960px]:pt-[132px]">
       <div class="flex flex-col gap-7">
         <h1 class="display text-[34px] leading-[1.08] tracking-[-0.02em] text-balance min-[420px]:text-[38px] min-[1100px]:text-[50px]">
           {profile.headline}
@@ -58,9 +60,6 @@ const heading = "display text-[28px] min-[860px]:text-[36px]";
       </div>
 
       <div class="flex flex-col justify-between gap-10">
-        {/* Where the initials appear (src/scripts/boat-intro.ts): over the headline on a wide
-            screen, and just above the button on a phone. */}
-        <div data-stage aria-hidden="true" class="-mb-6 h-14 min-[960px]:absolute min-[960px]:top-6 min-[960px]:left-8 min-[960px]:mb-0 min-[960px]:h-[92px] min-[1100px]:left-[72px]"></div>
         <a data-dock href="/work" class="dock flex items-center gap-[18px] self-start rounded-card border border-outline px-[21px] py-[15px] hover:border-accent">
           <BoatMark size={56} />
           <span class="flex flex-col gap-1">
@@ -231,33 +230,65 @@ const heading = "display text-[28px] min-[860px]:text-[36px]";
 </Base>
 
 <script>
-  import "../scripts/boat-intro";
+  import "../scripts/home-boat";
 </script>
 
 <style is:global>
-  /* If the intro's script never arrives, the boat shows anyway. */
-  .intro .dock svg {
-    animation: dock-wait 6s step-end both;
+  /* The button waits for the boat. If the script never arrives it shows anyway, and it
+     shows as soon as it has keyboard focus. */
+  .intro .dock {
+    animation: wait-for-boat 8s step-end both;
   }
 
-  .dock[data-docked] {
-    animation: dock-glow 1.2s ease-out;
-  }
-
-  .intro-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  .intro .dock:not([data-near], :focus-visible) {
     pointer-events: none;
   }
 
-  @keyframes dock-wait {
+  .intro .dock:is([data-near], :focus-visible) {
+    animation: appear 0.7s ease-out both;
+  }
+
+  .dock[data-docked] {
+    animation: dock-glow 1.4s ease-out;
+  }
+
+  [data-initial] {
+    transition: color 0.35s ease;
+  }
+
+  [data-initial][data-lit] {
+    color: var(--color-accent);
+  }
+
+  /* So a boat at z-index -1 is still in front of the page's background. */
+  body {
+    isolation: isolate;
+  }
+
+  /* Behind the text and the cards, except while the letters leave the name. */
+  .sea {
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .sea[data-front] {
+    z-index: 1;
+  }
+
+  @keyframes wait-for-boat {
     from {
       opacity: 0;
     }
     to {
       opacity: 1;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
     }
   }
 
