@@ -63,7 +63,7 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 
 ## The chart
 
-- An island is a button: its mark and number, name and one-line result, always visible. The
+- An island is a button: its mark, name and one-line result, always visible. The
   contour lines are decoration.
 - Marks differ by shape as well as colour: dot for built and running, diamond for a team
   project, ring for a concept.
@@ -79,21 +79,27 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 
 ## "More projects" on the case studies
 
-- The cards, arrows and swiping work as before. Each card also has the chart's line: island
-  number, mark and status.
-- Under the cards, the dotted route slides past the boat, which stays with the project in front.
+- A small version of the chart: five islands either side of the dotted route, with the boat on it.
+  Island names show from 860px. On a phone the islands have only their marks.
+- The boat starts at the project being read. Once the chart is on screen, it sails to the next one.
+- Dragging the boat opens each project's card as it gets close. Picking an island, swiping the card
+  and the arrow keys work too. One card at a time, in the same place, so the page never changes
+  height.
+- No project numbers here, on the chart or in the list.
 
 ## The boat and the signature
 
-- **Header:** the logo and the full name, in Archivo. On the home page it has no gold button,
-  because the hero has one.
-- **Arrival** (home page, about 6s): P, T and C light up in the header's name, drop into the open
-  space under it and turn into the boat, from right to left. It sails to "Navigate my work",
-  which appears as the boat slows down and then glows. It plays on a visit or a reload, not on
-  Back or from another page of the site.
-- **Loop:** about every 30 seconds another boat forms, from left to right, and cruises round the
-  hero. Further down the page it crosses the nearest gap between two sections. Boats stay behind
-  the text, leave a wake that fades, and stop with the pause button in the header.
+- **Top of the page:** the logo and the full name, centred, in Archivo. No menu and no buttons.
+- **Arrival** (home page): C, T and P light up in the name, jump to the left and turn into the boat.
+  It drops into the water beside "Carlos" with a splash and rings, steadies, and sails to "Navigate
+  my work", which appears as the boat slows down and then glows. It plays on a visit or a reload,
+  not on Back or from another page of the site.
+- **Loop:** the next boats launch the same way, cruise round the page and come back to the name from
+  the right, where they turn into its letters again. Shortly after, the next one jumps out.
+  Further down the page a boat crosses the nearest gap between two sections. Boats stay behind the
+  text and leave a wake that fades.
+- **Pausing:** pressing the name, or Enter on it from the keyboard, stops the boats and dims the logo.
+  Pressing it again plays them.
 - None of this runs under `prefers-reduced-motion`.
 - **Header logo:** on hover or focus the boat rocks, a wave passes under it and the flag moves.
 - The boat is the original logo (`source/boat-logo.svg`) as single gold lines: no gradient and

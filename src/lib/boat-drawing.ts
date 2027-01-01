@@ -19,6 +19,13 @@ export const part = (t: number, from: number, to: number) => clamp((t - from) / 
 /** Arrives a touch too far and settles, like something floating. */
 const settle = (t: number) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
 
+export const splashLife = 1.5;
+/** Spray to both sides, the same every time: how far out and up it goes, in boat widths. */
+const spray = Array.from({ length: 26 }, (_, i) => {
+  const spread = ((i * 7) % 13) / 12;
+  return { side: i % 2 ? 1 : -1, out: 0.2 + spread * 1.35, up: 3.3 - spread * 1.3 + ((i * 5) % 4) * 0.12, late: ((i * 3) % 5) * 0.022 };
+});
+
 const samples = 40;
 function sample(d: string): Point[] {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -114,6 +121,38 @@ export function createArtist(pen: CanvasRenderingContext2D) {
       pen.globalAlpha = 1;
     },
 
+    /** What a boat throws up when it drops in, `age` seconds ago: spray, and rings going out. */
+    splash(x: number, y: number, size: number, age: number) {
+      if (age < 0 || age > splashLife) return;
+      pen.strokeStyle = water;
+      pen.lineCap = "round";
+      for (const { side, out, up, late } of spray) {
+        const t = age - late;
+        if (t < 0) continue;
+        const px = (at: number) => x + side * size * (0.3 + out * at);
+        const py = (at: number) => y - size * (up * at - 3.5 * at * at);
+        // Gone once it's back in the water.
+        if (py(t) > y + 2) continue;
+        pen.globalAlpha = 0.85 * (1 - age / splashLife);
+        pen.lineWidth = 2;
+        pen.beginPath();
+        pen.moveTo(px(Math.max(0, t - 0.045)), py(Math.max(0, t - 0.045)));
+        pen.lineTo(px(t), py(t));
+        pen.stroke();
+      }
+      for (const late of [0, 0.16, 0.34]) {
+        const t = (age - late) / (splashLife - late);
+        if (t <= 0) continue;
+        const reach = size * (0.45 + 1.15 * (1 - (1 - t) ** 2));
+        pen.globalAlpha = 0.55 * (1 - t) ** 1.4;
+        pen.lineWidth = 1.5;
+        pen.beginPath();
+        pen.ellipse(x, y, reach, reach * 0.16, 0, 0, Math.PI * 2);
+        pen.stroke();
+      }
+      pen.globalAlpha = 1;
+    },
+
     /** Two lines spreading from the stern, with a small wave here and there between them. */
     wake(drops: Drop[], now: number, life: number) {
       pen.strokeStyle = water;
@@ -123,7 +162,8 @@ export function createArtist(pen: CanvasRenderingContext2D) {
         if (age >= 1) return;
         const fade = (1 - age) ** 1.5;
         const next = drops[i + 1];
-        if (next) {
+        // A course can leave one edge of the screen and come back at another.
+        if (next && Math.hypot(next.x - drop.x, next.y - drop.y) < 60) {
           const older = drop.size * (0.1 + age * 0.24);
           const newer = next.size * (0.1 + ((now - next.born) / life) * 0.24);
           pen.lineWidth = 1.5;
@@ -151,18 +191,25 @@ export function createArtist(pen: CanvasRenderingContext2D) {
   };
 }
 
-/** A course through these points, with rounded corners: where the boat is after `s` pixels. */
-export function plotCourse(points: Point[], radius: number) {
+/**
+ * A course through these points, with rounded corners: where the boat is after `s` pixels. Each
+ * leg starts where it says, so the boat can leave one edge of the screen and return at another.
+ */
+export function plotCourse(legs: Point[][], radius: number) {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
   const towards = (a: Point, b: Point, by: number): Point => {
     const t = Math.min(0.5, by / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1));
     return [mix(a[0], b[0], t), mix(a[1], b[1], t)];
   };
-  let d = `M${points[0]}`;
-  for (let i = 1; i < points.length - 1; i++) {
-    d += `L${towards(points[i], points[i - 1], radius)}Q${points[i]} ${towards(points[i], points[i + 1], radius)}`;
+  let d = "";
+  for (const points of legs) {
+    d += `M${points[0]}`;
+    for (let i = 1; i < points.length - 1; i++) {
+      d += `L${towards(points[i], points[i - 1], radius)}Q${points[i]} ${towards(points[i], points[i + 1], radius)}`;
+    }
+    d += `L${points.at(-1)}`;
   }
-  path.setAttribute("d", `${d}L${points.at(-1)}`);
+  path.setAttribute("d", d);
   const length = path.getTotalLength();
   return {
     length,

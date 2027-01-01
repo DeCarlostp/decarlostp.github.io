@@ -58,16 +58,13 @@ const line = stops.reduce((d, { left, y }, i) => {
                 <path class="contour-near" d={stop.outline} transform="scale(1.2)" vector-effect="non-scaling-stroke" />
                 <path class="contour" d={stop.outline} vector-effect="non-scaling-stroke" />
               </svg>
-              <span class="island-number"><Mark mark={stop.mark} color={stop.color} />{stop.number}</span>
+              <Mark mark={stop.mark} color={stop.color} />
               <span class="island-name">{stop.name}</span>
               <span class="island-result">{stop.result}</span>
             </button>
 
             <article id={`island-${stop.slug}`} class="card details" data-details data-open={i === 0 ? "" : undefined}>
-              <p class="label m-0 flex flex-wrap items-center justify-between gap-x-3 text-[12px]">
-                <span>Island {stop.number} of {String(stops.length).padStart(2, "0")}</span>
-                <span class="inline-flex items-center gap-2"><Mark mark={stop.mark} color={stop.color} />{stop.status}</span>
-              </p>
+              <p class="label m-0 flex items-center gap-2 text-[12px]"><Mark mark={stop.mark} color={stop.color} />{stop.status}</p>
               <h2 class="display text-[22px] leading-[1.15] text-balance">{stop.title}</h2>
               <p class="m-0 text-[15px] leading-[1.55] text-silver">{stop.text}</p>
               <dl class="m-0 grid grid-cols-3 gap-3 border-y border-line py-3.5 font-mono">
@@ -252,15 +249,6 @@ const line = stops.reduce((d, { left, y }, i) => {
   .island[data-here] .contour {
     stroke: var(--color-silver);
     stroke-opacity: 1;
-  }
-
-  .island-number {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-label);
   }
 
   .island-name {

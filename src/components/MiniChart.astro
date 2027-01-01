@@ -1,0 +1,274 @@
+---
+// "More projects" at the foot of a case study: the chart again, small. The boat starts at this
+// project, and each project's card appears as the boat gets to its island. Drag the boat, pick
+// an island, swipe the card or use the arrow keys (src/scripts/mini-chart.ts).
+// Without JavaScript it's a list of the cards.
+import { route } from "../data/projects";
+import { islands } from "../lib/islands";
+import { across, routeY } from "../lib/mini-route";
+import BoatMark from "./BoatMark.astro";
+import Mark from "./Mark.astro";
+
+interface Props {
+  /** Slug of the page this is on. */
+  current: string;
+}
+const { current } = Astro.props;
+const count = route.length;
+const here = route.findIndex((stop) => stop.slug === current);
+
+const line = Array.from({ length: 121 }, (_, n) => {
+  const at = -0.5 + (count * n) / 120;
+  return `${n ? "L" : "M"}${(across(at, count) * 1000).toFixed(1)} ${routeY(at).toFixed(2)}`;
+}).join("");
+---
+
+<section class="mini" aria-labelledby="more-projects" data-mini-chart data-here={here}>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+    <h2 id="more-projects" class="label m-0 font-normal min-[860px]:text-[14px]">More projects</h2>
+    <p class="mini-hint m-0 text-[14px] text-label" aria-hidden="true">Drag the boat, or pick an island.</p>
+  </div>
+
+  <div class="mini-sea" data-sea hidden>
+    {/* The keyboard and screen readers steer with this. The boat shows its focus. */}
+    <input type="range" class="mini-helm" data-helm min="0" max={count - 1} step="1" value={here} aria-label="Sail to a project" aria-valuetext={route[here].name} />
+    <svg class="mini-route" viewBox="0 0 1000 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d={line} vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <svg class="mini-wake" fill="none" aria-hidden="true"><path data-wake></path><path data-wake></path></svg>
+    {
+      route.map((stop, i) => (
+        <div class:list={["mini-island", i % 2 === 0 ? "is-above" : "is-below"]} data-island aria-hidden="true" style={`left:${across(i, count) * 100}%`}>
+          <svg viewBox="-180 -115 360 230" preserveAspectRatio="none" fill="none">
+            <path class="contour-near" d={islands[i % islands.length]} transform="scale(1.2)" vector-effect="non-scaling-stroke" />
+            <path class="contour" d={islands[i % islands.length]} vector-effect="non-scaling-stroke" />
+          </svg>
+          <Mark mark={stop.mark} color={stop.color} />
+          <span class="mini-name">{stop.name}</span>
+        </div>
+      ))
+    }
+    <div class="mini-boat" data-boat><BoatMark size={44} /></div>
+  </div>
+
+  <ul class="mini-cards" data-cards>
+    {
+      route.map((stop, i) => (
+        <li class="card mini-card" data-card data-name={stop.name}>
+          <div class="flex flex-col gap-3">
+            <p class="label m-0 flex items-center gap-2 text-[12px]"><Mark mark={stop.mark} color={stop.color} />{stop.status}</p>
+            <h3 class="m-0 text-[22px] leading-[1.2] font-medium tracking-[-0.01em] text-balance min-[860px]:text-[26px]">{stop.title}</h3>
+            <p class="m-0 text-[15px] leading-[1.55] text-silver">{stop.text}</p>
+            {stop.note && <p class="m-0 text-[13px] text-silver">{stop.note}</p>}
+          </div>
+          <div class="flex flex-col justify-between gap-5">
+            <dl class="m-0 grid grid-cols-3 gap-3 border-y border-line py-3.5 font-mono">
+              {stop.facts.map(({ value, label }) => (
+                <div class="flex min-w-0 flex-col-reverse justify-end gap-1">
+                  <dt class="text-[12px] leading-[1.35] text-label">{label}</dt>
+                  <dd class="m-0 text-[16px] tracking-[-0.03em]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {i === here ? (
+              <p class="m-0 py-3 text-[15px] text-label">You're on this page.</p>
+            ) : (
+              <a href={stop.href} class="btn btn-outline self-start" draggable="false">
+                Read the case study<span class="sr-only">: {stop.name}</span> <span aria-hidden="true" class="text-accent">→</span>
+              </a>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import "../scripts/card-zoom";
+  import "../scripts/mini-chart";
+</script>
+
+<style>
+  .mini-hint {
+    display: none;
+  }
+
+  .mini.is-live .mini-hint {
+    display: block;
+  }
+
+  .mini-sea {
+    position: relative;
+    height: 168px;
+    margin-top: 12px;
+    /* Sideways is the boat's; up, down and pinching stay the page's. */
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+  }
+
+  .mini-sea[hidden] {
+    display: none;
+  }
+
+  .mini-helm {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mini-route,
+  .mini-wake {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    stroke: var(--color-silver);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .mini-route {
+    stroke-opacity: 0.5;
+    stroke-dasharray: 2 9;
+    mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent);
+  }
+
+  .mini-wake {
+    stroke-opacity: 0.55;
+    overflow: visible;
+  }
+
+  .mini-island {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: min(18%, 184px);
+    height: 32%;
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+
+  .is-above {
+    top: 19%;
+  }
+
+  .is-below {
+    top: 81%;
+  }
+
+  .mini-island svg {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .mini-sea {
+    isolation: isolate;
+  }
+
+  .contour {
+    fill: var(--color-card);
+    stroke: var(--color-label);
+    stroke-opacity: 0.6;
+    stroke-width: 1.2;
+    transition: stroke-opacity 0.2s ease;
+  }
+
+  .contour-near {
+    stroke: var(--color-line);
+  }
+
+  .mini-island:hover .contour,
+  .mini-island[data-near] .contour {
+    stroke: var(--color-silver);
+    stroke-opacity: 1;
+  }
+
+  /* No room for names on a phone. The card under the chart has them. */
+  .mini-name {
+    display: none;
+    max-width: 78%;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .mini-boat {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 6px;
+    border-radius: var(--radius-card);
+    cursor: grab;
+  }
+
+  .mini-sea[data-held],
+  .mini-sea[data-held] .mini-boat {
+    cursor: grabbing;
+  }
+
+  .mini-helm:focus-visible ~ .mini-boat {
+    outline: 2px solid var(--color-text);
+    outline-offset: 0;
+  }
+
+  .mini-cards {
+    display: grid;
+    gap: 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mini-card {
+    display: grid;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  /* All in one place, and the script opens the one the boat is at. */
+  .is-live .mini-cards {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .is-live .mini-card {
+    grid-area: 1 / 1;
+    opacity: var(--open, 0);
+    transform: translateY(calc((1 - var(--open, 0)) * -18px)) scale(calc(0.96 + 0.04 * var(--open, 0)));
+    transform-origin: var(--from, 50%) 0;
+  }
+
+  .is-live .mini-card:not([data-open]) {
+    visibility: hidden;
+  }
+
+  @media (min-width: 860px) {
+    .mini-sea {
+      height: 280px;
+      margin-top: 20px;
+    }
+
+    .mini-name {
+      display: block;
+    }
+
+    .mini-card {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
+      padding: 28px;
+    }
+  }
+</style>

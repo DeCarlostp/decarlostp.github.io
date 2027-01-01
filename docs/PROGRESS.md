@@ -2,6 +2,26 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 01/01/2027 · Brief WEB-23: the boat launches from my name, and a mini chart
+
+- **Top of the page.** The logo and my full name are centred. Work, About and the pause button are
+  gone, on the home page and the Work pages.
+- **Launch.** C, T and P light up, jump to the left and become the boat, which lands with a splash,
+  steadies and sails off from beside "Carlos". The first one goes to "Navigate my work".
+- **Loop.** Later boats cruise round the page, come back to my name from the right and turn into its
+  letters. Soon after, the next one jumps out.
+- **Pausing.** Pressing my name stops the boat, and pressing it again starts it. It works from the
+  keyboard too.
+- **"More projects" is a mini chart.** It replaces the carousel. The boat can be dragged along the
+  route, and each project appears as the boat gets close. Islands can also be picked, the card can
+  be swiped, and the arrow keys work.
+- **No more project numbers** on the chart, the list or the home page's route.
+- Checked in headless Chromium from 320 to 1280px: the launch and loop frame by frame, pausing by
+  mouse and keyboard, resizing, fast scrolling, reduced motion, JavaScript off and the new
+  `npm run check-mini-chart`.
+- Not checked: Safari, Firefox, a real phone or a screen reader.
+- Still to do: the boat on the LinkedIn and GitHub banners, and the case study redesign.
+
 ## 01/01/2027 · Brief WEB-22: full name in the header, a boat that keeps sailing
 
 - **Header.** My full name sits beside the logo on every page. The home page has one "Get in

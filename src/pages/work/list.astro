@@ -19,9 +19,9 @@ import { route } from "../../data/projects";
             <li class="border-b border-line">
               <a
                 href={stop.href}
-                class="grid grid-cols-[44px_minmax(0,1fr)_20px] items-baseline gap-x-3 gap-y-2 py-6 text-text hover:bg-card min-[860px]:grid-cols-[56px_minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)_40px] min-[860px]:items-center min-[860px]:gap-x-6 min-[860px]:px-3"
+                class="grid grid-cols-[16px_minmax(0,1fr)_20px] items-baseline gap-x-3 gap-y-2 py-6 text-text hover:bg-card min-[860px]:grid-cols-[20px_minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)_40px] min-[860px]:items-center min-[860px]:gap-x-6 min-[860px]:px-3"
               >
-                <span class="label inline-flex items-center gap-2"><Mark mark={stop.mark} color={stop.color} />{stop.number}</span>
+                <Mark mark={stop.mark} color={stop.color} />
                 <span class="flex flex-col gap-1">
                   <span class="text-[20px] leading-[1.25] font-medium">{stop.name}</span>
                   <span class="text-[13px] text-label">{stop.status}</span>

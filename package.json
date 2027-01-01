@@ -16,7 +16,7 @@
     "strip-photo-metadata": "node scripts/strip-photo-metadata.mjs",
     "check-data": "node scripts/check-gold-data.mjs",
     "check-previews": "node scripts/check-social-previews.mjs",
-    "check-carousel": "node scripts/check-carousel.mjs",
+    "check-mini-chart": "node scripts/check-mini-chart.mjs",
     "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
