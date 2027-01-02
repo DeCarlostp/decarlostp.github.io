@@ -1,0 +1,36 @@
+---
+// A screen of the project's own app on a phone. Until there's a screenshot it says so, and shows
+// only the names of the app's tabs.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { Project } from "../../data/projects";
+
+interface Props {
+  project: Project;
+  title: string;
+}
+const { project, title } = Astro.props;
+const shots = project.caseStudy!.screenshots ?? [];
+const shot = shots.find((s) => s.title === title);
+if (!shot) throw new Error(`${project.slug} has no screenshot called ${title} in projects.ts.`);
+const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/*/*.{jpg,jpeg,png,webp,avif}", { eager: true });
+const image = shot.file && files[`/src/assets/${project.slug}/${shot.file}`]?.default;
+if (shot.file && (!image || !shot.alt?.trim())) throw new Error(`${project.slug}: ${shot.file} needs a file and alt text.`);
+const tabs = project.caseStudy!.tabs ?? [];
+---
+
+<div class="screen">
+  {
+    image ? (
+      <Image src={image} alt={shot.alt!} widths={[270, 540, 810]} sizes="270px" format="webp" class="size-full object-cover" />
+    ) : (
+      <Fragment>
+        <div>
+          <p class="display text-[24px] min-[1000px]:text-[28px]">{title}</p>
+          <p class="label m-0">Screenshot<br />coming soon</p>
+        </div>
+        <ul aria-hidden="true">{tabs.map((tab) => <li class:list={[tab === title && "font-medium text-text"]}>{tab}</li>)}</ul>
+      </Fragment>
+    )
+  }
+</div>

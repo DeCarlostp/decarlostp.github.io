@@ -4,9 +4,8 @@ Mockups for the portfolio site, made on a design canvas. They are the
 reference for the build, not production code.
 
 The home page and the Work pages changed in WEB-19. Their source is the boat pathway
-canvas, and `screens/web-19-*.png` show the build. Case studies still have the WEB-15 look
-(`screens/web-15-case-study.png`) until their redesign. The older mockups below are
-still the reference for layout and copy, but not for colour, weight or radius.
+canvas, and `screens/web-19-*.png` show the build. The case studies changed in WEB-25
+(`screens/web-25-*.png`). The older mockups below are kept as history.
 
 ## What to build
 
@@ -16,10 +15,8 @@ still the reference for layout and copy, but not for colour, weight or radius.
 - **The work** (`screens/web-19-chart.png`, `web-19-chart-phone.png`, `web-19-list.png`).
   Five islands down a dotted route, or the same five as rows.
 - The bento home page (`home-b-bento.*`, `web-15-home.png`) is the old one.
-- **Project pages: the case-study layout** (`screens/project-page-part-1.png`,
-  `screens/project-page-part-2.png`, `source/project-page.dc.html`).
-  Header and facts, a video slot near the top, then The problem, How it
-  works, Decisions, Results, What I learned, and "More projects".
+- **Case studies** (`screens/web-25-*.png`). Three layouts, described under "Case studies" below.
+  The old one is `project-page-*` and `web-15-case-study.png`.
 - Direction A (`home-a-case-studies.*`) was the alternative home page. Keep
   it for reference only; its calmer project rows may be reused later.
 
@@ -40,25 +37,21 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 | `label` | `#9AA19D` | small labels and notes |
 | `text` | `#F4F4F2` | headings, body text, focus outline |
 | `accent` (gold) | `#C9A54C`, hover `#E2C36F` | main button, links, one highlight per section |
-| `line` | `#2A2E2B` | dividers, the other three sides of a card, chart tooltip |
+| `line` | `#2A2E2B` | dividers, the other three sides of a card |
 | `outline` | `#3A3F3C` | outlined buttons, badges, progress track |
 | `mark-1` to `mark-5` | `#E0885A` `#6FB3A8` `#D0705E` `#8FA8DE` `#93BF74` | one per project, in route order, on small marks only |
 | `band-1` to `band-5` | `#E3EFE7` `#B4D1BE` `#86B097` `#619273` `#497758` | contract size in charts, smallest to largest |
 
 - **Accent per project.** `accent` in `projects.ts` changes `--accent` on that case study
   and its preview image. The hover shade follows from it. No project sets one yet.
-- **Case study hero.** A 13px uppercase mono label in gold, the headline,
-  silver intro text, a gold main button and an outlined second one. Case studies use
-  their kicker as the label.
 - **Stat cards.** Card with the silver edge and a mono number. One per section is gold.
-- Home and Work headings: **Archivo** at width 125, weight 500. Home headline 50px / 1.08 (34-38px on a
+- Headings: **Archivo** at width 125, weight 500. Home headline 50px / 1.08 (34-38px on a
   phone), page title 56px, section headings 36px (28px on a phone).
-- Type: **Geist** for text, **Geist Mono** for labels, numbers and stats. Case study headings are
-  weight 400: headline 64px / 1.05 / -0.035em, h2 22-28px. Body 15-20px / 1.5-1.6.
+- Type: **Geist** for text, **Geist Mono** for labels, numbers and stats. Body 15-20px / 1.5-1.6.
   Text inside diagrams stays in Geist, because the boxes are measured for it.
-- Radius: 8px for every box, button and badge. Dots and flow stages are circles, and a
+- Radius: 8px for every box, button and badge. The phone around an app's screen is 30px. Dots and flow stages are circles, and a
   bar's ends are 4px.
-- Content width 1280px with 72px gutters (home and Work), 1080px with 32px (project pages).
+- Content width 1280px with 72px gutters. The Ledger layout is 1000px wide.
 - Dark theme only. Text contrast at least 4.5:1.
 
 ## The chart
@@ -76,6 +69,22 @@ colour is written in another file under `src/`, or if a pair below drops under 4
   JavaScript all five cards show.
 - Below 1100px: one column, a straight route on the left and the boat held 42% down the screen.
   A card opens under its island as it comes up, and stays open. With reduced motion all five show.
+
+## Case studies
+
+- A skimming reader gets about five findings, each one sentence in Archivo with a figure or a
+  word beside it. What backs it up is under it, and the rest is folded.
+- All of them share the top (back to the chart, status, title, one paragraph), the facts, the mini
+  chart and the contact block. Each project adjusts its layout to what it has to show.
+- **Route:** a dotted route between the sections, with an island holding each figure and the boat
+  sailing down it at 45% of the screen. One column below 1000px, with the boat held by CSS as on
+  the chart. Credit Dragon opens on the finals photo. deCarlos Kitchen has phone screens in place of its first
+  three islands.
+- **System:** opens on a framed chart with one island per stage. Picking one sails the boat there and shows
+  what happens in it. Databricks has its chart slider under it. Secure settlement has a lane for each party.
+- **Ledger:** one line per finding with its figure on the right. The last line is the total, with a double
+  rule under it. Bank reconciliation uses it, with the live app's button at the top.
+- Under `prefers-reduced-motion` the route's boat is only ever at a stop, and nothing slides.
 
 ## "More projects" on the case studies
 
@@ -115,12 +124,13 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 - One measure per chart. Single-series bars are silver; size bands use the
   green scale above, light for small contracts to dark for $10M and over, so they differ
   in lightness as well as colour.
-- Bars are horizontal and 20px thick, with the name and a note above each bar
-  and the number at its end. Text is never in a series colour. Text on a band is
-  the page background colour, except on the darkest, where it is Text.
-- Every chart has a visible caption, a hover or tap tooltip and a data table. The bar the
-  tooltip is about gets an outline. The others aren't dimmed, so their labels stay readable.
-  With JavaScript off, only the caption and the table show.
+- Bars are horizontal and 20px thick (24px when stacked), with the name and a note above each bar
+  and the number at the right. Text is never in a series colour. Text on a band is
+  the page background colour, except on the darkest, where it is Text. A band too narrow for its
+  share has it listed under the bar.
+- Every chart has a visible caption and a data table, folded under it.
+- The four charts are in a slider: a sideways scroller with arrows, dots, a count and the arrow keys. It
+  works by swiping without JavaScript.
 - No animation.
 
 ## Architecture diagrams
@@ -128,8 +138,7 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 - Inline SVG in the site's tokens: a card, `bg` boxes with an `outline` border, `label`
   arrows and a silver dot before each stage name. Results sit in small boxes at the foot
   of a stage, with at most one in the accent colour.
-- Full width under the "How it works" heading, then a caption, then one line per stage.
-  That list replaces the step cards in the mockup.
+- Folded under "The full architecture", with a caption.
 - Left to right from 1024px. Below that, the same content stacked top to bottom.
 
 ## Image zoom
@@ -139,25 +148,6 @@ colour is written in another file under `src/`, or if a pair below drops under 4
   size" link.
 - A click anywhere, Esc or the close button (44px, top right) zooms it back. Under
   `prefers-reduced-motion` it only fades.
-
-## More projects
-
-- At the foot of every case study, and the way to the next project: one card per project,
-  with its link preview image, in portfolio order starting with the current one and looping.
-- The front card is flat, with a gold edge under the silver one. The others sit behind it,
-  turned, smaller and faded.
-- Under the cards, centred: previous arrow, three dots, next arrow. The middle dot is gold
-  and bigger and stands for the card in front; the other two stand for its neighbours.
-  Arrows are 44px with a silver outline, 8px radius and a gold focus ring.
-- Below 768px the front card is 82% of the screen with about 8% of each neighbour showing,
-  barely turned. The title under the image gives way to one caption in 14px Geist: the
-  short name and its key fact (`preview.caption` in `projects.ts`).
-- Swipe, trackpad, mouse drag, the arrow buttons or the arrow keys move it, one project a
-  press. A click on a card behind brings it forward; a click on the front card opens the page.
-- Opening the front card grows its image into the next page's header (View Transitions API,
-  420ms, the image zoom's easing) while the page fades in under it. Without the API, under
-  `prefers-reduced-motion` and for every other move between case studies, it only fades.
-- Under `prefers-reduced-motion`, and without JavaScript, it's a flat row that scrolls.
 
 ## Icons
 
@@ -178,11 +168,8 @@ colour is written in another file under `src/`, or if a pair below drops under 4
 
 - Every figure is real and comes from a project's repo (tests, rows,
   reconciliation totals). Never invent a value.
-- Anything not ready yet shows a "Coming soon" card (a badge, a title and one
-  line), never bracket text. It has the shape of the real thing: 16:9, a phone
-  screen, or just its content for text. Still to come: the walkthrough and demo
-  videos, the ANZ escrow architecture diagram, the deCarlos Kitchen screenshots and its
-  "What I learned".
+- Anything not ready yet says "coming soon", never bracket text. Still to come: the walkthrough and
+  demo videos, the deCarlos Kitchen screenshots and its "What I learned".
 - Every home page figure names its project and links to its page, and the page shows
   the same figure.
 - The ANZ escrow page is a concept design, so it has a status in place of a

@@ -1,0 +1,140 @@
+---
+// The parts of a case study that back up a finding (src/data/case-pages.ts), from projects.ts.
+import type { ImageMetadata } from "astro";
+import type { Block } from "../../data/case-pages";
+import type { Project } from "../../data/projects";
+import ArchitectureDiagram from "../ArchitectureDiagram.astro";
+import ZoomImage from "../ZoomImage.astro";
+
+interface Props {
+  project: Project;
+  blocks: Block[];
+  /** The finding's heading. A title or first sentence that only repeats it is left out. */
+  heading: string;
+}
+const { project, blocks, heading } = Astro.props;
+const study = project.caseStudy!;
+const learned = study.learned ?? [];
+const said = heading.replace(/\.$/, "");
+const unsaid = (text: string) =>
+  text.startsWith(said) ? text.slice(said.length).replace(/^[.:]\s*(.)/, (_, first: string) => first.toUpperCase()) : text;
+/** Steps in the escrow data are numbered; the layouts show the order themselves. */
+const plain = (label: string) => label.replace(/^\d+ · /, "");
+
+const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/*/*.{jpg,jpeg,png,webp,avif}", { eager: true });
+function asset(file?: string, alt?: string) {
+  const found = files[`/src/assets/${project.slug}/${file}`];
+  if (!found || !alt?.trim()) throw new Error(`${project.slug}: "${file}" needs a file in src/assets/${project.slug}/ and alt text in projects.ts.`);
+  return { src: found.default, alt };
+}
+const example = study.spotlights?.find((spot) => spot.example);
+---
+
+{
+  blocks.map((block) => {
+    switch (block.part) {
+      case "text":
+        return <p>{block.text}</p>;
+      case "problem":
+      case "idea":
+      case "howItWorksNote":
+        return <p>{study[block.part]}</p>;
+      case "background":
+        return study.background?.map((text) => <p>{text}</p>);
+      case "learned":
+        return learned.slice(block.from, block.to).map((text) => <p>{unsaid(text)}</p>);
+      case "decisions":
+      case "spotlights":
+        return (
+          <ul class="points">
+            {(study[block.part] ?? []).slice(block.from, block.to).map(({ title, text }) => (
+              <li>
+                {title !== said && <h3>{title}</h3>}
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        );
+      case "steps":
+        return (
+          <ol class="steps">
+            {study.steps.map((step) => (
+              <li>
+                <span class="text-text font-medium">{plain(step.label)}</span>
+                <span>{step.text}</span>
+              </li>
+            ))}
+          </ol>
+        );
+      case "results":
+        return (
+          <dl class="figures">
+            {study.results?.map(({ value, label }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        );
+      case "myPart":
+        return (
+          <Fragment>
+            <ul class="bullets">{study.myPart?.items.map((item) => <li>{item}</li>)}</ul>
+            <p>{study.myPart?.note}</p>
+          </Fragment>
+        );
+      case "whatsNext":
+        return (
+          <Fragment>
+            {study.whatsNextNote && <p>{study.whatsNextNote}</p>}
+            <ul class="bullets">{study.whatsNext?.map((item) => <li>{item}</li>)}</ul>
+          </Fragment>
+        );
+      case "example":
+        return (
+          <Fragment>
+            <p>{example?.text}</p>
+            <dl class="sums">
+              {example?.example?.lines.map(({ label, value }) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+              <div>
+                <dt>{example?.example?.result.label}</dt>
+                <dd>{example?.example?.result.value}</dd>
+              </div>
+            </dl>
+          </Fragment>
+        );
+      case "liveApp":
+        return project.links.live && (
+          <p>
+            <a href={project.links.live} class="link inline-block py-2">{project.links.live.replace("https://", "")}</a>
+          </p>
+        );
+      case "photo": {
+        const photo = study.photos![0];
+        return (
+          <figure>
+            <ZoomImage {...asset(photo.file, photo.alt)} label={photo.caption ?? photo.alt} widths={[480, 800, 1200]} sizes="(min-width: 1000px) 540px, 90vw" />
+            {photo.caption && <figcaption>{photo.caption}</figcaption>}
+          </figure>
+        );
+      }
+      case "screenshot": {
+        const shot = study.screenshot!;
+        return (
+          <figure>
+            <ZoomImage {...asset(shot.file, shot.alt)} label={shot.title} widths={[480, 800, 1200]} sizes="(min-width: 1000px) 540px, 90vw" quality={90} />
+            <figcaption>{shot.caption}</figcaption>
+          </figure>
+        );
+      }
+      case "diagram":
+        return study.diagram && <ArchitectureDiagram id={`${project.slug}-diagram`} diagram={study.diagram} />;
+    }
+  })
+}

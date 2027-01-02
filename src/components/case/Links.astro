@@ -1,0 +1,17 @@
+---
+// The project's buttons: the live app in gold when there is one, then the code.
+import type { Project } from "../../data/projects";
+
+interface Props {
+  project: Project;
+}
+const { live, code } = Astro.props.project.links;
+const { video } = Astro.props.project.caseStudy!;
+const team = Astro.props.project.chart.mark === "team";
+---
+
+<div class="flex flex-wrap items-center gap-3">
+  {live && <a href={live} class="btn">Open the live app</a>}
+  {code && <a href={code} class="btn btn-outline">{team ? "Team repository" : "Code on GitHub"}</a>}
+  {!video.src && <span class="text-[14px] text-label">{video.title} coming soon</span>}
+</div>

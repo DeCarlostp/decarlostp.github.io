@@ -1,0 +1,57 @@
+---
+// Sections down a dotted route, each with an island or a screen of the app beside it, and the
+// boat sailing between them. On wide screens src/scripts/case-study.ts draws the route and moves
+// the boat. In one column the route is straight and CSS holds the boat on the screen, as on the chart.
+import type { CasePage } from "../../data/case-pages";
+import type { Project } from "../../data/projects";
+import BoatMark from "../BoatMark.astro";
+import Blocks from "./Blocks.astro";
+import Evidence from "./Evidence.astro";
+import Facts from "./Facts.astro";
+import Intro from "./Intro.astro";
+import Island from "./Island.astro";
+import Links from "./Links.astro";
+import Screen from "./Screen.astro";
+
+interface Props {
+  project: Project;
+  page: Extract<CasePage, { layout: "route" }>;
+  color: string;
+}
+const { project, page, color } = Astro.props;
+---
+
+<article class:list={["wrap case route", page.photo && "has-photo"]} data-route>
+  <header data-hero data-route-start>
+    <Intro project={project} color={color} />
+    {page.photo && <Blocks project={project} blocks={[{ part: "photo" }]} heading="" />}
+    <Facts project={project} />
+    <Links project={project} />
+  </header>
+
+  <svg class="route-line" fill="none" aria-hidden="true"><path data-route-ahead></path><path data-route-sailed></path></svg>
+
+  {
+    page.findings.map((finding, i) => (
+      <section class:list={["stop", finding.screen && "has-screen"]} data-stop aria-labelledby={`finding-${i}`}>
+        {finding.screen ? (
+          <div data-place><Screen project={project} title={finding.screen} /></div>
+        ) : (
+          <div class="island-box" data-place>
+            <Island index={i} />
+            <p class:list={["value", finding.figure?.tone && "text-accent"]}>{finding.figure?.value}</p>
+            <p class="label m-0">{finding.figure?.label}</p>
+          </div>
+        )}
+        <div>
+          <p class="label m-0">{finding.label}</p>
+          <h2 id={`finding-${i}`} class="display text-balance">{finding.heading}</h2>
+          <Evidence project={project} finding={finding} />
+        </div>
+      </section>
+    ))
+  }
+
+  <div class="rail" aria-hidden="true"><div><BoatMark size={42} /></div></div>
+  <div class="route-boat" data-route-boat hidden aria-hidden="true"><BoatMark size={46} /></div>
+</article>

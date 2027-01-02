@@ -43,8 +43,7 @@ Fixed decisions, not open to redesign. `CLAUDE.md` ("Design rules") and the
 tokens in `src/styles/global.css` are the reference:
 
 - Carbon page, deep green cards with a silver edge, a gold accent used rarely.
-- Geist for text, Geist Mono for numbers and labels. Archivo at its widest for headings on
-  the home and Work pages; case studies keep Geist at regular weight.
+- Geist for text, Geist Mono for numbers and labels. Archivo at its widest for headings.
 - The boat made of the initials C, T and P.
 - 8px radius.
 - Project pages may change only the accent token.
@@ -57,8 +56,8 @@ Text marked in `src/data` as the owner's own words is not reworded.
 - Profile, degree and achievements: `src/data/profile.ts`.
 - Databricks gold-table export: `src/data/databricks-gold.json`.
 - Screenshot and finals photo: `src/assets/`.
-- Not ready, shown as "Coming soon": walkthrough and demo videos, the ANZ escrow
-  diagram, the deCarlos Kitchen screenshots and its "What I learned".
+- Not ready, marked "coming soon": walkthrough and demo videos, the deCarlos Kitchen
+  screenshots and its "What I learned".
 
 ## Product Principles
 

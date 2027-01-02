@@ -17,6 +17,7 @@
     "check-data": "node scripts/check-gold-data.mjs",
     "check-previews": "node scripts/check-social-previews.mjs",
     "check-mini-chart": "node scripts/check-mini-chart.mjs",
+    "check-case-studies": "node scripts/check-case-studies.mjs",
     "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
@@ -24,7 +25,6 @@
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
-    "@observablehq/plot": "^0.6.19",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
     "tailwindcss": "^4.3.5"

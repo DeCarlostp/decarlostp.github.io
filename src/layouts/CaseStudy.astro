@@ -1,15 +1,17 @@
 ---
+// A case study. Its layout and findings are in src/data/case-pages.ts, its facts in projects.ts.
+import "../styles/case-study.css";
 import Base from "./Base.astro";
-import type { ImageMetadata } from "astro";
-import ArchitectureDiagram from "../components/ArchitectureDiagram.astro";
-import BoatMark from "../components/BoatMark.astro";
-import ComingSoon from "../components/ComingSoon.astro";
+import LedgerLayout from "../components/case/LedgerLayout.astro";
+import RouteLayout from "../components/case/RouteLayout.astro";
+import SystemLayout from "../components/case/SystemLayout.astro";
+import ContactBlock from "../components/ContactBlock.astro";
 import MiniChart from "../components/MiniChart.astro";
-import ScreenshotSlot from "../components/ScreenshotSlot.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteNav from "../components/SiteNav.astro";
 import VideoSlot from "../components/VideoSlot.astro";
-import ZoomImage from "../components/ZoomImage.astro";
-import { profile } from "../data/profile";
-import type { Project } from "../data/projects";
+import { casePages } from "../data/case-pages";
+import { route, type Project } from "../data/projects";
 import { socialImage } from "../lib/social-image";
 
 interface Props {
@@ -17,330 +19,26 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const study = project.caseStudy!;
+const page = casePages[project.slug];
+if (!page) throw new Error(`${project.slug} has no page in src/data/case-pages.ts.`);
+const { video } = project.caseStudy!;
 const preview = socialImage(project);
-// Photos live in src/assets/<slug>/. Each one needs an entry (with alt text) in
-// projects.ts, and each entry needs a file; the build fails otherwise. With no
-// files the section isn't shown at all.
-const photoFiles = import.meta.glob<{ default: ImageMetadata }>("/src/assets/*/*.{jpg,jpeg,png,webp,avif}", {
-  eager: true,
-});
-const folder = `/src/assets/${project.slug}/`;
-const filesHere = Object.keys(photoFiles).filter((path) => path.startsWith(folder));
-const photoEntries = study.photos?.items ?? [];
-for (const path of filesHere) {
-  const name = path.slice(folder.length);
-  // ScreenshotSlot checks its own
-  if (name === study.screenshot?.file || study.screenshots?.items.some((s) => s.file === name)) continue;
-  if (!photoEntries.some((p) => p.file === name && p.alt.trim())) {
-    throw new Error(`${path} has no alt text. Add it to caseStudy.photos in src/data/projects.ts.`);
-  }
-}
-const photos = photoEntries.map((p) => {
-  const mod = photoFiles[folder + p.file];
-  if (!mod) throw new Error(`caseStudy.photos lists ${p.file}, but ${folder}${p.file} doesn't exist.`);
-  return { src: mod.default, alt: p.alt, caption: p.caption };
-});
-
-// Steps with an explanation need the full width; short ones sit in a row.
-const stackSteps = study.steps.some((step) => step.detail);
-
-// A finished diagram is drawn full width with the steps as a list under it. Until then the
-// steps are cards, with a "Coming soon" card for the diagram.
-const diagram = study.diagram && "stages" in study.diagram ? study.diagram : undefined;
-const comingDiagram = study.diagram && !("stages" in study.diagram) ? study.diagram : undefined;
-
-const contactLink = "inline-block py-1 text-silver hover:text-text";
-const sectionLabel = "label m-0 font-normal min-[860px]:text-[14px]";
-const row = "grid grid-cols-1 gap-4 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] min-[860px]:gap-10";
+const color = route.find((stop) => stop.slug === project.slug)!.color;
 ---
 
-<Base router title={project.title} description={project.summary} type="article" image={preview.path} imageAlt={preview.alt} accent={project.accent}>
-  <div class="mx-auto flex max-w-[1080px] flex-col gap-14 px-5 pt-7 pb-24 sm:px-8 min-[860px]:gap-[72px]">
-    <div class="flex flex-col gap-5">
-      <nav aria-label="Main" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <a href="/" data-astro-reload class="logo-link flex items-center gap-2.5 py-1 text-[17px] font-medium tracking-[-0.01em] text-text hover:text-accent">
-          <BoatMark size={30} water />{profile.fullName}</a>
-        <ul class="m-0 flex list-none flex-wrap gap-x-5 p-0 text-[15px] sm:gap-x-7">
-          <li><a href="/#contact" data-astro-reload class={contactLink}>Get in touch</a></li>
-          {profile.linkedin.url && <li><a href={profile.linkedin.url} rel="noopener noreferrer" class={contactLink}>LinkedIn</a></li>}
-          <li><a href={profile.github.url} rel="noopener noreferrer" class={contactLink}>GitHub</a></li>
-        </ul>
-      </nav>
-
-      <a href="/work" data-astro-reload class="self-start text-[15px] text-silver hover:text-text">
-        <span aria-hidden="true">← </span>All work
-      </a>
-    </div>
-
-    <main id="main" class="flex flex-col gap-14 min-[860px]:gap-[72px]">
-      <article class="contents">
-        <header data-hero class="-mt-6 flex flex-col gap-6 min-[860px]:-mt-8">
-          <p class="hero-label">{study.kicker}</p>
-          <h1 class="m-0 text-balance text-[40px] leading-[1.05] font-normal tracking-[-0.035em] min-[860px]:text-[64px]">
-            {project.title}
-          </h1>
-          <p class="m-0 max-w-[760px] text-[18px] leading-[1.55] text-silver min-[860px]:text-[20px]">{study.intro}</p>
-          {study.disclaimer && <p class="m-0 max-w-[760px] text-[15px] leading-[1.55] text-silver">{study.disclaimer}</p>}
-          <dl class="mt-2 mb-0 grid grid-cols-2 gap-4 text-[14px] min-[860px]:grid-cols-4">
-            <div>
-              <dt class="label">Role</dt>
-              <dd class="m-0 mt-1">{study.role}</dd>
-            </div>
-            <div>
-              <dt class="label">{project.stack.length > 0 ? "Stack" : "Status"}</dt>
-              <dd class="m-0 mt-1">{project.stack.length > 0 ? project.stack.join(", ") : project.status}</dd>
-            </div>
-            <div>
-              <dt class="label">{study.runsOnLabel ?? "Runs on"}</dt>
-              <dd class="m-0 mt-1">{study.runsOn}</dd>
-            </div>
-            <div>
-              <dt class="label">Links</dt>
-              <dd class="m-0 mt-1 flex flex-wrap gap-x-3.5">
-                {project.links.live && <a href={project.links.live} class="text-accent hover:text-accent-hover">Live app</a>}
-                {project.links.code && <a href={project.links.code} class="text-accent hover:text-accent-hover">Code</a>}
-                {!project.links.live && !project.links.code && study.linksNote && <span class="text-silver">{study.linksNote}</span>}
-              </dd>
-            </div>
-          </dl>
-        </header>
-
-        <VideoSlot title={project.title} {...study.video} />
-
-        {
-          study.background && (
-            <section class={row} aria-labelledby="background">
-              <h2 id="background" class={sectionLabel}>{study.background.heading}</h2>
-              <div class="flex flex-col gap-4 text-[17px] leading-[1.6]">
-                {study.background.text.map((text) => <p class="m-0">{text}</p>)}
-              </div>
-            </section>
-          )
-        }
-
-        <section class={row} aria-labelledby="problem">
-          <h2 id="problem" class={sectionLabel}>{study.problemLabel ?? "The problem"}</h2>
-          <p class="m-0 text-[19px] leading-[1.55] min-[860px]:text-[22px]">{study.problem}</p>
-        </section>
-
-        {
-          study.idea && (
-            <section class={row} aria-labelledby="idea">
-              <h2 id="idea" class={sectionLabel}>The idea</h2>
-              <p class="m-0 text-[19px] leading-[1.55] min-[860px]:text-[22px]">{study.idea}</p>
-            </section>
-          )
-        }
-
-        {
-          study.myPart && (
-            <section class={row} aria-labelledby="my-part">
-              <h2 id="my-part" class={sectionLabel}>My part</h2>
-              <div class="flex flex-col gap-4">
-                <ul class="m-0 flex list-disc flex-col gap-3 pl-5 text-[17px] leading-[1.55]">
-                  {study.myPart.items.map((item) => <li>{item}</li>)}
-                </ul>
-                <p class="m-0 text-[15px] leading-[1.6] text-silver">{study.myPart.note}</p>
-              </div>
-            </section>
-          )
-        }
-
-        {
-          diagram ? (
-            <section class="flex flex-col gap-5" aria-labelledby="how">
-              <h2 id="how" class={sectionLabel}>{study.howItWorksLabel ?? "How it works"}</h2>
-              <ArchitectureDiagram id={`${project.slug}-diagram`} diagram={diagram} />
-              <ol class="m-0 flex list-none flex-col p-0 text-[17px] leading-[1.55]">
-                {study.steps.map((step) => (
-                  <li class="grid grid-cols-1 gap-x-6 border-t border-line py-3 sm:grid-cols-[120px_minmax(0,1fr)]">
-                    <span class="font-medium">{step.label}</span>
-                    <span class="text-silver">{step.text}</span>
-                  </li>
-                ))}
-              </ol>
-              {study.howItWorksNote && <p class="m-0 max-w-[760px] text-[15px] leading-[1.6] text-silver">{study.howItWorksNote}</p>}
-            </section>
-          ) : (
-            <section class={row} aria-labelledby="how">
-              <h2 id="how" class={sectionLabel}>{study.howItWorksLabel ?? "How it works"}</h2>
-              <div class="flex flex-col gap-4">
-                <ol class:list={["m-0 grid list-none grid-cols-1 gap-3 p-0", !stackSteps && "sm:grid-cols-2 lg:grid-cols-4"]}>
-                  {
-                    study.steps.map((step) => (
-                      <li class="card p-5">
-                        <p class:list={["label m-0", step.tone && "text-accent"]}>{step.label}</p>
-                        <p class="m-0 mt-1.5 text-[17px]">{step.text}</p>
-                        {step.detail && <p class="m-0 mt-1.5 text-[15px] leading-[1.55] text-silver">{step.detail}</p>}
-                      </li>
-                    ))
-                  }
-                </ol>
-                {study.howItWorksNote && <p class="m-0 text-[15px] leading-[1.6] text-silver">{study.howItWorksNote}</p>}
-                {comingDiagram && <ComingSoon {...comingDiagram} />}
-              </div>
-            </section>
-          )
-        }
-
-        <section class={row} aria-labelledby="decisions">
-          <h2 id="decisions" class={sectionLabel}>{study.decisionsLabel ?? "Decisions"}</h2>
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {
-              study.decisions.map((d) => (
-                <div class="card p-6">
-                  <h3 class="m-0 mb-2 text-[18px] font-normal">{d.title}</h3>
-                  <p class="m-0 text-[15px] leading-[1.55] text-silver">{d.text}</p>
-                </div>
-              ))
-            }
-          </div>
-        </section>
-
-        {
-          study.spotlights && study.spotlights.length > 0 && (
-            <section class={row} aria-labelledby="up-close">
-              <h2 id="up-close" class={sectionLabel}>{study.spotlightsLabel ?? "Up close"}</h2>
-              <div class="grid grid-cols-1 gap-4">
-                {study.spotlights.map((spot) => (
-                  <div class="flex flex-col gap-4 card p-6">
-                    <h3 class="m-0 text-[18px] font-normal">{spot.title}</h3>
-                    <p class="m-0 text-[15px] leading-[1.55] text-silver">{spot.text}</p>
-                    {spot.example && (
-                      <dl class="m-0 rounded-card border border-line bg-bg px-5 py-[18px] font-mono text-[12px] leading-[2] text-silver sm:text-[13px]">
-                        {spot.example.lines.map((line) => (
-                          <div class="flex flex-wrap justify-between gap-x-4">
-                            <dt>{line.label}</dt>
-                            <dd class="m-0 text-text">{line.value}</dd>
-                          </div>
-                        ))}
-                        <div class="mt-1 flex flex-wrap justify-between gap-x-4 border-t border-line pt-1">
-                          <dt>{spot.example.result.label}</dt>
-                          <dd class="m-0 text-accent">{spot.example.result.value}</dd>
-                        </div>
-                      </dl>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
-          )
-        }
-
-        {
-          study.results && study.results.length > 0 && (
-            <section class={row} aria-labelledby="results">
-              <h2 id="results" class={sectionLabel}>Results</h2>
-              <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3">
-                {study.results.map((f) => (
-                  <li class="card p-4 sm:p-5">
-                    <p class:list={["stat", f.tone && "text-accent"]}>
-                      {f.value}
-                    </p>
-                    <p class="m-0 mt-1 text-[14px] text-silver">{f.label}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-
-        {
-          Astro.slots.has("charts") && (
-            <section class={row} aria-labelledby="charts">
-              <h2 id="charts" class={sectionLabel}>The data</h2>
-              <slot name="charts" />
-            </section>
-          )
-        }
-
-        {
-          study.screenshot && (
-            <section class={row} aria-labelledby="screenshot">
-              <h2 id="screenshot" class={sectionLabel}>{study.screenshot.heading}</h2>
-              <ScreenshotSlot slug={project.slug} screenshot={study.screenshot} label={study.screenshot.heading} />
-            </section>
-          )
-        }
-
-        {
-          study.screenshots && study.screenshots.items.length > 0 && (
-            <section class={row} aria-labelledby="screenshots">
-              <h2 id="screenshots" class={sectionLabel}>{study.screenshots.heading}</h2>
-              <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 min-[480px]:grid-cols-2 sm:grid-cols-3">
-                {study.screenshots.items.map((shot) => (
-                  <li class="mx-auto w-full max-w-[280px] min-[480px]:max-w-none">
-                    <ScreenshotSlot
-                      slug={project.slug}
-                      screenshot={shot}
-                      label={shot.caption ?? shot.placeholder.title}
-                      sizes="(min-width: 860px) 250px, (min-width: 640px) 30vw, (min-width: 480px) 45vw, 280px"
-                    />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-
-        {
-          study.whatsNext && study.whatsNext.length > 0 && (
-            <section class={row} aria-labelledby="whats-next">
-              <h2 id="whats-next" class={sectionLabel}>What's next</h2>
-              <div class="flex flex-col gap-4">
-                <p class="m-0 text-[15px] leading-[1.6] text-silver">{study.whatsNextNote ?? "Planned, not built yet."}</p>
-                <ul class="m-0 flex list-disc flex-col gap-3 pl-5 text-[17px] leading-[1.55]">
-                  {study.whatsNext.map((item) => <li>{item}</li>)}
-                </ul>
-              </div>
-            </section>
-          )
-        }
-
-        {
-          photos.length > 0 && (
-            <section class={row} aria-labelledby="photos">
-              <h2 id="photos" class={sectionLabel}>{study.photos!.heading}</h2>
-              <ul class:list={["m-0 grid list-none grid-cols-1 gap-4 p-0", photos.length > 1 && "sm:grid-cols-2"]}>
-                {photos.map((photo) => (
-                  <li>
-                    <figure class="m-0 flex flex-col gap-2">
-                      <ZoomImage
-                        src={photo.src}
-                        alt={photo.alt}
-                        label={photo.caption ?? study.photos!.heading}
-                        widths={[480, 800, 1200]}
-                        sizes={
-                          photos.length > 1
-                            ? "(min-width: 860px) 380px, (min-width: 640px) 45vw, 90vw"
-                            : "(min-width: 1080px) 780px, (min-width: 860px) 72vw, 90vw"
-                        }
-                      />
-                      {photo.caption && <figcaption class="text-[14px] text-silver">{photo.caption}</figcaption>}
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-
-        <section class={row} aria-labelledby="learned">
-          <h2 id="learned" class={sectionLabel}>What I learned</h2>
-          {
-            Array.isArray(study.learned) ? (
-              <ul class="m-0 flex list-disc flex-col gap-3 pl-5 text-[17px] leading-[1.55]">
-                {study.learned.map((item) => <li>{item}</li>)}
-              </ul>
-            ) : (
-              <ComingSoon {...study.learned} shape="text" />
-            )
-          }
-        </section>
-      </article>
-
-      <MiniChart current={project.slug} />
-    </main>
-  </div>
+<Base router displayFont title={project.title} description={project.summary} type="article" image={preview.path} imageAlt={preview.alt} accent={project.accent}>
+  <SiteNav current="work" />
+  <main id="main">
+    {page.layout === "route" && <RouteLayout project={project} page={page} color={color} />}
+    {page.layout === "system" && <SystemLayout project={project} page={page} color={color}><slot /></SystemLayout>}
+    {page.layout === "ledger" && <LedgerLayout project={project} page={page} color={color} />}
+    {video.src && <div class="wrap mt-16"><VideoSlot {...video} src={video.src} project={project.title} /></div>}
+    <div class="wrap mt-20 mb-14 min-[1000px]:mt-28"><MiniChart current={project.slug} /></div>
+    <ContactBlock heading="Let's talk" />
+  </main>
+  <SiteFooter />
 </Base>
+
+<script>
+  import "../scripts/case-study";
+</script>

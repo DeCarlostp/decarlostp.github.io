@@ -1,0 +1,107 @@
+---
+// Opens on a chart of how the project works: one island per stage, and the boat at the one being
+// read. With lanes, each stage sits beside whoever acts in it. Without JavaScript every stage is open.
+import type { CasePage } from "../../data/case-pages";
+import type { Project } from "../../data/projects";
+import BoatMark from "../BoatMark.astro";
+import Evidence from "./Evidence.astro";
+import Facts from "./Facts.astro";
+import Intro from "./Intro.astro";
+import Island from "./Island.astro";
+import Links from "./Links.astro";
+
+interface Props {
+  project: Project;
+  page: Extract<CasePage, { layout: "system" }>;
+  color: string;
+}
+const { project, page, color } = Astro.props;
+const { steps, diagram } = project.caseStudy!;
+const { stages, lanes } = page;
+if (stages.length !== steps.length) throw new Error(`${project.slug}: one line per step, please, in case-pages.ts.`);
+const lane = (i: number) => lanes?.indexOf(stages[i]) ?? 0;
+// The way between the lanes: 100 wide per stage and 100 tall per lane.
+const way = steps.reduce((d, _, i) => {
+  const [x, y] = [i * 100 + 50, lane(i) * 100 + 50];
+  return i ? `${d}C${x - 50} ${lane(i - 1) * 100 + 50} ${x - 50} ${y} ${x} ${y}` : `M${x} ${y}`;
+}, "");
+---
+
+<article class="wrap case system">
+  <header data-hero><Intro project={project} color={color} /></header>
+
+  <div class="sheet">
+    <div>
+      <div class:list={["stages", lanes && "has-lanes"]} data-stages style={`--count:${steps.length};--at:0;--lane:${lane(0)};--lanes:${lanes?.length ?? 1}`}>
+        {
+          lanes && (
+            <Fragment>
+              {lanes.map((name, i) => <p class="lane label m-0" style={`--row:${i}`} aria-hidden="true">{name}</p>)}
+              <svg class="way" viewBox={`0 0 ${steps.length * 100} ${lanes.length * 100}`} preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d={way} vector-effect="non-scaling-stroke" />
+              </svg>
+            </Fragment>
+          )
+        }
+        <div class="stage-boat" aria-hidden="true"><BoatMark size={lanes ? 36 : 46} /></div>
+        {
+          steps.map((step, i) => {
+            const stage = diagram?.stages[i];
+            const notes = stage?.points ?? stage?.text.filter((text) => !text.startsWith("Uploaded unchanged")) ?? [];
+            return (
+              <Fragment>
+                <button
+                  type="button"
+                  class="stage"
+                  aria-expanded={i === 0 ? "true" : "false"}
+                  aria-controls={`stage-${i}`}
+                  data-stage={lane(i)}
+                  style={`--col:${i + 1};--row:${lane(i)}`}
+                >
+                  <span class="stage-shape"><Island index={i} rings={1} /><BoatMark size={34} /></span>
+                  <span>
+                    <span class="display block text-[18px] min-[1000px]:text-[20px]">{step.label.replace(/^\d+ · /, "")}</span>
+                    <span class="label stage-note">{stages[i]}</span>
+                  </span>
+                </button>
+                <div id={`stage-${i}`} class="stage-text" data-open={i === 0 ? "" : undefined}>
+                  <p class="text-text">{step.text}</p>
+                  {step.detail && <p>{step.detail}</p>}
+                  {notes.length > 0 && <ul class="bullets">{notes.map((note) => <li>{note}</li>)}</ul>}
+                  {stage && (
+                    <ul class="outcomes">
+                      {stage.results.map(({ label, text }) => <li>{label}{text && <small>{text}</small>}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </Fragment>
+            );
+          })
+        }
+      </div>
+      <div class="legend">
+        <Facts project={project} />
+        <Links project={project} />
+      </div>
+    </div>
+  </div>
+  {page.more && <Evidence project={project} finding={{ heading: "", more: page.more }} />}
+
+  <dl class="soundings">
+    {project.chart.facts.map(({ value, label }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+  </dl>
+
+  <slot />
+
+  <div class="notes">
+    {
+      page.findings.map((finding, i) => (
+        <section aria-labelledby={`finding-${i}`}>
+          <p class="label m-0">{finding.label}</p>
+          <h2 id={`finding-${i}`} class="display text-balance">{finding.heading}</h2>
+          <Evidence project={project} finding={finding} />
+        </section>
+      ))
+    }
+  </div>
+</article>

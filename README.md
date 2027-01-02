@@ -29,10 +29,11 @@ npm run check-mini-chart  # after a build: the mini chart in a real browser (nee
 - `src/data/profile.ts`: name, email, links and the home page's text.
 - `src/data/projects.ts`: one entry per project. The chart, the list, the home page's
   route and the case-study pages are built from it.
+- `src/data/case-pages.ts`: each case study's layout and its one-sentence findings.
 - `src/data/databricks-gold.json`: the numbers behind the charts on the Databricks
   page, exported from the pipeline's gold tables. The build stops if they don't add up.
 
-Anything that isn't ready shows a "Coming soon" card. Change it in those two files,
+Anything that isn't ready says "coming soon". Change it in those files,
 not in the pages.
 
 Each case study's preview image for shared links is drawn during the build, from its

@@ -1,6 +1,6 @@
 // One entry per project. Every figure comes from the project's own repo
 // (test runs, row counts, reconciliation totals). Never invent an
-// unknown: leave it out, or show a "Coming soon" card (ComingSoonCard).
+// unknown: leave it out, or say it is coming soon.
 
 import { gold, number, shortMoney } from "./databricks-gold";
 
@@ -33,36 +33,20 @@ export interface Photo {
   caption?: string;
 }
 
-/** One screenshot slot: the image, or its placeholder until `file` is set. */
-export interface ScreenshotItem {
-  /** File name inside src/assets/<project slug>/. Leave undefined to show the placeholder. */
+export interface Screenshot {
+  title: string;
+  /** File name inside src/assets/<project slug>/. Leave out until there's one. */
   file?: string;
   /** Required once there's a file. */
   alt?: string;
-  /** Line under the image. Optional while the "Coming soon" card shows. */
   caption?: string;
-  /** "Coming soon" card shown until there's a file. */
-  placeholder: ComingSoonCard;
-  /** Shape of the placeholder box. "phone" is a portrait phone screen. Defaults to "video" (16:9). */
-  shape?: "video" | "phone";
-}
-
-export interface Screenshot extends ScreenshotItem {
-  heading: string;
-}
-
-/** A finished-looking card for something that isn't ready, never bracket text. */
-export interface ComingSoonCard {
-  title: string;
-  text: string;
 }
 
 export interface Step {
   label: string;
   text: string;
-  /** A sentence or two of explanation. If any step has one, the steps stack in one column. */
+  /** A sentence or two of explanation. */
   detail?: string;
-  tone?: "highlight";
 }
 
 export interface DiagramNode {
@@ -96,68 +80,50 @@ export interface ArchitectureDiagram {
   delivery: { label: string; nodes: DiagramNode[] };
 }
 
+/** The facts of a case study. How they're laid out is in case-pages.ts. */
 export interface CaseStudy {
-  kicker: string;
   /**
    * The image shared links show, drawn with the project's title (src/lib/social-image.ts).
    * `name` is the project's short name. `line` repeats facts already on the page and fits
-   * on one line, up to about 70 characters. `caption` is its key fact, shown after the
-   * name under the card in "More projects" on phones, so keep it under 40 characters.
+   * on one line, up to about 70 characters.
    */
-  preview: { name: string; line: string; caption: string };
-  intro: string;
-  /** Shown under the intro, e.g. who the project isn't affiliated with. */
+  preview: { name: string; line: string };
+  /** Shown under the introduction, e.g. who the project isn't affiliated with. */
   disclaimer?: string;
   role: string;
   runsOn: string;
   /** Label for the runsOn fact. Defaults to "Runs on". */
   runsOnLabel?: string;
-  /** Shown under "Links" when the project has no live or code link. */
-  linksNote?: string;
-  video: {
-    /** Path under public/, e.g. "/video/reconciliation.mp4". Leave undefined to show the placeholder. */
-    src?: string;
-    poster?: string;
-    captions?: string;
-    /** "Coming soon" card shown until there's a video. */
-    placeholder: ComingSoonCard;
-  };
-  /** Where the project came from, shown before the problem. */
-  background?: { heading: string; text: string[] };
+  /** The page says the video is coming until there's a `src`, a path under public/. */
+  video: { title: string; src?: string; poster?: string; captions?: string };
+  /** Where the project came from. */
+  background?: string[];
   problem: string;
-  /** Heading for the problem section. Defaults to "The problem". */
-  problemLabel?: string;
-  /** The approach in a few sentences, shown before the steps. */
+  /** The approach in a few sentences. */
   idea?: string;
   /** For team projects: exactly what I did, and a note on who did the rest. */
   myPart?: { items: string[]; note: string };
-  /** Features shown up close, with a worked example where there is one. */
+  /** Parts shown up close, with a worked example where there is one. */
   spotlights?: Spotlight[];
-  /** Heading for the spotlights section. Defaults to "Up close". */
-  spotlightsLabel?: string;
-  /** "From the finals" and similar. The section is hidden until a listed file exists. */
-  photos?: { heading: string; items: Photo[] };
-  /** One screenshot of the finished thing, or its placeholder. */
+  photos?: Photo[];
+  /** One screenshot of the finished thing. */
   screenshot?: Screenshot;
-  /** Several screenshots side by side, e.g. phone screens. Each shows its placeholder until it has a file. */
-  screenshots?: { heading: string; items: ScreenshotItem[] };
-  /** Planned work, not built yet. Shown as a clearly marked list. */
+  /** Screens of the project's own app. Each says "coming soon" until it has a file. */
+  screenshots?: Screenshot[];
+  /** The names of the app's tabs, drawn on a screen that has no screenshot yet. */
+  tabs?: string[];
+  /** Planned work, not built yet. */
   whatsNext?: string[];
-  /** Line above the list. Defaults to "Planned, not built yet." */
+  /** Line above the list. */
   whatsNextNote?: string;
-  /** Heading for the steps. Defaults to "How it works". */
-  howItWorksLabel?: string;
   steps: Step[];
   howItWorksNote?: string;
-  /** The architecture diagram, with the steps as a list under it, or a "Coming soon" card. */
-  diagram?: ArchitectureDiagram | ComingSoonCard;
+  diagram?: ArchitectureDiagram;
   decisions: { title: string; text: string }[];
-  /** Heading for the decisions section. Defaults to "Decisions". */
-  decisionsLabel?: string;
-  /** Leave out when there's nothing built to measure; the section is then hidden. */
+  /** Leave out when there's nothing built to measure. */
   results?: Figure[];
-  /** The owner's own words, or a "Coming soon" card until they're written. */
-  learned: string[] | ComingSoonCard;
+  /** The owner's own words. Leave out until they're written. */
+  learned?: string[];
 }
 
 /** What the project is, shown as a shape as well as a colour. */
@@ -245,19 +211,13 @@ export const projects: Project[] = [
     },
     figures: reconFigures,
     caseStudy: {
-      kicker: "Case study · Data quality",
       preview: {
         name: "Bank reconciliation",
         line: "112 automated tests · $0.00 unexplained in the sample data",
-        caption: "$0.00 unexplained in the sample data",
       },
-      intro:
-        "A tool that checks a general ledger against the bank before anyone reports from it, and explains every dollar of difference in plain English.",
       role: "Solo: design, review, decisions",
       runsOn: "Google Cloud Run, Sydney",
-      video: {
-        placeholder: { title: "Walkthrough video", text: "Me explaining the solution." },
-      },
+      video: { title: "Walkthrough video" },
       problem:
         "Finance teams report from ledgers that don't always match the bank. Descriptions never line up, payments clear days later, and one mistyped date or duplicate can hide inside thousands of rows. The question isn't whether there are differences. It's whether every one is explained.",
       steps: [
@@ -368,19 +328,13 @@ export const projects: Project[] = [
     figures: goldFigures,
     // Facts from the repo's README, DECISIONS, DASHBOARD and PROGRESS (PR #4 branch).
     caseStudy: {
-      kicker: "Case study · Data engineering",
       preview: {
         name: "Databricks pipeline",
         line: `${number(gold.pipeline.bronze_rows)} contract records · reconciles to the cent`,
-        caption: `${number(gold.pipeline.bronze_rows)} records, reconciles to the cent`,
       },
-      intro:
-        "Four Queensland Government departments publish the contracts they award, each in its own CSV layout. This pipeline loads the files as published, checks every row against one schema, and builds reporting tables that match the checked data to the cent.",
       role: "Solo: design, review, decisions",
       runsOn: "Databricks Free Edition, serverless, $0 when idle",
-      video: {
-        placeholder: { title: "Walkthrough video", text: "Me explaining the pipeline." },
-      },
+      video: { title: "Walkthrough video" },
       problem:
         "I modelled this project on Option A of Queensland Treasury Corporation's (QTC) Data & Analytics internship: collect, transform and organise financial data, check its quality, build datasets people can reuse for reporting, and document it on a cloud platform. Mine is portfolio scale, with four files and 8,579 rows of real open data. The files disagree on column names, on how they write dates and money, and even on text encoding. It isn't affiliated with QTC or the Queensland Government.",
       steps: [
@@ -489,11 +443,10 @@ export const projects: Project[] = [
       ],
       results: goldFigures,
       screenshot: {
-        heading: "The dashboard",
-        placeholder: { title: "Dashboard screenshot", text: "The four charts in Databricks SQL." },
+        title: "The dashboard",
         file: "full_dashboard.png",
         alt: "The Databricks dashboard for Queensland Government contract disclosures. A title line reads 8,579 rows from 4 departments, 8,191 reported, 388 quarantined with a reason. Counters show net contract value $2.44B, 8,191 contracts reported and 4 departments. Below are four bar charts: net contract value by department, with Housing at $1.94B; each department's value by contract size, with $10M+ contracts making up 56.81% of Housing's; limited tender share where a method is published, from 43.9% for Housing to 10.5% for Energy; and the share of value going to each department's top 10 suppliers, from 68.6% for Energy to 27.8% for Environment.",
-        caption: "The Databricks SQL dashboard. It's private to my workspace, so the charts above redraw its four charts from an export of the gold tables.",
+        caption: "The Databricks SQL dashboard. It's private to my workspace, so this page redraws its four charts from an export of the gold tables.",
       },
       learned: [
         "A value that looks wrong can mean something. I first sent 84 contracts worth $0 to quarantine as typos. In 83 of them the description says it's a standing offer, where the money is spent later through separate orders. They now stay in, with a flag.",
@@ -531,33 +484,22 @@ export const projects: Project[] = [
     // Facts from the owner's brief (WEB-10). It's a proposed design: never describe it
     // as built, say "designed to stop", and don't name internal ANZ products.
     caseStudy: {
-      kicker: "Case study · Security architecture",
       preview: {
         name: "ANZ escrow",
         line: "Concept design · Not affiliated with or endorsed by ANZ",
-        caption: "Concept design, not affiliated with ANZ",
       },
-      intro:
-        "A proposed way to settle a property sale without sending bank details by email. It's designed to stop payment redirection, where someone who gets into an inbox changes where the money goes.",
       disclaimer: "A concept I designed for a hackathon scenario. Not affiliated with or endorsed by ANZ.",
       role: "Solo: the whole design",
       runsOnLabel: "Made for",
       runsOn: "ANZ Cyber Crime Challenge 2026",
-      linksNote: "None, it's a concept design",
-      video: {
-        placeholder: { title: "Demo video", text: "A walkthrough of the settlement flow." },
-      },
-      background: {
-        heading: "The challenge",
-        text: [
-          "The ANZ Cyber Crime Challenge 2026 was run by ANZ and Griffith University on 19 and 20 October 2026. Teams investigated a simulated fraud and money-laundering case in six phases: payment compromise, money mules, identity, property and beneficial ownership, crypto layering, and intelligence fusion.",
-          "I was in a team of four, and we didn't make the final six. I went to day 2 at ANZ headquarters anyway and completed the individual Wiz Capture the Flag. I designed this solution on my own overnight, then sent it to ANZ with a recorded demo.",
-        ],
-      },
+      video: { title: "Demo video" },
+      background: [
+        "The ANZ Cyber Crime Challenge 2026 was run by ANZ and Griffith University on 19 and 20 October 2026. Teams investigated a simulated fraud and money-laundering case in six phases: payment compromise, money mules, identity, property and beneficial ownership, crypto layering, and intelligence fusion.",
+        "I was in a team of four, and we didn't make the final six. I went to day 2 at ANZ headquarters anyway and completed the individual Wiz Capture the Flag. I designed this solution on my own overnight, then sent it to ANZ with a recorded demo.",
+      ],
       problem:
         "In the scenario, an attacker hid a mailbox rule in a conveyancer's email and redirected a property settlement of $587,420. Settlement details travel by email, so whoever controls the inbox can change where the money goes.",
       idea: "Take the bank details off email entirely. The conveyancer still runs the settlement but never holds the raw details, and the bank verifies them before the conveyancer approves anything.",
-      howItWorksLabel: "How it would work",
       steps: [
         {
           label: "1 · Start",
@@ -588,8 +530,6 @@ export const projects: Project[] = [
             "It verifies that the approval came from that conveyancer and pays through the New Payments Platform. A write-once audit record keeps who approved what.",
         },
       ],
-      diagram: { title: "Architecture diagram", text: "The design is still being refined." },
-      decisionsLabel: "Design principles",
       decisions: [
         {
           title: "Each party holds only what it needs",
@@ -608,7 +548,6 @@ export const projects: Project[] = [
           text: "The record of who approved what is written once, so it's there when an auditor asks.",
         },
       ],
-      spotlightsLabel: "Trade-offs",
       spotlights: [
         {
           title: "More steps up front",
@@ -656,21 +595,14 @@ export const projects: Project[] = [
     // Facts from the team's judges' guide for the Westpac Innovation & Coding
     // Competition 2026. The team was a finalist; there was no prize.
     caseStudy: {
-      kicker: "Case study · Team project",
       preview: {
         name: "Credit Dragon",
         line: "Team project · Finalist, Westpac Innovation & Coding Competition 2026",
-        caption: "Finalist, Westpac competition 2026",
       },
-      intro:
-        "A credit coach inside the Westpac app. It reads the customer's own Westpac transactions, explains what moves their credit score, and turns better habits into a dragon that grows with them. Our team, NCKS Solutions from Griffith University, was a finalist in the Westpac Innovation & Coding Competition 2026 and presented it at the finals on 20 November 2026.",
       role: "Team project: NCKS Solutions, Griffith University",
       runsOnLabel: "Data",
       runsOn: "Sample data only, four fictional personas",
-      video: {
-        placeholder: { title: "Demo video", text: "Credit Dragon in action." },
-      },
-      problemLabel: "The idea",
+      video: { title: "Demo video" },
       problem:
         "Credit Dragon works from the transactions Westpac already holds for each customer. It reads them, shows which habits move the score, and gives the customer a dragon that grows as those habits get better. There are 10 features plus Open Doors, all on one engine, shown with four fictional customers: a student, someone with a thin credit file, a home buyer and a sole trader.",
       myPart: {
@@ -686,7 +618,7 @@ export const projects: Project[] = [
         { label: "Read", text: "The customer's own Westpac transactions" },
         { label: "Explain", text: "What moves their credit score" },
         { label: "Suggest", text: "Actions the customer approves, one at a time" },
-        { label: "Grow", text: "Better habits grow the dragon", tone: "highlight" },
+        { label: "Grow", text: "Better habits grow the dragon" },
       ],
       howItWorksNote:
         "It only uses data Westpac already holds. The prototype is plain HTML on Westpac's GEL design system, checked by an automated audit of 252 checks, with the AR dragon in a native iOS app.",
@@ -739,19 +671,15 @@ export const projects: Project[] = [
         { value: "4", label: "fictional personas on one engine, sample data only" },
         { value: "252", label: "checks in the prototype's automated audit" },
       ],
-      photos: {
-        heading: "From the finals",
-        // One entry per photo in src/assets/credit-dragon/: alt text that says
-        // what's in it, and an optional caption. Strip metadata first:
-        // npm run strip-photo-metadata.
-        items: [
-          {
-            file: "finals-presenting.jpg",
-            alt: "Carlos Torres presenting Credit Dragon at the finals of the Westpac Innovation & Coding Competition 2026",
-            caption: "Presenting Credit Dragon at the finals, 20 Nov 2026",
-          },
-        ],
-      },
+      // Cropped to leave out the Westpac logo. Strip metadata before adding one:
+      // npm run strip-photo-metadata.
+      photos: [
+        {
+          file: "finals-presenting.jpg",
+          alt: "Carlos Torres presenting Credit Dragon at the finals of the Westpac Innovation & Coding Competition 2026",
+          caption: "Presenting Credit Dragon at the finals, 20 Nov 2026",
+        },
+      ],
       // The owner's own words. Don't reword.
       learned: [
         "Credit Dragon showed me that the most valuable data is often already inside the company. We designed it around transactions Westpac already holds, so the customer has nothing new to hand over. The harder part was designing how to add to that data safely: connecting services like Equifax through controlled API calls, and keeping the AI inside the bank's network so customer data never leaves it.",
@@ -786,21 +714,13 @@ export const projects: Project[] = [
     // database or account names, and no personal data (stock, spending, roster, receipts).
     // `npx vitest run` on main (after `vite build`): 51 tests pass.
     caseStudy: {
-      kicker: "Case study · Personal app",
       preview: {
         name: "deCarlos Kitchen",
         line: "Private app · Stock and shopping list working · 51 automated tests",
-        caption: "Stock and shopping list working",
       },
-      intro:
-        "A meal, stock and grocery planner I built for myself as a learning project. It runs on Cloudflare from a phone's home screen. Stock and the shopping list run on real data. The other screens are built from the design and still show sample data.",
       role: "Solo: design, review, decisions",
       runsOn: "Cloudflare Workers and D1, free tier",
-      linksNote: "None, it's a private app",
-      video: {
-        placeholder: { title: "Demo video", text: "A tour of the app with a voice-over." },
-      },
-      problemLabel: "What it is",
+      video: { title: "Demo video" },
       // The owner's own words. Don't reword.
       problem:
         "As someone who loves cooking and looks after my health through nutrition, I wanted one app for the whole kitchen cycle: buying groceries, knowing what's in the fridge, pantry and freezer, cooking from my own recipe collection through the week, and seeing what's left afterwards, so the next shopping list builds itself. deCarlos Kitchen is designed around that loop. Groceries come in, with receipt scanning to log them; stock goes down as recipes are cooked; and whatever runs low goes on the next list. Today, stock tracking and the shopping list run on real data, and the cookbook and receipt scanning are being built. It was also how I learned to build and ship a web app, from an empty folder to automatic deploys. It's a private web app for one person, saved to the iPhone home screen, so there's no App Store fee.",
@@ -808,7 +728,7 @@ export const projects: Project[] = [
         { label: "Push", text: "A push to main starts a Cloudflare build" },
         { label: "Migrate", text: "New database migrations go in first" },
         { label: "Deploy", text: "The Worker and the app go live" },
-        { label: "Check", text: "Every API call checks the login token", tone: "highlight" },
+        { label: "Check", text: "Every API call checks the login token" },
       ],
       howItWorksNote:
         "A Cloudflare Worker serves the API and the built Svelte app. Data lives in D1, Cloudflare's SQLite database, and every change to it is a numbered migration that the deploy applies before the new code goes out. Branches and pull requests get a preview with a database of their own. The running app makes no AI calls yet: stock, totals and matching are plain SQL. I built it with Claude Code, giving it a brief per feature and a rules file in the repo for data, design and deploys. I decided the features, data and design, and reviewed each change.",
@@ -838,7 +758,6 @@ export const projects: Project[] = [
           text: "Nutrition comes from the Australian Food Composition Database. A value it doesn't have stays blank, and any total that includes one is marked incomplete.",
         },
       ],
-      spotlightsLabel: "Design",
       spotlights: [
         {
           title: "Dark, with Liquid Glass",
@@ -854,23 +773,8 @@ export const projects: Project[] = [
         { value: "14", label: "database migrations, applied on every deploy" },
         { value: "1,801", label: "rows of nutrition data from the Australian Food Composition Database" },
       ],
-      screenshots: {
-        heading: "Screens",
-        items: [
-          {
-            shape: "phone",
-            placeholder: { title: "Today", text: "Screenshot of the Today tab." },
-          },
-          {
-            shape: "phone",
-            placeholder: { title: "Stock", text: "Screenshot of the Stock tab." },
-          },
-          {
-            shape: "phone",
-            placeholder: { title: "Shop", text: "Screenshot of the Shop tab." },
-          },
-        ],
-      },
+      screenshots: [{ title: "Today" }, { title: "Stock" }, { title: "Shop" }],
+      tabs: ["Today", "Plan", "Cookbook", "Stock", "Shop"],
       whatsNextNote: "The cookbook and receipt scanning are being built. The rest is planned, not built yet.",
       whatsNext: [
         "Receipts: read a photo of a receipt to update stock and track spending.",
@@ -878,7 +782,6 @@ export const projects: Project[] = [
         "Macros and budget screens.",
         "AI where it helps: Gemini to read receipts and recipe links, Claude to suggest new recipes. Counting stays in the database.",
       ],
-      learned: { title: "In my own words", text: "I'm still writing this one up." },
     },
   },
 ];

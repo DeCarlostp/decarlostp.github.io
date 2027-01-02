@@ -1,0 +1,45 @@
+---
+// A page like a ledger: one line per finding with its figure on the right, and the working under
+// it. The last line is the total, ruled off twice as in accounting.
+import type { CasePage } from "../../data/case-pages";
+import type { Project } from "../../data/projects";
+import Evidence from "./Evidence.astro";
+import Facts from "./Facts.astro";
+import Intro from "./Intro.astro";
+import Links from "./Links.astro";
+
+interface Props {
+  project: Project;
+  page: Extract<CasePage, { layout: "ledger" }>;
+  color: string;
+}
+const { project, page, color } = Astro.props;
+---
+
+<article class="wrap case ledger">
+  <header data-hero>
+    <Intro project={project} color={color} />
+    <Links project={project} />
+  </header>
+
+  <div class="ledger-top">
+    <p class="label m-0">Open a line to see the working</p>
+    <button type="button" data-open-all hidden>Open all</button>
+  </div>
+  {
+    page.findings.map((finding) => (
+      <details class="entry" data-entry>
+        <summary>
+          <span class="label entry-label">{finding.label}</span>
+          <h2 class="display">{finding.heading}</h2>
+          <span class="entry-figure">
+            <span class:list={["value", finding.figure?.tone && "text-accent"]}>{finding.figure?.value}</span>
+            <span class="label">{finding.figure?.label}</span>
+          </span>
+        </summary>
+        <Evidence project={project} finding={finding} />
+      </details>
+    ))
+  }
+  <Facts project={project} />
+</article>
