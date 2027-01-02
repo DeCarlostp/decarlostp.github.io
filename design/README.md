@@ -94,8 +94,12 @@ colour is written in another file under `src/`, or if a pair below drops under 4
   It drops into the water beside "Carlos" with a splash and rings, steadies, and sails to "Navigate
   my work", which appears as the boat slows down and then glows. It plays on a visit or a reload,
   not on Back or from another page of the site.
+- **One boat at a time:** the logo is the boat, so while it's away only a faint wave marks its place.
 - **Loop:** the next boats launch the same way, cruise round the page and come back to the name from
-  the right, where they turn into its letters again. Shortly after, the next one jumps out.
+  the right. There the boat sinks stern first, with rings and bubbles. P, T and C dip under their own
+  line and come up in gold, one after the other, and the logo returns. Shortly after, it jumps again.
+- **On a phone** the boat stays on the screen: under the name, down the right edge, along the lowest
+  gap between two rows that's in view, round, and back the same way.
   Further down the page a boat crosses the nearest gap between two sections. Boats stay behind the
   text and leave a wake that fades.
 - **Pausing:** pressing the name, or Enter on it from the keyboard, stops the boats and dims the logo.

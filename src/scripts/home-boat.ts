@@ -3,8 +3,10 @@
 //    air. It drops in where the logo sits, with a splash, steadies, and sails to "Navigate my
 //    work", which appears as the boat slows down.
 // 2. Then the loop, about 30 seconds a round: the boat jumps out again, cruises round the hero,
-//    comes back to the name from the right and turns into its letters. Further down the page,
-//    where the name can't be seen, a boat crosses the nearest gap between two sections instead.
+//    comes back to the name from the right, sinks there, and comes up again as C, T and P.
+//    Further down the page, where the name can't be seen, a boat crosses the nearest gap
+//    between two sections instead.
+// There is only ever one boat: the logo's place is empty water while it's away.
 // The boats sail behind the text, on a canvas that only exists while one is out.
 // Pressing the name pauses them. Nothing here runs under prefers-reduced-motion, and the
 // arrival doesn't play on Back or from another page here (the inline script in index.astro
@@ -22,7 +24,7 @@ const toggle = document.querySelector<HTMLButtonElement>("[data-boat-toggle]")!;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /** Seconds the boat rests in the name before it jumps out again, and between two crossings. */
-const rests = 1.6;
+const rests = 2.2;
 const crossings = 26;
 /** When each letter jumps, and when it turns into its part of the boat, in seconds. */
 const jumps = { first: 0.5, gap: 0.14, takes: 0.5 };
@@ -31,8 +33,10 @@ const forms = { first: 0.92, gap: 0.14, takes: 0.85 };
 const falls = forms.first + forms.gap * 2 + forms.takes + 0.05;
 const lands = falls + 0.36;
 const steady = lands + 1.5;
-/** Turning back into letters is the same thing the other way, without the fall. */
-const merges = 1.75;
+/** Back at the name: how long the boat takes to sink, and when each letter dips and comes up. */
+const sinks = 2.2;
+const surfaces = { first: 1.85, gap: 0.2, takes: 1.15 };
+const merges = surfaces.first + surfaces.gap * 2 + surfaces.takes;
 
 interface Voyage {
   course: ReturnType<typeof plotCourse>;
@@ -44,7 +48,7 @@ interface Voyage {
   wakeLife: number;
   /** Starts from the letters in the name. */
   jumps?: boolean;
-  /** Ends by turning back into them. */
+  /** Ends by sinking beside the name and coming up as them. */
   returns?: boolean;
   moved?: (progress: number) => void;
   arrived?: () => void;
@@ -100,29 +104,47 @@ function launch(voyage: Voyage) {
     if (over) return;
     over = true;
     canvas.remove();
-    header.removeAttribute("data-out");
-    initials.forEach((el) => el.removeAttribute("data-lit"));
+    header.removeAttribute("data-away");
+    initials.forEach((el) => {
+      el.removeAttribute("data-lit");
+      el.style.removeProperty("--sunk");
+    });
     voyage.ended?.();
   };
 
-  /** Where each letter has got to, on its way out of the name or back into it. */
+  /** Where each letter has got to, on its way out of the name. */
   const lettersAt = (): Initial[] =>
     from.map((letter, i) => {
       const out = jumps.first + i * jumps.gap;
       const change = forms.first + i * forms.gap;
-      // P is nearest when it comes back from the right, so it goes first.
-      const back = time - sailed - (2 - i) * 0.14;
-      const returning = voyage.returns && time > sailed;
-      const lit = (voyage.jumps && time > out - 0.45 && time < out + 0.5) || (returning && back > 1.1 && back < 1.9);
-      initials[i].toggleAttribute("data-lit", Boolean(lit));
+      initials[i].toggleAttribute("data-lit", Boolean(voyage.jumps && time > out - 0.45 && time < out + 0.5));
       return {
         from: letter,
         to: hop[i],
-        dropped: returning ? 1 - part(back, 0.78, 1.3) : voyage.jumps ? part(time, out, out + jumps.takes) : 1,
-        formed: returning ? 1 - part(back, 0, 0.9) : voyage.jumps ? part(time, change, change + forms.takes) : 1,
+        dropped: voyage.jumps ? part(time, out, out + jumps.takes) : 1,
+        formed: voyage.jumps ? part(time, change, change + forms.takes) : 1,
         drift: 0,
       };
     });
+
+  /** The boat goes down stern first, and the letters come up where they belong, `age` seconds in. */
+  const sink = (age: number) => {
+    const { x, y } = course.at(course.length);
+    const waterline = y + size[1] * mix(0.46, 0.34, part(age, 0, 0.5));
+    const down = ease(part(age, 0.1, sinks));
+    if (down < 1) artist.above(waterline, () => artist.boat(x, y + down * size[1] * 0.95, size[1], 0.62 * ease(part(age, 0, sinks * 0.8)), lettersAt()));
+    artist.sinking(x, waterline, size[1], age);
+    from.forEach((letter, i) => {
+      // P is nearest to the boat, so it goes first.
+      const t = part(age - surfaces.first - (2 - i) * surfaces.gap, 0, surfaces.takes);
+      const up = part(t, 0.34, 0.8);
+      // Dips under its own line, then comes up a little too far and settles.
+      const sunk = t < 0.34 ? ease(t / 0.34) : 1 - up - 0.35 * Math.sin(Math.PI * up) * up;
+      initials[i].style.setProperty("--sunk", sunk.toFixed(3));
+      initials[i].toggleAttribute("data-lit", t > 0.2 && t < 0.9);
+      for (const late of [0.1, 0.4]) artist.ring(letter.x, letter.y + letter.height * 0.55, letter.height, (t - late) / 0.6);
+    });
+  };
 
   return {
     end,
@@ -142,11 +164,16 @@ function launch(voyage: Voyage) {
       artist.wake(wake, time, wakeLife);
       if (voyage.jumps) {
         artist.splash(home.x, home.y + size[0] * 0.3, size[0], time - lands);
-        // The logo is the boat: it's out of its place from the jump until the boat has left.
-        header.toggleAttribute("data-out", time > jumps.first - 0.3 && course.length * progress < size[0] * 1.6);
       }
+      // The logo is the boat, so its place stays empty until this trip is over.
+      if (!here) header.toggleAttribute("data-away", !voyage.jumps || Boolean(voyage.arrived) || time > jumps.first - 0.3);
 
-      if (t < 1 || (merging && time < lasts)) {
+      if (merging && time < lasts) {
+        canvas.toggleAttribute("data-front", true);
+        sink(time - sailed);
+        return true;
+      }
+      if (t < 1) {
         const at = course.at(course.length * progress);
         const now = mix(size[0], size[1], progress);
         let { y } = at;
@@ -172,13 +199,14 @@ function launch(voyage: Voyage) {
         }
         while (wake.length && time - wake[0].born > wakeLife) wake.shift();
         // In front of the name while the letters move, behind the text once it sails.
-        canvas.toggleAttribute("data-front", time < forming || Boolean(merging));
+        canvas.toggleAttribute("data-front", time < forming);
         artist.boat(at.x, y, now, rock, lettersAt());
         voyage.moved?.(progress);
         return true;
       }
       if (!here) {
         here = true;
+        header.removeAttribute("data-away");
         voyage.arrived?.();
       }
       if (time < sailed + Math.max(wakeLife, lasts - sailed)) return true;
@@ -249,23 +277,28 @@ function roundTrip() {
   const from = spot(logo);
   const name = spot(header);
   const size = from.width;
-  const edge = root.clientWidth + size;
   const end: Point = [Math.min(name.right + size * 0.7, root.clientWidth - size / 2), from.y];
-  let legs: Point[][];
+  const bottom = scrollY + innerHeight;
+  let points: Point[];
   if (wide) {
-    const lane = gaps()[0];
-    legs = [[[from.x, from.y], [from.x - size, band], [left, band], [left, lane], [right, lane], [right, from.y], end]];
+    // Under the hero, and a little higher on a short screen, so the boat stays in view.
+    const lane = Math.max(spot(hero).bottom + size / 2, Math.min(gaps()[0], bottom - size * 0.7));
+    points = [[from.x, from.y], [from.x - size, band], [left, band], [left, lane], [right, lane], [right, from.y], end];
   } else {
-    // No margins on a phone: off one edge and back in at the other, between the rows of buttons.
-    const lane = spot(dock).top - 16;
-    legs = [
-      [[from.x, from.y], [from.x - size * 0.4, band], [-size, band]],
-      [[-size, lane], [edge, lane]],
-      [[edge, from.y], end],
+    // A phone has no margin on the left, so down the right edge, in between two rows, round and
+    // back out the same way. The row is the lowest one on the screen, so the boat is never lost.
+    const box = spot(dock);
+    const rows = [box.bottom + 20, box.top - 16, spot(dock.parentElement!.previousElementSibling!.lastElementChild!).top - 14];
+    const lane = rows.find((y) => y < bottom - size * 0.7) ?? rows[2];
+    const turn = size * 0.75;
+    points = [
+      [from.x, from.y], [from.x - size * 0.9, mix(from.y, band, 0.6)], [from.x, band], [right, band],
+      [right, lane + 7], [turn + 30, lane + 7], [turn, lane], [turn + 30, lane - 7], [right, lane - 7],
+      [right, from.y], end,
     ];
   }
-  const course = plotCourse(legs, wide ? 70 : 24);
-  const sails = course.length / (wide ? 120 : 48);
+  const course = plotCourse([points], wide ? 70 : 26);
+  const sails = wide ? course.length / 120 : Math.min(32, Math.max(22, course.length / 75));
   return launch({ course, sails, pace: setOff, size: [size, size], wakeLife: 3.2, jumps: true, returns: true });
 }
 

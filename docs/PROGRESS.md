@@ -2,6 +2,20 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 02/01/2027 · Brief WEB-24: one boat at a time, and it sinks
+
+- **One boat.** The logo at the top is the boat, so it leaves when the boat sets sail. A faint wave
+  marks its place until the trip is over.
+- **Back at the name.** The boat sinks beside it, stern first, with rings and bubbles. Then P, T and
+  C dip under and come up in gold, and the logo returns.
+- **Phone route.** The boat no longer leaves the screen. It sails down the right edge, turns round in
+  the gap above or below "Navigate my work", whichever is in view, and comes back the same way.
+- **Short computer screens.** The boat passes a little higher, so it stays in view.
+- Checked in headless Chromium at 320 to 1280px wide: the whole loop frame by frame, pausing,
+  resizing, sideways scrolling, reduced motion and JavaScript off.
+- Not checked: Safari, Firefox, a real phone or a screen reader.
+- Still to do: the boat on the LinkedIn and GitHub banners, and the case study redesign.
+
 ## 01/01/2027 · Brief WEB-23: the boat launches from my name, and a mini chart
 
 - **Top of the page.** The logo and my full name are centred. Work, About and the pause button are
