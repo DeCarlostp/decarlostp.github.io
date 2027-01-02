@@ -29,7 +29,8 @@ truth for look, copy and spacing.
   move them. `src/components/BoatMark.astro` and the icons draw from it.
 - `src/scripts/home-boat.ts`: the home page's boats. The initials in the name at the top jump left,
   become the boat and land with a splash. The first one sails to "Navigate my work", and that button
-  appears as it slows. Later ones go round the page and back into the name from the right.
+  appears as it slows. Later ones go round the page, sink beside the name and come up as its letters.
+  Only one boat at a time: the logo's place is empty water while the boat is away.
   `src/lib/boat-drawing.ts` draws them on a canvas behind the text. Pressing the name pauses and
   plays them (WCAG 2.2.2). Carlos didn't want a visible pause button, so keep that one. No
   animation library: it only blends two sets of points.

@@ -140,14 +140,44 @@ export function createArtist(pen: CanvasRenderingContext2D) {
         pen.lineTo(px(t), py(t));
         pen.stroke();
       }
-      for (const late of [0, 0.16, 0.34]) {
-        const t = (age - late) / (splashLife - late);
-        if (t <= 0) continue;
-        const reach = size * (0.45 + 1.15 * (1 - (1 - t) ** 2));
-        pen.globalAlpha = 0.55 * (1 - t) ** 1.4;
-        pen.lineWidth = 1.5;
+      for (const late of [0, 0.16, 0.34]) this.ring(x, y, size, (age - late) / (splashLife - late));
+      pen.globalAlpha = 1;
+    },
+
+    /** One ring going out over the water, with `t` from 0 to 1. */
+    ring(x: number, y: number, size: number, t: number) {
+      if (t <= 0 || t >= 1) return;
+      const reach = size * (0.45 + 1.15 * (1 - (1 - t) ** 2));
+      pen.strokeStyle = water;
+      pen.globalAlpha = 0.55 * (1 - t) ** 1.4;
+      pen.lineWidth = 1.5;
+      pen.beginPath();
+      pen.ellipse(x, y, reach, reach * 0.16, 0, 0, Math.PI * 2);
+      pen.stroke();
+      pen.globalAlpha = 1;
+    },
+
+    /** Runs `draw` with everything below the waterline hidden. */
+    above(waterline: number, draw: () => void) {
+      pen.save();
+      pen.beginPath();
+      pen.rect(-1e4, -1e4, 2e4, 1e4 + waterline);
+      pen.clip();
+      draw();
+      pen.restore();
+    },
+
+    /** The water closing over a sinking boat, `age` seconds after it starts: rings, then bubbles. */
+    sinking(x: number, y: number, size: number, age: number) {
+      for (const late of [0.2, 0.8, 1.4, 1.9]) this.ring(x, y, size * 0.8, (age - late) / 1.3);
+      pen.strokeStyle = water;
+      pen.lineWidth = 1.3;
+      for (const [late, side, big] of [[1.8, -0.16, 0.05], [1.95, 0.12, 0.07], [2.12, -0.03, 0.045], [2.3, 0.2, 0.04], [2.45, -0.1, 0.06]]) {
+        const t = (age - late) / 0.45;
+        if (t <= 0 || t >= 1) continue;
+        pen.globalAlpha = 0.8 * (1 - t);
         pen.beginPath();
-        pen.ellipse(x, y, reach, reach * 0.16, 0, 0, Math.PI * 2);
+        pen.arc(x + side * size, y - size * 0.16 * t, size * big * (0.6 + 0.6 * t), 0, Math.PI * 2);
         pen.stroke();
       }
       pen.globalAlpha = 1;

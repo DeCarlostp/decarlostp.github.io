@@ -251,8 +251,16 @@ const heading = "display text-[28px] min-[860px]:text-[36px]";
     animation: dock-glow 1.4s ease-out;
   }
 
+  /* --sunk goes from 0 to 1 as a letter dips under the line it stands on, and the water hides
+     what's below. Only one that's moving is clipped. */
   [data-initial] {
+    display: inline-block;
     transition: color 0.35s ease;
+  }
+
+  [data-initial][style*="--sunk"] {
+    transform: translateY(calc(var(--sunk) * 0.85em));
+    clip-path: inset(-0.5em -0.1em calc(var(--sunk) * 0.85em + 0.16em));
   }
 
   [data-initial][data-lit] {
@@ -264,14 +272,23 @@ const heading = "display text-[28px] min-[860px]:text-[36px]";
     isolation: isolate;
   }
 
-  /* The logo is the boat: its place is empty until the boat has dropped in and left again. */
-  [data-header] svg {
-    transition: opacity 0.5s ease;
+  /* The logo is the boat, so while that's away there's only water in its place. */
+  [data-header] :is(svg, [data-part]) {
+    transition: opacity 0.6s ease;
   }
 
-  [data-header][data-out] svg {
+  [data-header][data-away] [data-part="boat"] {
     opacity: 0;
     transition-duration: 0.15s;
+  }
+
+  [data-header][data-away] [data-part="water"] {
+    opacity: 0.4;
+  }
+
+  /* On arrival it was never there. */
+  .intro [data-header] [data-part] {
+    transition: none;
   }
 
   [data-header][data-paused] svg {
