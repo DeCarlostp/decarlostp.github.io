@@ -1,0 +1,19 @@
+---
+// Who did it, with what and where it runs.
+import type { Project } from "../../data/projects";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const study = project.caseStudy!;
+const facts = [
+  { label: "Role", text: study.role },
+  project.stack.length ? { label: "Stack", text: project.stack.join(", ") } : { label: "Status", text: project.status },
+  { label: study.runsOnLabel ?? "Runs on", text: study.runsOn },
+];
+---
+
+<dl class="facts">
+  {facts.map(({ label, text }) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+</dl>

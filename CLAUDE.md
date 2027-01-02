@@ -38,8 +38,17 @@ truth for look, copy and spacing.
 - `src/components/SiteFooter.astro`: the deCarlos signature under the contact block.
 - `src/components/SiteNav.astro`, `ContactBlock.astro`, `Mark.astro`: the centred logo and name at
   the top (no menu, by Carlos's choice), the contact block and the dot, diamond or ring that says what a project is.
-- `src/layouts/CaseStudy.astro`: the case-study page. A new case study is a
-  `caseStudy` block in `projects.ts` plus a two-line page in `src/pages/work/`.
+- `src/layouts/CaseStudy.astro`: the case-study page. It picks one of three layouts in
+  `src/components/case/`: Route (sections down a dotted route), System (opens on a chart of the
+  stages) or Ledger (a line per finding). Carlos wants each project to have the one that shows it best,
+  adjusted to suit it, so don't force them to match.
+- `src/data/case-pages.ts`: each case study's layout and findings (a one-sentence heading, a figure
+  and which parts of `projects.ts` back it up, shown or folded). A new case study is a `caseStudy` block in
+  `projects.ts`, an entry here and a two-line page in `src/pages/work/`.
+- `src/styles/case-study.css` and `src/scripts/case-study.ts`: their look, and what moves: the boat on
+  the route, the stages, "Open all" and the chart slider. All of it reads with JavaScript off.
+- `scripts/check-case-studies.mjs`: `npm run check-case-studies` drives the five pages in a browser
+  after a build. Needs Playwright, so CI doesn't run it. Run it after changing a case study.
 - `src/components/MiniChart.astro`: "More projects" at the foot of every case study, from
   `projects.ts`. A small chart: `src/scripts/mini-chart.ts` sails the boat to where it's dragged,
   tapped or steered with the arrow keys (a hidden range input), and the nearest island's card opens.
@@ -49,22 +58,19 @@ truth for look, copy and spacing.
   `astro:page-load` and `astro:after-swap`, and clean up on `astro:before-swap`.
 - `scripts/check-mini-chart.mjs`: `npm run check-mini-chart` drives the mini chart in a browser.
   Needs Playwright, so CI doesn't run it. Run it after changing the mini chart or router.
-- `src/components/VideoSlot.astro`: shows a "Coming soon" card until `video.src` is set.
-- `src/components/ScreenshotSlot.astro`: the same idea for a screenshot. Set
-  `screenshot.file` and `screenshot.alt` in `projects.ts`.
+- `src/components/VideoSlot.astro`: a case study's video, shown once `video.src` is set. Until then
+  the page says it's coming soon.
+- `src/components/case/Screen.astro`: a phone with a screen of the project's own app, used for
+  deCarlos Kitchen. Set `file` and `alt` in `screenshots` in `projects.ts`; until then it says "coming soon".
 - `src/components/ZoomImage.astro`: every screenshot and photo in a case study. Clicking one zooms it over
   the page (`src/scripts/image-zoom.ts`, a native `<dialog>`). With JavaScript off it's a
   link to the original file.
 - `src/components/ArchitectureDiagram.astro`: draws a `diagram` from `projects.ts` as inline
   SVG at build time (`src/lib/diagram-layout.ts`), left to right from 1024px and stacked
   below. Check its text against the project's repo.
-- `src/components/ComingSoon.astro`: a "Coming soon" card for a video or diagram that
-  isn't ready, or text still to be written. Its title and line come from
-  `placeholder`, `diagram` or `learned` in `projects.ts`.
 - `src/data/databricks-gold.json`: the gold-table export behind the charts on
   `/work/databricks-pipeline`. `databricks-gold.ts` has the captions and tables,
-  `src/components/GoldCharts.astro` the HTML and `src/scripts/gold-charts.ts` the
-  drawing (Observable Plot). No supplier names, and compare departments, not years.
+  `src/components/GoldCharts.astro` draws them as HTML bars in a slider. No supplier names, and compare departments, not years.
 - `scripts/check-gold-data.mjs`: checks that JSON's shape and totals. The build
   runs it first; `npm test` checks that it catches bad data.
 - `src/styles/global.css`: design tokens in `@theme`, the only place colours are written.
@@ -92,7 +98,7 @@ truth for look, copy and spacing.
 1. **Dark theme only.** Use the tokens from `design/README.md` (in `global.css`).
    No light mode and no new colours without updating the design README.
 2. **Real facts only.** Every figure comes from a project's repo (tests, rows,
-   totals). Anything not ready shows a "Coming soon" card, never bracket text.
+   totals). Anything not ready says "coming soon", never bracket text.
    Never invent a value, and never turn a placeholder into a link.
 3. **No analytics, tracking or cookies.** No third-party scripts. Builds run
    with `ASTRO_TELEMETRY_DISABLED=1`.
@@ -117,13 +123,12 @@ truth for look, copy and spacing.
 
 - Use the tokens in `global.css`; never hard-code colours.
 - Keep gold rare: the main button, links and at most one highlight per section, plus the
-  boat, and the dot and small label in a case study's hero. Never for headings, borders or icons generally.
+  boat and the small + that opens a fold. Never for headings, borders or icons generally.
 - Deep green cards must stand apart through the silver edge or a border, never through
   the green alone.
 - Charts: colours must also differ in lightness, not just hue (colour-blind safe), and
   keep data labels on marks.
-- Home and Work headings use Archivo at its widest, weight 500 (`.display`). Case studies
-  keep Geist at regular weight until their redesign. Numbers and labels in Geist Mono; 8px
+- Headings use Archivo at its widest, weight 500 (`.display`), on every page. Numbers and labels in Geist Mono; 8px
   radius everywhere.
 - The five `mark` colours are for small marks on the chart, the list and the route, always
   beside the project's name. Never for text.
@@ -139,6 +144,7 @@ npm ci              # install
 npm run dev         # local server
 npm run check       # astro check (types)
 npm test            # colour contrast; chart data and link preview checks catch problems; metadata script keeps PNGs intact
+npm run check-case-studies  # the case studies in a browser, after a build (needs Playwright)
 npm run build       # checks the chart data, static build into dist/, checks link previews
 ```
 

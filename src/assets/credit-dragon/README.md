@@ -1,7 +1,7 @@
 # Photos from the finals
 
-Photos for the "From the finals" section of `/work/credit-dragon`. The section
-stays hidden while this folder has no photos.
+`/work/credit-dragon` opens on the first photo in `caseStudy.photos`. Crop out company
+logos first.
 
 To add one:
 
@@ -9,7 +9,7 @@ To add one:
 2. Run `npm run strip-photo-metadata`. It removes EXIF, including GPS location,
    and the other metadata. CI runs it with `--check` and fails if any is left.
 3. Add `{ file: "name.jpg", alt: "what the photo shows" }` to
-   `caseStudy.photos.items` in `src/data/projects.ts`. The build fails if a
+   `caseStudy.photos` in `src/data/projects.ts`. The build fails if a
    photo has no alt text.
 
 Astro's `<Image>` resizes each photo, serves it as WebP and lazy-loads it.

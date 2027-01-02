@@ -1,0 +1,27 @@
+---
+// What backs up a finding: the part that always shows, and the rest folded under it.
+import type { Finding } from "../../data/case-pages";
+import type { Project } from "../../data/projects";
+import Blocks from "./Blocks.astro";
+
+interface Props {
+  project: Project;
+  finding: Pick<Finding, "heading" | "more"> & { show?: Finding["show"] };
+}
+const { project, finding } = Astro.props;
+const { heading, show, more } = finding;
+---
+
+<div class="evidence">
+  {show && <Blocks project={project} blocks={show} heading={heading} />}
+  {
+    more && (
+      <details class:list={["more", more.blocks.some((b) => b.part === "diagram") && "is-wide"]}>
+        <summary>{more.label}</summary>
+        <div class="evidence">
+          <Blocks project={project} blocks={more.blocks} heading={heading} />
+        </div>
+      </details>
+    )
+  }
+</div>

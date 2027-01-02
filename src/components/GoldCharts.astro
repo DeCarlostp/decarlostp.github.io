@@ -1,106 +1,105 @@
 ---
-// The four gold-table charts. Each one is a caption, a drawing and a table.
-// The HTML has the table open and no drawing, so the page is complete with
-// JavaScript off. With it on, the inline script swaps the table for an empty
-// frame of the right height before anything is painted, and
-// scripts/gold-charts.ts draws into the frame when it comes near the screen.
-import { charts, chartsIntro, gold } from "../data/databricks-gold";
+// The four gold-table charts in a slider, each with a caption and its data table. The bars are
+// plain HTML, so they're there without JavaScript, and so is swiping: it's an ordinary sideways
+// scroller. src/scripts/case-study.ts adds the arrows, the count and the arrow keys.
+import { bandRows, charts, chartsIntro, departments, gold, number, percent, shortMoney, type ChartId } from "../data/databricks-gold";
 
 const generated = gold.generated.split("-").reverse().join("/");
+
+/** Single bars: where each one ends, out of 100, the note beside its name and the number at its end. */
+interface Bar {
+  note: string;
+  value: string;
+  width: number;
+}
+const widest = Math.max(...gold.net_by_department.map((r) => r.net_value));
+const inOrder = <T extends { department: string }>(rows: T[], bar: (row: T) => Bar) =>
+  departments.map((department) => ({ department, ...bar(rows.find((r) => r.department === department)!) }));
+const bars: Partial<Record<ChartId, (Bar & { department: string })[]>> = {
+  net: inOrder(gold.net_by_department, (r) => ({ note: `${number(r.contracts)} contracts`, value: shortMoney(r.net_value), width: (100 * r.net_value) / widest })),
+  limited: inOrder(gold.limited_tender, (r) => ({ note: `${number(r.limited_contracts)} of ${number(r.method_published)}`, value: percent(r.limited_pct), width: r.limited_pct })),
+  suppliers: inOrder(gold.supplier_concentration, (r) => ({ note: `${number(r.distinct_suppliers)} suppliers, ${r.financial_year}`, value: percent(r.top_10_pct), width: r.top_10_pct })),
+};
+
+/** Narrower segments have no room for their label on a phone, so it goes under the bar. */
+const roomFor = 14;
+const round = (share: number) => (share < 1 ? "under 1%" : `${share.toFixed(0)}%`);
+const stacks = departments.map((department) => {
+  const segments = bandRows.filter((r) => r.department === department);
+  return { department, segments, small: segments.filter((s) => s.share < roomFor).map((s) => `${s.label}: ${round(s.share)}`).join(", ") };
+});
 ---
 
-<div class="flex flex-col gap-4" data-gold-charts>
-  <p class="m-0 text-[15px] leading-[1.6] text-silver">{chartsIntro}</p>
-  {
-    charts.map((chart) => (
-      <figure class="m-0 flex flex-col card gap-5 p-5 sm:p-6" aria-labelledby={`chart-${chart.id}`}>
-        <div>
-          <h3 id={`chart-${chart.id}`} class="m-0 mb-2 text-[18px] font-normal">
-            {chart.title}
-          </h3>
-          <figcaption class="text-[15px] leading-[1.55] text-silver">{chart.caption}</figcaption>
-        </div>
+<section class="slider" aria-labelledby="charts" data-slider>
+  <h2 id="charts" class="display text-[24px] min-[1000px]:text-[34px]">What the data shows</h2>
+  <p class="m-0 text-silver">{chartsIntro}</p>
 
-        <div data-chart-frame hidden>
+  <ul class="slides" data-slides tabindex="0" aria-label="Charts">
+    {
+      charts.map((chart) => (
+        <li class="card">
+          <h3 class="m-0 text-[18px] leading-[1.3] font-medium">{chart.title}</h3>
           {chart.legend && (
-            <ul class="m-0 mb-4 flex list-none flex-wrap gap-x-4 gap-y-1.5 p-0 font-mono text-[12px] text-silver">
-              {chart.legend.map((item) => (
-                <li class="flex items-center gap-1.5">
-                  <span aria-hidden="true" class="size-3 rounded-[3px]" style={`background:var(--color-band-${item.order})`} />
-                  {item.label}
-                </li>
-              ))}
+            <ul class="legend-key" aria-label="Contract sizes">
+              {chart.legend.map((item) => <li><span aria-hidden="true" style={`background:var(--color-band-${item.order})`} />{item.label}</li>)}
             </ul>
           )}
-          <div class="relative" data-chart={chart.id} style={`height:${chart.height}px`} role="img" aria-label={chart.alt} />
-        </div>
-
-        <details open data-chart-table>
-          <summary class="w-fit cursor-pointer text-[14px] text-accent hover:text-accent-hover">
-            Data table<span class="sr-only">: {chart.title}</span>
-          </summary>
-          <div
-            class="mt-3 overflow-x-auto"
-            tabindex="0"
-            role="region"
-            aria-label={`Data table: ${chart.title}`}
-          >
-            <table class="w-full border-collapse font-mono text-[11px] tracking-[-0.03em] tabular-nums sm:text-[13px] sm:tracking-normal">
-              <thead>
-                <tr class="text-label">
-                  {chart.table.head.map((cell, i) => (
-                    <th
-                      scope="col"
-                      class:list={["py-2 align-bottom font-sans font-medium", i ? "pl-2 sm:pl-3" : "", /^\D*$/.test(chart.table.rows[0][i]) || cell === "Contract size" ? "text-left" : "text-right"]}
-                    >
-                      {cell}
-                    </th>
+          <ul class="bars">
+            {bars[chart.id]?.map(({ department, note, value, width }) => (
+              <li>
+                <span class="bar-name"><span>{department} <span class="label">{note}</span></span><span class="font-mono">{value}</span></span>
+                <span class="bar" style={`width:${width}%`} />
+              </li>
+            ))}
+            {chart.id === "bands" && stacks.map(({ department, segments, small }) => (
+              <li>
+                <span class="bar-name">{department}</span>
+                <span class="stack">
+                  {segments.map((s) => (
+                    <span style={`width:${s.share}%;background:var(--color-band-${s.order})`} class:list={[s.order === 5 && "text-text"]}>
+                      {s.share >= roomFor && <Fragment><span class="sr-only">{s.label}: </span>{round(s.share)}</Fragment>}
+                    </span>
                   ))}
-                </tr>
-              </thead>
-              <tbody>
-                {chart.table.rows.map((row) => (
-                  <tr class="border-t border-line">
-                    {row.map((cell, i) =>
-                      i === 0 ? (
-                        <th scope="row" class="py-2 text-left align-top font-sans text-[12px] font-normal sm:text-[13px]">
-                          {cell}
-                        </th>
-                      ) : (
-                        <td class:list={["py-2 pl-2 align-top sm:pl-3", !cell.includes("(") && chart.table.head[i] !== "Contract size" && "whitespace-nowrap", chart.table.head[i] === "Contract size" ? "text-left" : "text-right"]}>{cell}</td>
-                      ),
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </figure>
-    ))
-  }
+                </span>
+                {small && <span class="label">{small}</span>}
+              </li>
+            ))}
+          </ul>
+          <p class="m-0 text-[14px] leading-normal text-silver">{chart.caption}</p>
+          <details class="more">
+            <summary>Data table<span class="sr-only">: {chart.title}</span></summary>
+            <div class="table-box" tabindex="0" role="region" aria-label={`Data table: ${chart.title}`}>
+              <table>
+                <thead>
+                  <tr>{chart.table.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {chart.table.rows.map(([first, ...rest]) => (
+                    <tr>
+                      <th scope="row">{first}</th>
+                      {rest.map((cell) => <td>{cell}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="slider-controls" data-slider-controls hidden>
+    <button type="button" data-slide-by="-1" aria-label="Previous chart">←</button>
+    <span class="dots" aria-hidden="true">{charts.map(() => <span data-dot />)}</span>
+    <span class="label" data-count aria-live="polite"></span>
+    <button type="button" data-slide-by="1" aria-label="Next chart">→</button>
+  </div>
+
   <p class="m-0 text-[14px] leading-[1.6] text-silver">
     Source: {gold.source}, {generated}. Contains Queensland Government data, licensed under{" "}
-    <a href="https://creativecommons.org/licenses/by/4.0/" class="text-accent underline underline-offset-4 hover:text-accent-hover">CC BY 4.0</a>.
+    <a href="https://creativecommons.org/licenses/by/4.0/" class="link">CC BY 4.0</a>.
     The files and dataset pages are listed in{" "}
-    <a
-      href="https://github.com/DeCarlostp/databricks-finance-pipeline/blob/main/docs/SOURCES.md"
-      class="text-accent underline underline-offset-4 hover:text-accent-hover">SOURCES.md</a>.
+    <a href="https://github.com/DeCarlostp/databricks-finance-pipeline/blob/main/docs/SOURCES.md" class="link">SOURCES.md</a>.
   </p>
-</div>
-
-<script is:inline>
-  {
-    const root = document.querySelector("[data-gold-charts]");
-    const show = (chart) => {
-      root.querySelectorAll("[data-chart-frame]").forEach((el) => (el.hidden = !chart));
-      root.querySelectorAll("[data-chart-table]").forEach((el) => (el.open = !chart));
-    };
-    show(true);
-    // If the chart script never arrived, bring the tables back.
-    addEventListener("load", () => root.dataset.ready || show(false));
-  }
-</script>
-<script>
-  import "../scripts/gold-charts";
-</script>
+</section>

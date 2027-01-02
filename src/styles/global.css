@@ -260,40 +260,6 @@
     border-color: var(--color-silver);
   }
 
-  .chart-tip {
-    position: absolute;
-    z-index: 1;
-    width: max-content;
-    max-width: min(280px, 100%);
-    padding: 8px 12px;
-    border: 1px solid var(--color-outline);
-    border-radius: var(--radius-card);
-    background: var(--color-line);
-    font-size: 13px;
-    line-height: 1.45;
-    pointer-events: none;
-  }
-
-  .chart-tip strong,
-  .chart-tip span {
-    display: block;
-  }
-
-  .chart-tip strong {
-    font-family: var(--font-mono);
-    font-weight: 500;
-  }
-
-  .chart-tip span {
-    color: var(--color-silver);
-  }
-
-  /* The bar the tooltip is about. The others keep their colour, so their labels stay readable. */
-  .chart-on {
-    stroke: var(--color-text);
-    stroke-width: 2px;
-  }
-
   /* Image zoom (ZoomImage.astro). The dialog fills the screen; the image sits in the middle. */
   .zoom {
     position: fixed;

@@ -2,6 +2,24 @@
 
 Newest entry at the top. Every PR adds one. What the PRs taught is under [Lessons](#lessons).
 
+## 02/01/2027 · Brief WEB-25: new case study pages
+
+- **Three layouts.** Each project has the one that shows it best. Databricks opens on a chart of its stages
+  (System), and so does Secure settlement, with a lane for each party. Bank reconciliation reads like a
+  ledger. Credit Dragon and deCarlos Kitchen follow a dotted route with the boat.
+- **Easier to scan.** Each page comes down to four to six one-sentence findings, most with a figure. The
+  details are folded under them. Nothing was dropped except the old introductions, which repeated the page.
+- **Databricks charts.** All four are in a slider. They're plain HTML now, so they show with JavaScript
+  off, and Observable Plot is gone. Every share has a label, which the 01/01 review asked for (DB3).
+- **Review issues closed.** My name and contact details are on every case study (A1), the empty video and phone
+  cards are gone (A2, K1), and the live app has the main button (R1).
+- **Finals photo.** Cropped to leave out the Westpac logo.
+- Checked in headless Chromium with the new `npm run check-case-studies`: 320 to 1600px with everything
+  open, keyboard, moving between pages, reduced motion and JavaScript off. `npm run check-mini-chart` passes too.
+- Not checked: Safari, Firefox, a real phone or a screen reader.
+- Still to do: deCarlos Kitchen screenshots with sample data, its "What I learned", the videos, and the boat on
+  the LinkedIn and GitHub banners.
+
 ## 02/01/2027 · Brief WEB-24: one boat at a time, and it sinks
 
 - **One boat.** The logo at the top is the boat, so it leaves when the boat sets sail. A faint wave
@@ -542,6 +560,10 @@ The two P1 issues from the design review (`docs/reviews/impeccable-2027-01-01.md
   case study.
 
 ## Lessons
+
+- **WEB-25: layered styles lose to unlayered ones.** Tailwind's classes sit in a CSS layer, so a plain
+  `.case p { margin: 0 }` in another file beat `mt-2` on the same paragraph. The case study styles set
+  those margins themselves.
 
 - **WEB-22: on a phone, let the browser hold what should stay on the screen.** A phone scrolls
   the page without waiting for JavaScript, so a boat moved by a script was always catching up. It

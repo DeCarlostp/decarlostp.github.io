@@ -1,37 +1,28 @@
 ---
-// Shows the walkthrough video once `src` is set; until then, a "Coming
-// soon" card with the same size, so the page layout doesn't change when the video lands.
-import type { ComingSoonCard } from "../data/projects";
-import ComingSoon from "./ComingSoon.astro";
-
+// A case study's video. The page only uses it once there's a file.
 interface Props {
   title: string;
-  src?: string;
+  /** The project's title. */
+  project: string;
+  src: string;
   poster?: string;
   captions?: string;
-  placeholder: ComingSoonCard;
 }
 
-const { title, src, poster, captions, placeholder } = Astro.props;
+const { title, project, src, poster, captions } = Astro.props;
 ---
 
-<section aria-label="Walkthrough video" class="w-full">
-  {
-    src ? (
-      <video
-        class="aspect-video w-full rounded-card border border-line bg-card"
-        controls
-        preload="none"
-        playsinline
-        poster={poster}
-        aria-label={`Walkthrough video: ${title}`}
-      >
-        <source src={src} />
-        {captions && <track kind="captions" src={captions} srclang="en" label="English" default />}
-        <a href={src}>Download the walkthrough video</a>
-      </video>
-    ) : (
-      <ComingSoon {...placeholder} />
-    )
-  }
+<section aria-label={title} class="w-full">
+  <video
+    class="aspect-video w-full rounded-card border border-line bg-card"
+    controls
+    preload="none"
+    playsinline
+    poster={poster}
+    aria-label={`${title}: ${project}`}
+  >
+    <source src={src} />
+    {captions && <track kind="captions" src={captions} srclang="en" label="English" default />}
+    <a href={src}>Download the video</a>
+  </video>
 </section>

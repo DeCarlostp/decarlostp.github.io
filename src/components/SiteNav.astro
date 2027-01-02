@@ -29,7 +29,7 @@ const row = "logo-link relative flex items-center gap-3 text-text sm:gap-4";
     </header>
   ) : (
     <header class="wrap flex justify-center pt-7 min-[860px]:pt-10">
-      <a href="/" class={`${row} hover:text-accent`}>
+      <a href="/" data-astro-reload class={`${row} hover:text-accent`}>
         <BoatMark size={48} water class="max-sm:size-10" />
         <span class={name}>{profile.fullName}</span>
       </a>

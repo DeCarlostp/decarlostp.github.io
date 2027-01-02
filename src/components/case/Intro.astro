@@ -1,0 +1,27 @@
+---
+// The top of every case study: the way back, what it is, its title and one short paragraph.
+import type { Project } from "../../data/projects";
+import Mark from "../Mark.astro";
+
+interface Props {
+  project: Project;
+  /** Its colour on the chart. */
+  color: string;
+}
+const { project, color } = Astro.props;
+const { chart, title, caseStudy } = project;
+---
+
+<div class="intro">
+  <div>
+    <a href="/work" data-astro-reload class="inline-flex min-h-11 items-center text-[15px] text-silver hover:text-text">
+      <span aria-hidden="true">←&nbsp;</span>Back to the chart
+    </a>
+    <p class="label status flex items-center gap-2"><Mark mark={chart.mark} color={color} />{chart.status}</p>
+    <h1 class="display text-balance">{title}</h1>
+  </div>
+  <div>
+    <p class="lead">{chart.text}</p>
+    {caseStudy!.disclaimer && <p class="disclaimer text-[14px] text-silver">{caseStudy!.disclaimer}</p>}
+  </div>
+</div>

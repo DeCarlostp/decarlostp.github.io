@@ -1,0 +1,16 @@
+---
+// One of the chart's island outlines, with its contour lines.
+import { islands } from "../../lib/islands";
+
+interface Props {
+  index: number;
+  rings?: 1 | 2;
+}
+const { index, rings = 2 } = Astro.props;
+const outline = islands[index % islands.length];
+---
+
+<svg class="outline-shape" viewBox="-180 -115 360 230" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  {[1.42, 1.2].slice(2 - rings).map((scale) => <path class="ring" d={outline} transform={`scale(${scale})`} vector-effect="non-scaling-stroke" />)}
+  <path class="shore" d={outline} vector-effect="non-scaling-stroke"></path>
+</svg>
